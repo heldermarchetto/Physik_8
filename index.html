@@ -168,6 +168,17 @@ td.qq{font-size:15px;max-width:520px}td.qq .fbox{font-size:16px;padding:4px 8px;
 .calcbox .ck button{font-size:19px;padding:9px 0;border-radius:9px;border:0;background:#334155;color:#fff;cursor:pointer}
 .calcbox .ck button:active{background:#475569}
 .en{color:#64748b;font-style:italic;font-size:.92em}
+/* Treppenlauf-Experiment */
+.tribox{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:8px 12px;margin:8px 0}
+.trid{font-family:ui-monospace,monospace;font-size:22px;letter-spacing:3px;background:#1d2433;color:#fff;border-radius:8px;padding:2px 10px}
+.trstep{border-top:1px dashed var(--line);padding:6px 0 10px}.trstep h4{margin:8px 0;font-size:19px}
+.trf{display:inline-flex;align-items:center;gap:4px;margin:2px 10px 2px 0}.trf input{font-size:18px;width:110px;padding:5px 8px;border:2px solid #c7d2fe;border-radius:8px}
+label.chk{display:block;margin:6px 0}
+.trmc{margin:8px 0}.trmc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.tvtab{border-collapse:collapse;width:100%;font-size:18px}.tvtab td,.tvtab th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.tvbar{height:9px;background:#f1f5f9;border-radius:5px;margin:2px 0}.tvbar span{display:block;height:100%;border-radius:5px}.tvbar .n{background:#3b82f6}.tvbar .s{background:#ef4444}
+.tvmw td{font-weight:700;background:#f8fafc}
+.lkonly{border:2px dashed #a855f7}
 </style>
 </head>
 <body>
@@ -529,6 +540,7 @@ const Cloud=(function(){
     configured:()=>!!server,
     user:()=>login,
     ki:()=>login&&server?call(login.s,Object.assign(base(),{action:'ki'})):Promise.resolve(null),   // KI-Rückmeldung zu Heft-Fotos
+    aktion:(a,extra)=>login&&server?call(login.s,Object.assign(base(),extra||{},{action:a})):Promise.resolve(null),   // weitere Server-Aktionen (z. B. Operator-Aufgaben)
     gruppe:()=>gruppe,
     partnerNamen:()=>others().map(m=>m.name),
     renderGroup,
@@ -991,6 +1003,155 @@ function rechner() {
 }
 
 /* =====================================================================
+   🏃 Schülerexperiment: Deine eigene Leistung (Treppenlauf)
+   Daten in state.trepp = { id, m, n, s:[3 Stufenhöhen in cm], tn, ts:[2 Zeiten], aW, aPn, aPs, okW, okP, sicher, refl:{} , pn, ps }
+   pn/ps (berechnet) liest die Lehrkraft im Klassenvergleich (nur ID + Leistung, keine Namen, keine Masse).
+   ===================================================================== */
+const TREPP_ORT = {   // ← Für eine andere Schule nur diesen Block ändern
+  name: 'GSIS: Treppe zwischen Lower Building und Middle Building – von L3 bis zur Cafeteria',
+  start: 'die unterste Stufe auf L3', ziel: 'die oberste Stufe vor der Cafeteria'
+};
+const TG = 9.81;
+const TR = () => state.trepp || (state.trepp = { id: treppId(), s: ['', '', ''], ts: ['', ''], refl: {} });
+function treppId() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 3; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+const tnum = v => { const x = parseNum(v); return isFinite(x) && x > 0 ? x : NaN; };
+function treppWerte() {
+  const t = TR(), s = (t.s || []).map(tnum).filter(isFinite), sm = s.length ? s.reduce((a, b) => a + b, 0) / s.length : NaN;
+  const m = tnum(t.m), n = tnum(t.n), h = n * sm / 100, W = m * TG * h, tn = tnum(t.tn), tsL = (t.ts || []).map(tnum).filter(isFinite), ts = tsL.length ? Math.min(...tsL) : NaN;
+  return { m, n, sm, h, W, tn, ts, Pn: W / tn, Ps: W / ts };
+}
+const okNum = (a, b, tol = 0.03) => isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol * Math.abs(b);
+
+function treppKarte() {
+  const c = h('div', { class: 'card trepp' });
+  const t = TR();
+  c.innerHTML = `<h3>🏃 Schülerexperiment: Wie groß ist <u>deine</u> Leistung? ${EN('your own power')}</h3>
+  <p>Du misst, wie viel <b>Hubarbeit</b> du verrichtest, wenn du eine Treppe hochgehst, und wie groß deine <b>Leistung</b> dabei ist – einmal in normalem Tempo, einmal so schnell wie möglich.</p>
+  <div class="tribox"><b>📍 Ort:</b> ${TREPP_ORT.name}<br><b>Start:</b> ${TREPP_ORT.start} · <b>Ziel:</b> ${TREPP_ORT.ziel}</div>
+  <div class="tribox"><b>Deine Versuchs-ID: <span class="trid">${t.id}</span></b><br><span class="muted small">Mit dieser ID erscheinen deine Ergebnisse im Klassenvergleich – ohne Namen und ohne Masse. Behalte sie für dich, wenn du anonym bleiben möchtest.</span></div>
+  <div id="trSteps"></div>`;
+  setTimeout(() => treppMalen(c), 0);
+  return c;
+}
+
+function treppMalen(c) {
+  const t = TR(), box = $('#trSteps', c), w = treppWerte();
+  const feld = (key, ph, unit, idx) => `<label class="trf"><input inputmode="decimal" data-k="${key}"${idx != null ? ` data-i="${idx}"` : ''} value="${esc(idx != null ? (t[key] || [])[idx] || '' : t[key] || '')}" placeholder="${ph}"> <span>${unit}</span></label>`;
+  const S = [];
+  S.push(`<div class="trstep"><h4>1 · Sicherheit ${EN('safety')}</h4><ul>
+    <li>Geh <b>nur hoch</b> schnell. Nach unten gehst du <b>langsam</b>.</li>
+    <li>Halte dich am <b>Geländer</b> fest. Nimm immer nur <b>eine Stufe</b> auf einmal – auch beim schnellen Lauf.</li>
+    <li>Nicht in der Pause und nicht, wenn viele Menschen auf der Treppe sind. Ein Gruppenmitglied ruft „Achtung“.</li>
+    <li>Wer sich nicht gut fühlt, Asthma hat oder verletzt ist, macht <b>nur den normalen Lauf</b> oder übernimmt die Zeitmessung.</li></ul>
+    <label class="chk"><input type="checkbox" id="trSich"${t.sicher ? ' checked' : ''}> Ich habe die Sicherheitsregeln gelesen.</label></div>`);
+  S.push(`<div class="trstep"><h4>2 · Masse messen ${EN('mass')}</h4>
+    <p>Stell dich ohne Rucksack und ohne Jacke auf eine Personenwaage. Lies den Wert auf 0,5 kg genau ab.</p>
+    <p>${feld('m', 'z. B. 52,5', 'kg')}</p><p class="muted small">🔒 Deine Masse sehen nur du und deine Lehrkraft.</p></div>`);
+  S.push(`<div class="trstep"><h4>3 · Höhenunterschied messen ${EN('height difference')}</h4>
+    <p>Die Treppe hat Absätze – du brauchst nur die <b>senkrechte Höhe</b> h, nicht die Länge des Weges. So geht es am genauesten:</p>
+    <ol><li><b>Zähle alle Stufen</b> vom Start bis zum Ziel (Absätze sind keine Stufen).</li><li>Miss die Höhe von <b>drei verschiedenen Stufen</b> mit einem Zollstock (in cm, auf 0,5 cm genau).</li>
+    <li>Bilde den <b>Mittelwert</b>: h = Anzahl der Stufen · mittlere Stufenhöhe.</li></ol>
+    <p>${feld('n', 'z. B. 48', 'Stufen')}</p><p>Stufenhöhen: ${[0, 1, 2].map(i => feld('s', (16 + i) + ',5', 'cm', i)).join(' ')}</p>
+    <div class="simout">${isFinite(w.h) ? `Mittlere Stufenhöhe = ${fz(w.sm)} cm → <b>h = ${fz(w.n)} · ${fz(w.sm / 100)} m = ${fz(w.h)} m</b>` : 'Trage die Anzahl und mindestens eine Stufenhöhe ein.'}</div></div>`);
+  S.push(`<div class="trstep"><h4>4 · Hubarbeit berechnen ${EN('work')}</h4>
+    <p>Rechne <b>selbst</b> im Heft: Wie viel Arbeit brauchst du, um deinen Körper um h hochzuheben? Nimm <i>g</i> = 9,81 N/kg.</p>
+    ${FB(`<i>W</i> = <i>F</i><sub>G</sub> · <i>h</i> = <i>m</i> · <i>g</i> · <i>h</i>`)}
+    <p class="ans">W = ${feld('aW', '?', 'J')} <button class="btn sm" data-chk="W">Prüfen</button></p><div class="fb" id="trFbW"></div></div>`);
+  S.push(`<div class="trstep"><h4>5 · Zeit messen ${EN('measure the time')}</h4>
+    <p>Arbeitet in Gruppen: Eine Person läuft, eine misst mit der Stoppuhr (Handy), eine schreibt auf. <b>Start:</b> Der erste Fuß berührt die erste Stufe. <b>Stopp:</b> Beide Füße stehen oben.</p>
+    <ol><li>Geh die Treppe in <b>normalem, gleichmäßigem Tempo</b> hoch.</li><li>Ruh dich mindestens 2 Minuten aus. Dann geh <b>so schnell wie möglich</b> hoch (Sicherheitsregeln!).</li><li>Mach den schnellen Lauf nach einer Pause ein zweites Mal. Es zählt die bessere Zeit.</li></ol>
+    <p>normal: ${feld('tn', 'z. B. 35,2', 's')}</p><p>schnell: ${feld('ts', '1. Lauf', 's', 0)} ${feld('ts', '2. Lauf', 's', 1)}</p></div>`);
+  S.push(`<div class="trstep"><h4>6 · Leistung berechnen ${EN('power')}</h4>
+    ${FB(`<i>P</i> = <i>W</i> : <i>t</i> &nbsp;&nbsp; Einheit: 1 W = 1 J/s`)}
+    <p>Rechne im Heft. Nimm beim schnellen Lauf die <b>bessere</b> Zeit.</p>
+    <p class="ans">P<sub>normal</sub> = ${feld('aPn', '?', 'W')} &nbsp; P<sub>schnell</sub> = ${feld('aPs', '?', 'W')} <button class="btn sm" data-chk="P">Prüfen</button></p><div class="fb" id="trFbP"></div>
+    <div id="trErg"></div></div>`);
+  S.push(`<div class="trstep"><h4>7 · Nachdenken ${EN('think about it')}</h4><div id="trRefl"></div></div>`);
+  box.innerHTML = S.join('');
+  $('#trSich', box).onchange = e => { t.sicher = e.target.checked; save(); };
+  $$('input[data-k]', box).forEach(inp => {
+    inp.oninput = () => { const k = inp.dataset.k; if (inp.dataset.i != null) { t[k] = t[k] || []; t[k][+inp.dataset.i] = inp.value; } else t[k] = inp.value;
+      if (k === 'aW') t.okW = false; if (k === 'aPn' || k === 'aPs') t.okP = false; persistLocal(); };
+    inp.onchange = () => { treppRechnen(); save(); if (['m', 'n', 's', 'tn', 'ts'].includes(inp.dataset.k)) treppMalen(c); };
+  });
+  $$('button[data-chk]', box).forEach(b => b.onclick = () => treppPruefen(c, b.dataset.chk));
+  treppFb(c); treppReflexion(c);
+}
+function treppRechnen() { const t = TR(), w = treppWerte(); t.pn = isFinite(w.Pn) ? Math.round(w.Pn) : null; t.ps = isFinite(w.Ps) ? Math.round(w.Ps) : null; t.h = isFinite(w.h) ? +w.h.toFixed(2) : null; }
+function treppPruefen(c, was) {
+  const t = TR(), w = treppWerte();
+  if (was === 'W') {
+    if (!isFinite(w.W)) { toast('Trage zuerst Masse und Höhe ein.'); return; }
+    const a = parseNum(t.aW); t.okW = okNum(a, w.W); t.fW = (t.fW || 0) + (t.okW ? 0 : 1);
+  } else {
+    if (!isFinite(w.Pn) || !isFinite(w.Ps)) { toast('Trage zuerst alle Zeiten ein.'); return; }
+    t.okP = okNum(parseNum(t.aPn), w.Pn) && okNum(parseNum(t.aPs), w.Ps); t.fP = (t.fP || 0) + (t.okP ? 0 : 1);
+  }
+  treppRechnen(); save(); treppFb(c);
+}
+function treppFb(c) {
+  const t = TR(), w = treppWerte(), fW = $('#trFbW', c), fP = $('#trFbP', c), erg = $('#trErg', c);
+  if (t.okW) { fW.className = 'fb ok'; fW.innerHTML = `✅ Richtig! W ≈ ${fz(w.W)} J = ${fz(w.W / 1000)} kJ`; }
+  else if (t.aW && t.fW) { const a = parseNum(t.aW); fW.className = 'fb bad';
+    fW.innerHTML = '❌ Noch nicht. ' + (isFinite(a) && Math.abs(Math.log10(a / w.W) - Math.round(Math.log10(a / w.W))) < 0.02 ? 'Die Ziffern stimmen fast – prüfe die <b>Einheiten</b>: h in <b>m</b>, nicht in cm!' : isFinite(a) && okNum(a, w.m * TG, 0.05) ? 'Das ist nur die Gewichtskraft F<sub>G</sub>. Multipliziere noch mit h.' : 'Rechne zuerst F<sub>G</sub> = m · g (in N), dann W = F<sub>G</sub> · h (h in m).'); }
+  else { fW.className = 'fb'; fW.innerHTML = ''; }
+  if (t.okP) { fP.className = 'fb ok'; fP.innerHTML = '✅ Richtig!'; }
+  else if (t.fP && (t.aPn || t.aPs)) { const a = parseNum(t.aPn); fP.className = 'fb bad';
+    fP.innerHTML = '❌ Noch nicht. ' + (isFinite(a) && okNum(a, w.tn / w.W, 0.05) ? 'Du hast t : W gerechnet. Richtig ist P = W : t.' : 'P = W : t mit W in J und t in s. Beim schnellen Lauf die <b>kleinere</b> Zeit nehmen.'); }
+  else { fP.className = 'fb'; fP.innerHTML = ''; }
+  if (t.okW && t.okP) erg.innerHTML = `<div class="simout big2">Deine Leistung: normal <b>${fz(w.Pn)} W</b>, schnell <b>${fz(w.Ps)} W</b><br><span class="muted">Das sind beim schnellen Lauf so viel wie ${fz(w.Ps / 60, 2)} Glühlampen à 60 W oder ${fz(w.Ps / 735, 2)} PS (1 PS ≈ 735 W).</span></div>`;
+  else erg.innerHTML = '';
+}
+const TREPP_REFL = [
+  { q: 'Beim schnellen Lauf ist deine Arbeit W …', o: ['genauso groß wie beim normalen Lauf.', 'größer als beim normalen Lauf.', 'kleiner als beim normalen Lauf.', 'null, weil du schnell bist.'], w: ['', 'Masse und Höhe sind gleich – also auch W = m·g·h.', 'W hängt nicht von der Zeit ab.', 'Du hebst deinen Körper trotzdem um h hoch.'], hint: 'W = m · g · h – kommt die Zeit darin vor?' },
+  { q: 'Warum ist deine Leistung beim schnellen Lauf größer?', o: ['Du verrichtest die gleiche Arbeit in kürzerer Zeit.', 'Du verrichtest mehr Arbeit.', 'Du wirst beim Laufen leichter.', 'Die Treppe wird kürzer.'], w: ['', 'Die Arbeit bleibt gleich.', 'Die Masse ändert sich nicht.', 'Die Höhe bleibt gleich.'], hint: 'P = W : t' },
+  { q: 'Du trägst einen 5-kg-Rucksack und brauchst die gleiche Zeit. Was passiert mit deiner Leistung?', o: ['Sie wird größer.', 'Sie wird kleiner.', 'Sie bleibt gleich.', 'Das kann man nicht sagen.'], w: ['', 'Mehr Masse → mehr Arbeit → bei gleicher Zeit mehr Leistung.', 'Die Masse steht in W = m·g·h.', 'Du hebst jetzt m + 5 kg.'], hint: 'W wird größer, t bleibt gleich.' },
+  { q: 'Dein Körper verbraucht beim Treppenlauf viel mehr Energie als W. Warum?', o: ['Ein großer Teil wird in den Muskeln zu Wärme.', 'Die Energie verschwindet.', 'Die Treppe nimmt Energie auf.', 'Das stimmt nicht – der Körper braucht genau W.'], w: ['', 'Energie verschwindet nie, sie wird umgewandelt.', 'Die Treppe bewegt sich nicht.', 'Muskeln haben einen Wirkungsgrad von nur etwa 25 %.'], hint: 'Denk an den Wirkungsgrad: Dir wird beim Laufen warm.' }
+];
+function treppReflexion(c) {
+  const t = TR(), box = $('#trRefl', c);
+  t.refl = t.refl || {};
+  box.innerHTML = '';
+  TREPP_REFL.forEach((f, i) => {
+    const d = h('div', { class: 'mc trmc' }), ord = t.refl['o' + i] || (t.refl['o' + i] = shuffle([0, 1, 2, 3]));
+    d.innerHTML = `<p class="q">${i + 1}. ${f.q}</p><div class="opts">${ord.map(k => `<button class="${t.refl[i] === k ? (k === 0 ? ' ok' : ' no') : ''}" data-k="${k}">${f.o[k]}</button>`).join('')}</div><div class="fb"></div>`;
+    const fb = $('.fb', d);
+    const zeig = k => { if (k == null) return; fb.className = 'fb ' + (k === 0 ? 'ok' : 'bad'); fb.innerHTML = k === 0 ? '✅ Richtig! ' + (f.w[0] || '') : '❌ ' + f.w[k] + ' <span class="muted">💡 ' + f.hint + '</span>'; };
+    zeig(t.refl[i]);
+    $$('button', d).forEach(b => b.onclick = () => { if (t.refl[i] === 0) return; const k = +b.dataset.k; t.refl[i] = k; if (k !== 0) t.refl['f' + i] = (t.refl['f' + i] || 0) + 1; save(); treppReflexion(c); });
+    box.appendChild(d);
+  });
+}
+function treppSummary() {
+  const t = state.trepp; if (!t) return '–'; const w = treppWerte();
+  if (!isFinite(w.W)) return 'ID ' + t.id + ' · begonnen';
+  return `ID ${t.id} · m ${fz(w.m)} kg · h ${fz(w.h)} m · W ${Math.round(w.W)} J${t.okW ? '✓' : ''} · t ${isFinite(w.tn) ? fz(w.tn) : '?'} / ${isFinite(w.ts) ? fz(w.ts) : '?'} s · P ${isFinite(w.Pn) ? Math.round(w.Pn) : '?'} / ${isFinite(w.Ps) ? Math.round(w.Ps) : '?'} W${t.okP ? '✓' : ''} · Fragen ${[0, 1, 2, 3].filter(i => t.refl && t.refl[i] === 0).length}/4`;
+}
+
+/* ---------- 📺 Klassenvergleich (nur Lehrkraft) ---------- */
+function treppVergleichKarte() {
+  const c = h('div', { class: 'card lkonly' }, `<h3>📺 Klassenvergleich Treppenlauf <span class="tag">nur Lehrkraft</span></h3>
+    <p class="muted">Zeigt nur Versuchs-IDs und Leistungen – keine Namen, keine Masse. Gut zum Zeigen am Beamer.</p>
+    <div class="row"><label>Klasse <input id="tvKl" placeholder="z. B. K08A" size="8"></label> <button class="btn sm" id="tvLos">Laden</button> <label class="small"><input type="checkbox" id="tvSort" checked> nach schneller Leistung sortieren</label></div><div id="tvOut"></div>`);
+  let daten = [];
+  const malen = () => {
+    const out = $('#tvOut', c); if (!daten.length) { out.innerHTML = '<p class="muted">Noch keine Messwerte.</p>'; return; }
+    const L = daten.slice().sort($('#tvSort', c).checked ? (a, b) => b.ps - a.ps : (a, b) => a.id.localeCompare(b.id)), mx = Math.max(...L.map(x => Math.max(x.ps, x.pn)), 1);
+    const mw = k => Math.round(L.reduce((s, x) => s + x[k], 0) / L.length);
+    out.innerHTML = `<table class="tvtab"><tr><th>ID</th><th>P normal</th><th>P schnell</th><th style="width:45%"></th></tr>${L.map(x => `<tr><td><b>${esc(x.id)}</b></td><td>${x.pn || '–'} W</td><td>${x.ps || '–'} W</td><td><div class="tvbar"><span style="width:${100 * x.pn / mx}%" class="n"></span></div><div class="tvbar"><span style="width:${100 * x.ps / mx}%" class="s"></span></div></td></tr>`).join('')}
+      <tr class="tvmw"><td>Mittelwert</td><td>${mw('pn')} W</td><td>${mw('ps')} W</td><td class="muted small">${L.length} Messungen · 🟦 normal · 🟥 schnell</td></tr></table>`;
+  };
+  $('#tvSort', c).onchange = malen;
+  $('#tvLos', c).onclick = async () => {
+    const out = $('#tvOut', c); out.innerHTML = '⏳ Lädt …';
+    try { const r = await Cloud.aktion('vergleich', { feld: 'trepp', klasse: $('#tvKl', c).value.trim() });
+      if (!r || !r.ok) { out.innerHTML = '⚠️ ' + (r && r.err === 'lehrer' ? 'Nur mit einem LK-Zugang möglich.' : r && r.err === 'aktion' ? 'Der Server kennt den Klassenvergleich noch nicht.' : 'Laden hat nicht geklappt.'); return; }
+      daten = r.items.filter(x => x.pn || x.ps); malen(); } catch (e) { out.innerHTML = '⚠️ Keine Verbindung.'; }
+  };
+  return c;
+}
+
+/* =====================================================================
    🏋️ Physik 8: Arbeit, Energie und Leistung – Übungsseite (Klasse 8, DFU)
    ===================================================================== */
 const APP_ID = 'physik8-energie', TITEL = 'Physik 8: Arbeit, Energie und Leistung', LS_KEY = 'p8e-state-v1';
@@ -1147,6 +1308,8 @@ function renderKap(m, id) {
   const t = h('div', { class: 'card theory' }); t.innerHTML = `<details open><summary><h2>${k.tab}</h2></summary>${THEORIE[id] || ''}</details>`; m.appendChild(t);
   const sims = { arbeit: [['Goldene Regel – gleiche Arbeit, andere Kraft', simGolden]], leistung: [['Treppenlauf: Wie groß ist deine Leistung?', simTreppe]], erhalt: [['Energie-Bahn: Lageenergie ↔ Bewegungsenergie', simEnergieBahn]] }[id] || [];
   sims.forEach(([name, f]) => { const c = h('div', { class: 'card' }, `<h3>🔬 Simulation: ${name}</h3>`); c.appendChild(f(() => { if (!state.sim[id]) { state.sim[id] = 1; save(); } })); m.appendChild(c); });
+  if (id === 'leistung') { m.appendChild(treppKarte()); if (isLK()) m.appendChild(treppVergleichKarte()); }
+  if (id === 'erhalt') m.appendChild(h('div', { class: 'card wexp' }, `<h3>🧪 Gruppen-Experimente: Wirkungsgrad von Geräten ${EN('efficiency experiments')}</h3><p>Wie gut wandeln Wasserkocher, Herd, Induktionsherd, Glühlampe und Bohrmaschine Energie um? In Gruppen (3–4 Personen) messt ihr den Wirkungsgrad selbst. Diese Arbeit wird <b>bewertet</b>.</p><p><a class="btn" href="wirkungsgrad/" target="_self">➡ Zu den Wirkungsgrad-Experimenten</a></p>`));
   const an = ANW.filter(a => a.kap === id); if (an.length) m.appendChild(h('div', { class: 'card' }, `<h3>🏭 Anwendungen zu diesem Thema</h3><p>${an.map(a => `<button class="btn sec sm anwlink">${a.t}</button>`).join(' ')}</p><p class="muted">Mehr dazu unter „Anwendungen“.</p>`));
   $$('.anwlink', m).forEach(b => b.onclick = () => go('anw'));
   m.appendChild(Trainer(setOf[id], { onSolve: renderNav }));
@@ -1271,7 +1434,8 @@ function cloudSummary() {
       last: ['Letzter Test', last ? `${TESTS.find(t => t.id === last.tid).name} · ${last.score}/${last.n} · ⏱${mmss(last.sec)}${last.away ? ' · 👀' + last.away : ''}${last.pass ? ' · bestanden' : ''}` : '–'],
       tests: ['Alle Testversuche', TESTS.map(t => (state.tests[t.id] || []).length ? t.id + ': ' + state.tests[t.id].map(a => a.score + '/' + a.n + (a.pass ? '✓' : '')).join(', ') : '').filter(Boolean).join(' · ') || '–'],
       running: ['Test läuft', state.run ? `${TESTS.find(t => t.id === state.run.tid).name} · Aufgabe ${state.run.i + 1}/${state.run.items.length}` : '–'],
-      away: ['🚪 Seite verlassen', state.away.n ? state.away.n + '× · ' + mmss(state.away.sec) : '–']
+      away: ['🚪 Seite verlassen', state.away.n ? state.away.n + '× · ' + mmss(state.away.sec) : '–'],
+      trepp: ['🏃 Treppenlauf', treppSummary()]
     } };
 }
 function paintHead() {
@@ -1283,7 +1447,7 @@ let reloadSoon = false;
 const hc = $('#hCalc'); if (hc) hc.onclick = rechner;
 $('#hOut').onclick = async () => { if (state.run) { toast('Gib zuerst den Test ab.'); return; } const ok = await Cloud.logout(window._outArm); if (!ok) { window._outArm = true; toast('⚠️ Noch nicht alles gespeichert. Tippe noch einmal auf „Abmelden“, dann geht Ungespeichertes verloren.', 7000); setTimeout(() => window._outArm = false, 8000); } };
 Cloud.init({ app: APP_ID, titel: TITEL, getState: () => JSON.parse(JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v)),
-  hasProgress: () => !!(state.name || Object.keys(state.ue).some(k => state.ue[k].n || state.ue[k].w) || Object.keys(state.tests).length || state.run),
+  hasProgress: () => !!(state.trepp || Object.keys(state.ue).some(k => state.ue[k].n || state.ue[k].w) || Object.keys(state.tests).length || state.run),
   setState: st => { const before = JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v); state = st ? Object.assign(fresh(), st) : fresh(); if (JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v) === before) return; persistLocal(); if (!reloadSoon) { reloadSoon = true; setTimeout(() => location.reload(), 50); } },
   getSummary: cloudSummary,
   onLogin: info => { if (info.voll) state.name = info.voll; if (info.klasse) state.klasse = info.klasse; persistLocal(); paintHead(); setTimeout(() => Cloud.changed(), 0); } });

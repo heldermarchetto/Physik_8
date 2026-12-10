@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physik 8: Wirkungsgrad-Experimente</title>
+<style>
+:root{--bg:#f4f6fb;--ink:#1d2433;--muted:#5b6475;--accent:#f2b705;--accent2:#2563eb;--ok:#16a34a;--bad:#dc2626;--line:#dde3ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+.top{position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+header{background:#1d2433;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}
+.hright{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;background:var(--accent);color:#1d2433}
+.hbtn{background:#334155;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:15px;cursor:pointer}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:8px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;font-size:16px;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.page{display:none}.page.active{display:block}
+h2{margin:6px 0 14px;font-size:27px}h3{margin:4px 0 10px;font-size:21px}
+.card{background:#fff;border-radius:16px;padding:18px 22px;margin:0 0 18px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.note{background:#f0fdf4;border-left:5px solid var(--ok);padding:10px 14px;border-radius:8px;margin:10px 0}
+.warn{background:#fff7ed;border-left:5px solid #f97316;padding:10px 14px;border-radius:8px;margin:10px 0}
+.en{color:var(--muted);font-style:italic}
+.btn{background:var(--accent2);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:17px;cursor:pointer;font-weight:600}
+.btn.sec{background:#e5e9f2;color:var(--ink)}.btn.green{background:var(--ok)}.btn.yellow{background:var(--accent);color:#1d2433}
+.btn.big{font-size:24px;padding:14px 34px;border-radius:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+input[type=text]{font-size:18px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;font-family:inherit;color:var(--ink);background:#fff}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:12px 20px;border-radius:12px;z-index:200;font-size:17px;max-width:90%}
+/* Bereiche */
+.cstat{font-size:14px;font-weight:700;padding:5px 10px;border-radius:10px;background:#334155;color:#e2e8f0;white-space:nowrap}
+.cstat:empty{display:none}
+.cstat.ok{color:#86efac}.cstat.busy,.cstat.foto{color:#fde68a}.cstat.off{color:#fca5a5}
+.fs-ov{position:fixed;inset:0;background:rgba(15,23,42,.75);display:flex;align-items:flex-start;justify-content:center;z-index:400;padding:40px 16px;overflow:auto}
+.fs-box{background:#fff;border-radius:20px;padding:22px 24px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.fs-box h2{margin:.1em 0 .3em;font-size:27px}
+.fs-sub{font-size:15px;color:var(--muted);font-weight:400}
+.fs-box label{display:block;font-weight:700;margin:12px 0 4px}
+.fs-box input{font:inherit;font-size:22px;width:100%;border:2px solid #cbd5e1;border-radius:12px;padding:10px 12px}
+.fs-box .go{margin-top:16px;width:100%;font-size:20px;padding:12px;border-radius:12px;border:0;background:var(--ok);color:#fff;font-weight:800;cursor:pointer}
+.fs-msg{margin-top:12px;font-weight:600;border-radius:10px;padding:8px 10px;display:none;font-size:16px}
+.fs-msg.bad{display:block;background:#fee2e2;color:#9b1c1c}.fs-msg.info{display:block;background:#eef2ff;color:#3730a3}
+/* ===== Lineare Gleichungen ===== */
+.tab.lock{opacity:.55}
+.tab.done::after{content:' ✅'}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.eqbig{font-size:26px;font-family:"Cambria Math","Times New Roman",serif}
+.math{font-family:"Cambria Math","Times New Roman",serif}
+.math i,.heft i{font-style:italic}
+/* Heft-Ansicht */
+.heft{background:#fffef7 repeating-linear-gradient(0deg,transparent 0 33px,#e7eef9 33px 34px);border:1px solid #e5e7eb;border-radius:12px;padding:10px 16px;font-family:"Cambria Math","Times New Roman",serif;font-size:23px;overflow-x:auto}
+.heft table{border-collapse:collapse}
+.heft td{padding:2px 6px;white-space:nowrap;height:34px}
+.heft td.l{text-align:right}.heft td.r{text-align:left}.heft td.rel{text-align:center;padding:2px 2px}
+.heft td.c{border-left:2px solid #1d2433;padding-left:10px;color:#1d4ed8;min-width:70px}
+.heft tr.fin td.l,.heft tr.fin td.r,.heft tr.fin td.rel{border-bottom:4px double #1d2433}
+.heft tr.bad td{background:#fee2e2}.heft tr.good td.l::before{content:'✓ ';color:var(--ok);font-family:system-ui}
+.heft .hn{color:#94a3b8;font-size:14px;font-family:system-ui;padding-right:8px}
+.heftlbl{font-size:14px;color:var(--muted);margin:10px 0 2px}
+/* Eingabe-Zeilen */
+.ed{margin:8px 0}
+.erow{display:flex;gap:6px;align-items:center;margin:5px 0}
+.erow .enum{width:26px;text-align:right;color:var(--muted);font-size:15px}
+.erow input{font-size:20px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;font-family:"Cambria Math","Times New Roman",serif;background:#fff;min-width:0}
+.erow .eeq{flex:1}
+.erow .ecmd{width:120px;color:#1d4ed8}
+.erow .ebar{font-size:26px;font-weight:700;color:#1d2433}
+.erow input[readonly]{background:#f1f5f9}
+.erow.bad input{border-color:var(--bad);background:#fff1f2}
+.erow.good input{border-color:#86efac}
+.eu{border:2px solid var(--line);background:#fff;border-radius:10px;font-size:20px;width:44px;height:40px;cursor:pointer;line-height:1}
+.eu.on{background:#1d2433;color:#fff;border-color:#1d2433}
+.keys{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.keys button{min-width:44px;height:40px;font-size:20px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;cursor:pointer;font-family:"Cambria Math","Times New Roman",serif}
+.fb{border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px}
+.fb.ok{background:#dcfce7;border-left:5px solid var(--ok)}
+.fb.bad{background:#fee2e2;border-left:5px solid var(--bad)}
+.fb.info{background:#eef2ff;border-left:5px solid #6366f1}
+.tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--muted);margin:4px 0 8px}
+.tbar b{color:var(--ink)}
+.tw{border-radius:8px;padding:3px 10px;font-weight:700}
+.tw.w1{background:#fef9c3;color:#854d0e}.tw.w2{background:#ffedd5;color:#9a3412}
+.prog{height:12px;background:#e5e9f2;border-radius:6px;overflow:hidden;margin:6px 0}
+.prog>div{height:100%;background:var(--ok)}
+.lockbox{background:#f1f5f9;border:2px dashed #94a3b8;border-radius:14px;padding:16px;color:#334155}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:8px 0}
+.step{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.step.cur{border-color:var(--accent2);box-shadow:0 0 0 3px #bfdbfe}
+.step.done{border-color:#86efac;background:#f0fdf4}
+.step.lock{opacity:.5;cursor:default}
+.step small{display:block;color:var(--muted)}
+.mc{display:grid;gap:8px;margin:10px 0}
+.mc button{text-align:left;font-size:22px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:"Cambria Math","Times New Roman",serif}
+.mc button.ok{border-color:var(--ok);background:#dcfce7}.mc button.no{border-color:var(--bad);background:#fee2e2}
+table.res{border-collapse:collapse;width:100%;font-size:16px}
+table.res th,table.res td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.res td.m{font-family:"Cambria Math","Times New Roman",serif;font-size:19px;white-space:nowrap}
+.big1{font-size:44px;font-weight:800}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.testhead{background:#1d2433;color:#fff;border-radius:14px;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.testhead .chip{background:#f2b705}
+body.testing nav .tab:not(.active){pointer-events:none;opacity:.35}
+/* Waage */
+.waage svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.wbeam,.wpan{transition:transform .7s ease}
+.wctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0}
+.wctl .btn{font-size:16px;padding:8px 12px}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.stepper button{border:0;background:#e5e9f2;font-size:20px;width:38px;height:38px;cursor:pointer}
+.stepper span{min-width:36px;text-align:center;font-weight:800;font-size:20px}
+.wmsg{text-align:center;font-weight:700;min-height:28px;margin:4px 0}
+.foto .fpages{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.fpage{border:1px solid var(--line);border-radius:10px;padding:6px;width:150px;text-align:center;font-size:14px;background:#fff}
+.fpage img{width:100%;height:110px;object-fit:cover;border-radius:6px;cursor:pointer}
+.fpage button{font-size:13px;margin-top:4px;border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:3px 8px;cursor:pointer}
+.bigbtn{display:inline-block;background:var(--accent2);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.ex{grid-template-columns:1fr}.erow .ecmd{width:92px}}
+/* ===== Physik 11 ===== */
+body{font-size:17px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.fbox{background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:10px 16px;margin:10px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:21px;text-align:center;overflow-x:auto}
+.fbox i,.q i,.mc i,.sol i,.theory i{font-family:"Cambria Math","Times New Roman",serif}
+.merk{background:#fefce8;border-left:5px solid #eab308;padding:10px 14px;border-radius:8px;margin:10px 0}
+.abi{background:#eff6ff;border-left:5px solid #2563eb;padding:10px 14px;border-radius:8px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.theory details>summary{list-style:none;cursor:pointer}.theory details>summary::-webkit-details-marker{display:none}
+.theory details>summary h2{display:inline}.theory details>summary::after{content:' ▾';color:var(--muted)}
+.theory h3{margin-top:18px;border-bottom:2px solid #e2e8f0;padding-bottom:3px}
+.theory h4{margin:6px 0}
+.sq{white-space:nowrap}.sq>span{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+.tab.bald{opacity:.6}
+table.tab1{border-collapse:collapse;margin:8px 0;font-size:15px}table.tab1 td,table.tab1 th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.btn.sm{font-size:14px;padding:6px 11px;border-radius:9px}
+.btn.sec.on{background:#1d2433;color:#fff}
+.sim canvas{display:block;margin:8px auto;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 16px;margin:6px 0}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:15px}.sl input{width:100%}.sl b{min-width:70px;text-align:right}
+.simout{background:#f8fafc;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:16px}
+table.simt td{padding:2px 10px}
+.trainer{border:2px solid #c7d2fe}
+.trhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.trhead h3{margin:0}
+.trprog{min-width:240px;font-size:15px;color:var(--muted)}
+.q{font-size:18px;margin:8px 0}
+.mc button{font-family:inherit;font-size:18px}
+.mc button.sel{border-color:var(--accent2);background:#dbeafe}
+.mc button:disabled{cursor:default}
+.ans input{font-size:20px;width:170px}.ans .pre{font-family:"Cambria Math","Times New Roman",serif;font-size:20px}.ans .unit{font-size:18px;font-weight:600}
+.sol{margin-top:6px}.hint{margin-top:6px}
+.tag{display:inline-block;background:#eef2ff;border-radius:8px;padding:1px 8px;font-size:14px;margin-right:4px}
+.anwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 14px}
+.anw h3{margin-top:0}
+td.qq{font-size:15px;max-width:520px}td.qq .fbox{font-size:16px;padding:4px 8px;margin:4px 0}
+.lksol{background:#f3e8ff;border:2px solid #a855f7;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.calcbox{position:fixed;right:14px;bottom:14px;z-index:300;background:#1e293b;color:#fff;border-radius:16px;padding:10px;width:240px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.calcbox.hidden{display:none}
+.calcbox .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.calcbox .cx{background:#334155;color:#fff;border:0;border-radius:8px;padding:3px 9px;cursor:pointer}
+.calcbox .cd{width:100%;box-sizing:border-box;font-size:22px;text-align:right;border-radius:8px;border:0;padding:6px 8px;margin-bottom:8px;background:#0f172a;color:#fff}
+.calcbox .ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calcbox .ck button{font-size:19px;padding:9px 0;border-radius:9px;border:0;background:#334155;color:#fff;cursor:pointer}
+.calcbox .ck button:active{background:#475569}
+.en{color:#64748b;font-style:italic;font-size:.92em}
+/* Treppenlauf-Experiment */
+.tribox{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:8px 12px;margin:8px 0}
+.trid{font-family:ui-monospace,monospace;font-size:22px;letter-spacing:3px;background:#1d2433;color:#fff;border-radius:8px;padding:2px 10px}
+.trstep{border-top:1px dashed var(--line);padding:6px 0 10px}.trstep h4{margin:8px 0;font-size:19px}
+.trf{display:inline-flex;align-items:center;gap:4px;margin:2px 10px 2px 0}.trf input{font-size:18px;width:110px;padding:5px 8px;border:2px solid #c7d2fe;border-radius:8px}
+label.chk{display:block;margin:6px 0}
+.trmc{margin:8px 0}.trmc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.tvtab{border-collapse:collapse;width:100%;font-size:18px}.tvtab td,.tvtab th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.tvbar{height:9px;background:#f1f5f9;border-radius:5px;margin:2px 0}.tvbar span{display:block;height:100%;border-radius:5px}.tvbar .n{background:#3b82f6}.tvbar .s{background:#ef4444}
+.tvmw td{font-weight:700;background:#f8fafc}
+.lkonly{border:2px dashed #a855f7}
+/* ===== Physik 8: Wirkungsgrad-Experimente ===== */
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.photo img{max-width:220px;max-height:160px;border-radius:8px;border:2px solid #86efac;cursor:zoom-in}
+.photo .pt{font-size:14px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.overlay img{max-width:95vw;max-height:92vh;border-radius:8px}
+.phwait{width:160px;height:110px;border-radius:8px;border:2px dashed #86efac;background:#f0fdf4;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+.pkt{float:right;background:#1d2433;color:#fff;border-radius:8px;padding:1px 9px;font-size:14px}
+.warnbox{background:#fef2f2;border-left:5px solid #dc2626;border-radius:8px;padding:4px 12px}
+.mwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 18px}
+.mwgrid label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+.mwgrid input,.ans input{font-size:18px;width:120px;padding:5px 8px;border:2px solid #c7d2fe;border-radius:8px}
+.ein label{display:block;margin:6px 0;font-size:17px}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:2px solid #c7d2fe;border-radius:12px}
+.chkl{display:flex;flex-wrap:wrap;gap:8px 16px}.chkl span{color:var(--muted)}.chkl span.ok{color:#166534;font-weight:600}
+table.bew td:first-child{text-align:left}table.abg td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <h1>Physik 8: Wirkungsgrad-Experimente</h1>
+  <div class="hright">
+    <span class="chip" id="hInfo"></span>
+    <span class="chip" id="hProg"></span>
+    
+    <span class="cstat" id="cloudStatus"></span>
+    <button class="hbtn hidden" id="hOut">🚪 Abmelden</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+</div>
+<main id="main"></main>
+
+<script>
+/* =====================================================================
+   👩‍🏫 LEHRKRAFT-MODUS: Wer mit einem Zugang der Klasse „LK“ angemeldet ist,
+   – bekommt keine 👀-Warnung beim Verlassen der Seite (und es wird nichts gezählt),
+   – kann alle Teile der Seite öffnen (auch Tests und gesperrte Schritte),
+   – sieht bei jeder Aufgabe die richtige Lösung (lila Kasten).
+   ===================================================================== */
+const LK = (function () {
+  const RE = /(^|[^a-z0-9])lk([^a-z0-9]|$)/i;
+  let on = false, wrapped = false;
+  const items = [];
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function wrapAway() {
+    if (wrapped) return; wrapped = true;
+    ['awayStart', 'awayEnd', 'awayAlarm'].forEach(n => {
+      try { const f = window[n]; if (typeof f === 'function') window[n] = function () { if (on) return; return f.apply(this, arguments); }; } catch (e) { }
+    });
+  }
+  function paintOne(x) {
+    let d = null; for (const c of x.el.children) if (c.classList && c.classList.contains('lksol')) d = c;
+    if (!on) { if (d) d.remove(); return; }
+    let t = ''; try { t = x.txt(); } catch (e) { t = ''; }
+    if (t == null || t === '') { if (d) d.remove(); return; }
+    if (!d) { d = document.createElement('div'); d.className = 'lksol'; x.el.appendChild(d); }
+    d.innerHTML = '👩‍🏫 <b>Lösung:</b> ' + (x.html ? t : escH(t));
+  }
+  function paint() { for (let i = items.length - 1; i >= 0; i--) { if (!items[i].el.isConnected) { items.splice(i, 1); continue; } paintOne(items[i]); } }
+  /** el: Element der Aufgabe · txt(): Lösungstext · html: true, wenn txt() HTML liefert */
+  function reg(el, txt, html) { if (!el) return; const x = { el, txt, html: !!html }; items.push(x); if (on) paintOne(x); }
+  function banner() {
+    let b = document.getElementById('lkBanner');
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'lkBanner'; b.title = 'Lehrkraft-Modus: Lösungen sichtbar · alles freigeschaltet · keine 👀-Meldung'; b.textContent = '👩‍🏫 Lehrkraft-Modus'; b.onclick = () => b.classList.toggle('lk-open'); document.body.appendChild(b); }
+  }
+  function check() {
+    wrapAway();
+    let u = null; try { u = (typeof Cloud !== 'undefined' && Cloud.active && Cloud.active()) ? Cloud.user() : null; } catch (e) { }
+    const v = !!(u && RE.test(String(u.klasse || '')));
+    if (v === on) return;
+    on = v; document.body.classList.toggle('lk-mode', on); banner();
+    try { const ao = document.getElementById('awayOv'); if (on && ao) ao.remove(); } catch (e) { }
+    try { if (typeof window.LK_ON_CHANGE === 'function') window.LK_ON_CHANGE(on); } catch (e) { }
+    paint();
+  }
+  function boot() {
+    const st = document.createElement('style');
+    st.textContent = `.lksol{margin:8px 0 2px;background:#f3e8ff;border:2px dashed #7c3aed;border-radius:10px;padding:6px 10px;color:#4c1d95;font-size:.95em;line-height:1.45}
+#lkBanner{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:8600;background:#7c3aed;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
+#lkBanner.lk-open::after{content:' · Lösungen sichtbar · alles frei · keine 👀-Meldung'}
+@media print{.lksol,#lkBanner{display:none!important}}`;
+    document.head.appendChild(st);
+    check(); setInterval(check, 1000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+  return { on: () => on, reg, paint, check };
+})();
+
+</script>
+<script>
+/* ---------- Kamera / Dateiauswahl: zählt NICHT als „Seite verlassen“ ----------
+   Pause beginnt beim Tippen auf den Foto-Knopf. Sie endet, sobald das Foto zurück ist („change“/„cancel“)
+   oder die Seite wieder sichtbar ist – plus ein paar Sekunden. Wer länger als 3 Minuten weg ist, wird trotzdem gemeldet. */
+const CAM_MAX = 180000;
+let CAM_UNTIL = 0, CAM_HID = 0;
+function camOpen(inp) {
+  CAM_UNTIL = Date.now() + CAM_MAX; CAM_HID = 0;
+  if (inp && !inp._camHook) { inp._camHook = 1; const end = () => { CAM_UNTIL = Date.now() + 5000; }; inp.addEventListener('change', end); inp.addEventListener('cancel', end); }
+}
+const camActive = () => Date.now() < CAM_UNTIL && !(CAM_HID && Date.now() - CAM_HID > CAM_MAX);
+(function () {
+  const orig = HTMLInputElement.prototype.click;
+  HTMLInputElement.prototype.click = function () { if (this.type === 'file') camOpen(this); return orig.apply(this, arguments); };
+  const hit = e => { const t = e.target; if (!t || !t.closest) return; const i = t.closest('input[type=file]') || (t.closest('label') && t.closest('label').querySelector('input[type=file]')); if (i) camOpen(i); };
+  ['touchstart', 'pointerdown', 'mousedown', 'click'].forEach(ev => document.addEventListener(ev, hit, true));
+  const back = () => { if (Date.now() < CAM_UNTIL) CAM_UNTIL = Math.min(CAM_UNTIL, Date.now() + 8000); };   // wieder auf der Seite → Schutz endet bald
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { if (Date.now() < CAM_UNTIL && !CAM_HID) CAM_HID = Date.now(); } else back(); }, true);
+  window.addEventListener('focus', back, true);
+})();
+
+/* ---------- Pop-up nach dem Zurückkommen: 👀 – wird gemeldet ---------- */
+function awayAlarm(sec, inTest) {
+  if (!document.getElementById('awayCss')) {
+    const st = document.createElement('style'); st.id = 'awayCss';
+    st.textContent = `#awayOv{position:fixed;inset:0;z-index:99999;background:rgba(60,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#awayBox{background:#fff;border:6px solid #d62828;border-radius:22px;max-width:460px;width:100%;padding:22px 22px 18px;text-align:center;font-family:inherit;color:#222;animation:awayBlink .8s ease-in-out 6;box-shadow:0 0 0 0 rgba(214,40,40,.7)}
+#awayBox .eyes{font-size:64px;line-height:1;margin-bottom:8px;animation:awayEyes 1.2s ease-in-out infinite}
+#awayBox h2{margin:4px 0 8px;color:#b00020;font-size:1.45rem}
+#awayBox p{margin:6px 0;font-size:1.05rem}
+#awayBox .en{color:#777;font-size:.9rem}
+#awayBox button{margin-top:12px;background:#d62828;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:1.05rem;font-weight:700;cursor:pointer}
+@keyframes awayBlink{0%,100%{border-color:#d62828;background:#fff;box-shadow:0 0 0 0 rgba(214,40,40,.7)}50%{border-color:#ff8a8a;background:#ffe3e3;box-shadow:0 0 0 14px rgba(214,40,40,0)}}
+@keyframes awayEyes{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){#awayBox,#awayBox .eyes{animation:none}}`;
+    document.head.appendChild(st);
+  }
+  const old = document.getElementById('awayOv'); if (old) old.remove();
+  const s = Math.max(0, Math.round(sec || 0)), t = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const ov = document.createElement('div'); ov.id = 'awayOv';
+  ov.innerHTML = `<div id="awayBox" role="alertdialog" aria-modal="true"><div class="eyes">👀👀</div>
+    <h2>Du hast die Seite verlassen!</h2>
+    <p>Du warst <b>${t} min</b> ${inTest ? '<b>während des Tests</b> ' : ''}in einem anderen Tab oder in einer anderen App.</p>
+    <p><b>Das wird deiner Lehrkraft gemeldet.</b></p>
+    <p class="en">You left this page${inTest ? ' during the test' : ''}. This will be reported to your teacher.</p>
+    <button type="button">OK – ich bleibe auf dieser Seite</button></div>`;
+  ov.querySelector('button').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { }
+}
+
+/* ================= ☁️ Online speichern (Google Sheets + Drive) – Version 2 =================
+   Gleicher Baustein für alle Übungsseiten. Die Seite liefert:
+     app, titel, getState(), setState(st|null), getSummary(), onLogin(info), hasProgress()
+     optional: photos() → [{key, ph}]  (ph = {src, w, h, t, fid}),  onPhotos()
+   Server-Adresse: Link-Parameter ?s=<ID>  (oder STANDARD_ID unten eintragen).
+   Ohne Server-ID arbeitet die Seite wie früher nur auf dem Gerät.                           */
+const Cloud=(function(){
+  const STANDARD_ID='';           // optional: ID aus der Web-App-URL …/macros/s/<ID>/exec
+  const LOGIN_KEY='fs-login';
+  const TXT={ok:'☁️ Gespeichert',busy:'⏳ Speichert …',foto:'⏳ Foto wird hochgeladen …',off:'⚠️ Offline – wird später gespeichert',lokal:'💾 Nur auf diesem Gerät'};
+  const ERR={login:'Benutzername oder PIN ist falsch. Versuche es noch einmal.',
+    gesperrt:'Zu viele falsche Versuche. Warte 10 Minuten oder frag deine Lehrerin / deinen Lehrer.',
+    klasse:'Diese Seite ist für deine Klasse nicht freigeschaltet. Frag deine Lehrerin / deinen Lehrer.',
+    netz:'Keine Verbindung zum Internet. Prüfe das WLAN und versuche es noch einmal.',
+    server:'Der Server antwortet nicht richtig. Versuche es gleich noch einmal.',
+    plogin:'Benutzername oder PIN vom Partner ist falsch.',pgesperrt:'Zu viele falsche Versuche mit diesem Benutzernamen. Wartet 10 Minuten.',
+    pklasse:'Diese Seite ist für die Klasse vom Partner nicht freigeschaltet.',pselbst:'Das bist du selbst. Gib den Benutzernamen von deinem Partner ein.',
+    pschon:'Dieser Partner ist schon in eurer Gruppe.',pandere:'Dieser Partner ist schon in einer anderen Gruppe. Er muss dort zuerst „Gruppe verlassen“.',
+    pvoll:'Die Gruppe ist voll (höchstens 4 Personen).',pnicht:'Diese Person ist nicht in der Gruppe.',
+    aktion:'Der Server kennt Partnerarbeit noch nicht. Die Lehrkraft muss die neue Code.gs bereitstellen.'};
+  let C=null,login=null,server='',gruppe=null,grpKnown=false,ready=false,early=false,dirty=false,timer=null,sending=null,lastSent='',lastSendAt=0,suppress=false,status='',photoRun=null,photoFail=0;
+  const qs=new URLSearchParams(location.search);
+  const idOk=s=>/^[A-Za-z0-9_-]{20,}$/.test(s||'');
+  const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
+  const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  const metaKey=()=>'fs-meta-'+C.app;
+  const meta=()=>lsGet(metaKey())||{};
+  const grpU=()=>gruppe&&gruppe.leiter?gruppe.leiter.u:(login?login.u:'');   // wem gehört der gemeinsame Stand?
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pageLink=()=>location.origin+location.pathname;
+  const photoList=()=>C.photos?C.photos().filter(p=>p.ph):[];
+  const photosPending=()=>photoList().some(p=>p.ph.src&&!p.ph.fid);
+
+  function setStatus(k){status=k;['cloudStatus','cloudStatus2'].forEach(id=>{const e=document.getElementById(id);if(e){e.textContent=TXT[k]||'';e.className='cstat'+(id==='cloudStatus2'?' big ':' ')+k;}});}
+  function idle(){setStatus(dirty?'busy':photosPending()?(status==='off'?'off':'foto'):'ok');}
+  async function call(s,body,keep){
+    const txt=JSON.stringify(body);
+    const r=await fetch('https://script.google.com/macros/s/'+s+'/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:txt,keepalive:!!keep&&txt.length<60000,redirect:'follow'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }
+  const base=()=>({u:login.u,p:login.p,app:C.app,titel:C.titel,link:pageLink()});
+
+  /* ---- Anmelde-Fenster ---- */
+  function showLogin(s,u,msg){
+    let ov=document.getElementById('fsLogin');if(ov)ov.remove();
+    ov=document.createElement('div');ov.id='fsLogin';ov.className='fs-ov';
+    ov.innerHTML=`<form class="fs-box" autocomplete="on"><h2>👋 Anmelden</h2>
+      <div class="fs-sub">${C.titel}</div>
+      <label for="fsU">Benutzername <span class="fs-sub">(user name)</span></label>
+      <input id="fsU" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="z. B. 8b-07">
+      <label for="fsP">PIN <span class="fs-sub">(secret number)</span></label>
+      <input id="fsP" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+      <button class="go" type="submit">Los geht's ▶</button><div class="fs-msg" id="fsMsg"></div></form>`;
+    document.body.appendChild(ov);
+    const uI=ov.querySelector('#fsU'),pI=ov.querySelector('#fsP'),m=ov.querySelector('#fsMsg'),b=ov.querySelector('.go');
+    const say=(cls,t)=>{m.className='fs-msg '+cls;m.textContent=t;};
+    if(u)uI.value=u;if(msg)say('bad',msg);
+    setTimeout(()=>(u?pI:uI).focus(),50);
+    ov.querySelector('form').onsubmit=async e=>{e.preventDefault();
+      const cu=uI.value.trim().toLowerCase(),cp=pI.value.trim();
+      if(!cu||!cp){say('bad','Bitte Benutzername und PIN eingeben.');return;}
+      b.disabled=true;say('info','⏳ Einen Moment …');
+      try{const r=await call(s,{action:'login',u:cu,p:cp,app:C.app,titel:C.titel,link:pageLink()});
+        if(!r.ok){say('bad',ERR[r.err]||ERR.server);b.disabled=false;pI.value='';pI.focus();return;}
+        login={u:cu,p:cp,s,name:r.name||'',voll:r.voll||r.name||'',klasse:r.klasse||''};lsSet(LOGIN_KEY,login);
+        ov.remove();setGroup(r.gruppe);applyServer(r.data);C.onLogin(login);
+      }catch(err){say('bad',ERR.netz);b.disabled=false;}
+    };
+  }
+
+  /* ---- Abgleich Gerät ↔ Server: der neuere Stand gewinnt ---- */
+  function applyServer(d){
+    const m=meta();
+    let localT=m.t||0;
+    if((m.owner&&m.owner!==login.u)||(m.owner&&(m.grp||m.owner)!==grpU())){suppress=true;C.setState(null);suppress=false;localT=0;}  // Stand eines anderen Kindes / einer anderen Gruppe vom Gerät entfernen
+    const serverT=(d&&d.state)?(d.t||0):-1;
+    if(serverT>localT||(serverT>=0&&serverT===localT&&!hasLocal())){
+      suppress=true;C.setState(d.state);suppress=false;
+      lsSet(metaKey(),{owner:login.u,grp:grpU(),t:serverT});lastSent=JSON.stringify(C.getState());dirty=false;
+    }else if(serverT>=0&&serverT===localT){
+      lsSet(metaKey(),{owner:login.u,grp:grpU(),t:localT});lastSent=JSON.stringify(C.getState());dirty=false;   // schon gleich
+      if(early){lastSent='';lsSet(metaKey(),{owner:login.u,grp:grpU(),t:Date.now()});dirty=true;send();}   // Änderungen vor dem Laden (z. B. offline)
+    }else{
+      lsSet(metaKey(),{owner:login.u,grp:grpU(),t:localT});
+      if(localT>0||(!m.owner&&hasLocal())){dirty=true;send();}
+    }
+    ready=true;early=false;idle();syncPhotos();
+    setTimeout(changed,0);   // Änderungen seit dem Öffnen (z. B. Name) jetzt melden
+  }
+  const hasLocal=()=>C.hasProgress?!!C.hasProgress():true;
+
+  function changed(){
+    if(suppress||!login)return;
+    if(!ready){early=true;return;}   // erst nach dem Abgleich mit dem Server – sonst überschreibt ein altes iPad neuere Arbeit
+    syncPhotos();
+    const js=JSON.stringify(C.getState());if(js===lastSent)return;
+    lsSet(metaKey(),{owner:login.u,grp:grpKnown?grpU():(meta().grp||login.u),t:Date.now()});dirty=true;   // Gruppe erst nach dem Laden sicher bekannt
+    if(status!=='off')setStatus('busy');schedule();
+  }
+  function schedule(){if(timer)return;const wait=Math.max(3000,8000-(Date.now()-lastSendAt));timer=setTimeout(()=>{timer=null;send();},wait);}
+  function send(keep){
+    if(!login||!dirty)return Promise.resolve(true);
+    if(sending)return sending;
+    const st=C.getState(),js=JSON.stringify(st);
+    if(js===lastSent){dirty=false;idle();return Promise.resolve(true);}
+    setStatus('busy');
+    sending=call(login.s,Object.assign(base(),{action:'save',t:meta().t||Date.now(),state:st,sum:C.getSummary()}),keep)
+      .then(r=>{if(r.ok){if('gruppe' in r&&JSON.stringify(r.gruppe)!==JSON.stringify(gruppe)){setGroup(r.gruppe);}lastSent=js;dirty=JSON.stringify(C.getState())!==js;idle();return !dirty;}
+        if(r.err==='login'||r.err==='klasse'||r.err==='gesperrt'){forceLogout(ERR[r.err]);return false;}
+        setStatus('off');return false;})
+      .catch(()=>{setStatus('off');return false;})
+      .finally(()=>{sending=null;lastSendAt=Date.now();if(dirty&&login)schedule();});
+    return sending;
+  }
+
+  /* ---- Fotos: hochladen (Google Drive) und auf neuem Gerät wieder holen ---- */
+  function syncPhotos(){
+    if(!login||!C.photos||photoRun)return photoRun||Promise.resolve();
+    photoRun=(async()=>{
+      for(let loop=0;loop<20;loop++){
+        const up=photoList().find(p=>p.ph.src&&!p.ph.fid);
+        const down=photoList().find(p=>p.ph.fid&&!p.ph.src&&!p.ph.missing);
+        const job=up||down;if(!job||!login)break;
+        const ph=job.ph,src=ph.src;
+        if(up)setStatus('foto');
+        try{
+          const r=await call(login.s,Object.assign(base(),up?{action:'photo',key:job.key,data:src,sum:C.getSummary()}:{action:'photoGet',id:ph.fid}));
+          if(!r.ok){
+            if(r.err==='login'||r.err==='klasse'||r.err==='gesperrt'){forceLogout(ERR[r.err]);break;}
+            if(down)ph.missing=true;   // Foto nicht mehr auf dem Server
+            else{photoFail++;setStatus('off');break;}
+          }else if(up){if(ph.src===src){ph.fid=r.id;photoFail=0;}}
+          else ph.src=r.data;
+          C.onPhotos&&C.onPhotos();
+          if(up)changed();
+        }catch(e){photoFail++;setStatus('off');break;}
+      }
+    })().finally(()=>{photoRun=null;if(status!=='off')idle();});
+    return photoRun;
+  }
+
+  /* ---- Partnerarbeit ---- */
+  let grpEl=null;
+  function setGroup(g){gruppe=g||null;grpKnown=true;if(grpEl)renderGroup(grpEl);if(C.onGroup){const sp=suppress;suppress=true;try{C.onGroup(gruppe,login);}finally{suppress=sp;}}}   // ohne „geändert“ (sonst würde der alte Stand hochgeladen)
+  function others(){if(!gruppe||!login)return [];return [gruppe.leiter].concat(gruppe.partner).filter(m=>m.u!==login.u);}
+  function renderGroup(el){
+    grpEl=el;if(!el)return;
+    if(!login){el.innerHTML='';return;}
+    const me=login.u,mem=gruppe?[gruppe.leiter].concat(gruppe.partner):[{u:me,name:login.voll||me}];
+    el.innerHTML=`<div class="grp"><div class="grp-h">👥 Wer arbeitet zusammen? <span class="fs-sub">(group)</span></div>
+      <ul class="grp-l">${mem.map(m=>`<li><span>👤 <b>${esc(m.name)}</b> <span class="fs-sub">${esc(m.u)}</span>${m.u===me?' <span class="grp-du">du</span>':''}</span>
+        ${gruppe&&m.u!==gruppe.leiter.u?`<button class="grp-x" data-u="${esc(m.u)}">${m.u===me?'🚪 Gruppe verlassen':'✖ entfernen'}</button>`:''}</li>`).join('')}</ul>
+      ${mem.length<4?'<button class="btn sec grp-add" type="button">➕ Partner hinzufügen</button>':''}
+      <p class="grp-tip">Dein Partner gibt hier <b>seinen eigenen</b> Benutzernamen und seine PIN ein. Dann wird eure Arbeit für <b>alle in der Gruppe</b> gespeichert.
+      Arbeitet zusammen an <b>einem</b> iPad. <span class="en">(your partner logs in here – the work is saved for everybody)</span></p></div>`;
+    const add=el.querySelector('.grp-add');if(add)add.onclick=()=>addDialog();
+    el.querySelectorAll('.grp-x').forEach(b=>{let arm=false;b.onclick=async()=>{
+      const self=b.dataset.u===me;
+      if(!arm){arm=true;b.classList.add('arm');b.textContent=self?'⚠️ Wirklich verlassen? Du behältst eine Kopie. Nochmal tippen!':'⚠️ Wirklich entfernen? Nochmal tippen!';setTimeout(()=>{arm=false;renderGroup(el);},5000);return;}
+      b.disabled=true;b.textContent='⏳ …';
+      try{await send();const r=await call(login.s,Object.assign(base(),{action:'partnerWeg',pu:b.dataset.u}));
+        if(!r.ok){alertBox(ERR[r.err]||ERR.server);if(r.gruppe!==undefined)setGroup(r.gruppe);renderGroup(el);return;}
+        if(self){lsSet(metaKey(),null);lastSent='';suppress=true;C.setState(null);suppress=false;location.reload();return;}
+        setGroup(r.gruppe);dirty=true;lastSent='';send();
+      }catch(e){alertBox(ERR.netz);renderGroup(el);}};});
+  }
+  function alertBox(t){const ov=document.createElement('div');ov.className='fs-ov';ov.innerHTML=`<div class="fs-box"><p style="font-size:18px">${esc(t)}</p><button class="go" type="button">OK</button></div>`;ov.querySelector('.go').onclick=()=>ov.remove();document.body.appendChild(ov);}
+  function addDialog(){
+    const ov=document.createElement('div');ov.className='fs-ov';
+    ov.innerHTML=`<form class="fs-box" autocomplete="off"><h2>👥 Partner hinzufügen</h2>
+      <div class="fs-sub">Gib das iPad deinem Partner. Er tippt <b>seine eigenen</b> Daten ein. <span class="en">(partner types his/her own login)</span></div>
+      <label for="gpU">Benutzername vom Partner <span class="fs-sub">(user name)</span></label>
+      <input id="gpU" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="z. B. 8b-12">
+      <label for="gpP">PIN vom Partner <span class="fs-sub">(secret number)</span></label>
+      <input id="gpP" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••">
+      <button class="go" type="submit">Verbinden 🤝</button><button class="go grp-cancel" type="button">Abbrechen</button><div class="fs-msg" id="gpMsg"></div></form>`;
+    document.body.appendChild(ov);
+    const uI=ov.querySelector('#gpU'),pI=ov.querySelector('#gpP'),m=ov.querySelector('#gpMsg'),b=ov.querySelector('.go');
+    const say=(cls,t)=>{m.className='fs-msg '+cls;m.innerHTML=t;};
+    ov.querySelector('.grp-cancel').onclick=()=>ov.remove();
+    setTimeout(()=>uI.focus(),50);
+    let force=false;
+    ov.querySelector('form').onsubmit=async e=>{e.preventDefault();
+      const pu=uI.value.trim().toLowerCase(),pp=pI.value.trim();
+      if(!pu||!pp){say('bad','Bitte Benutzername und PIN eingeben.');return;}
+      b.disabled=true;say('info','⏳ Einen Moment …');
+      try{await send();
+        const r=await call(login.s,Object.assign(base(),{action:'partnerAdd',pu,pp,force}));
+        if(!r.ok){
+          if(r.err==='peigen'){force=true;b.disabled=false;b.textContent='Trotzdem verbinden 🤝';
+            say('bad',`⚠️ ${esc(r.name||pu)} hat an dieser Seite schon <b>allein</b> gearbeitet. Wenn ihr verbindet, arbeitet ${esc(r.name||pu)} ab jetzt mit <b>eurer</b> Arbeit weiter. (Die eigene Arbeit wird für die Lehrkraft gesichert.)`);return;}
+          if(r.gruppe!==undefined)setGroup(r.gruppe);
+          say('bad',ERR[r.err]||ERR.server);b.disabled=false;pI.value='';return;}
+        ov.remove();setGroup(r.gruppe);dirty=true;lastSent='';send();
+      }catch(err){say('bad',ERR.netz);b.disabled=false;}
+    };
+  }
+
+  let loading=false;
+  function loadNow(){   // ersten Stand vom Server holen; ohne Internet: später nochmal versuchen
+    if(!login||ready||loading)return;loading=true;
+    call(login.s,Object.assign(base(),{action:'load'}))
+      .then(r=>{if(r.ok){setGroup(r.gruppe);applyServer(r.data);}else if(r.err==='login'||r.err==='klasse'||r.err==='gesperrt')forceLogout(ERR[r.err]);else{setStatus('off');setTimeout(loadNow,15000);}})
+      .catch(()=>{setStatus('off');setTimeout(loadNow,15000);})
+      .finally(()=>{loading=false;});
+  }
+
+  function flush(){if(dirty&&login){clearTimeout(timer);timer=null;send(true);}}
+  function forceLogout(msg){const s=login.s,u=login.u;login=null;gruppe=null;grpKnown=false;ready=false;lsSet(LOGIN_KEY,null);setStatus('');showLogin(s,u,msg);}
+
+  return {
+    init(opts){C=opts;
+      window.addEventListener('online',()=>{if(login&&!ready){loadNow();return;}if(dirty)send();syncPhotos();});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
+      window.addEventListener('pagehide',flush);
+      setInterval(()=>{if(dirty&&!sending)send();if(photosPending())syncPhotos();},30000);
+      const sP=qs.get('s'),uP=(qs.get('u')||'').trim().toLowerCase();
+      login=lsGet(LOGIN_KEY);
+      const s=idOk(sP)?sP:(login&&idOk(login.s)?login.s:(idOk(STANDARD_ID)?STANDARD_ID:''));
+      if(!s){login=null;setStatus('lokal');return;}
+      server=s;
+      if(login&&(login.s!==s||(uP&&uP!==login.u))){login=null;lsSet(LOGIN_KEY,null);}
+      if(!login){showLogin(s,uP);return;}
+      C.onLogin(login);setStatus('busy');
+      loadNow();
+    },
+    changed,
+    paint:()=>setStatus(status),
+    async now(){if(!login)return false;if(dirty||lastSent==='')dirty=true;await send();await syncPhotos();return !dirty&&!photosPending();},
+    active:()=>!!login,
+    configured:()=>!!server,
+    user:()=>login,
+    ki:()=>login&&server?call(login.s,Object.assign(base(),{action:'ki'})):Promise.resolve(null),   // KI-Rückmeldung zu Heft-Fotos
+    aktion:(a,extra)=>login&&server?call(login.s,Object.assign(base(),extra||{},{action:a})):Promise.resolve(null),   // weitere Server-Aktionen (z. B. Operator-Aufgaben)
+    gruppe:()=>gruppe,
+    partnerNamen:()=>others().map(m=>m.name),
+    renderGroup,
+    /* Abmelden. Liefert false, wenn noch nicht alles gespeichert ist (dann force=true zum Erzwingen). */
+    async logout(force){
+      if(!login)return true;
+      if(dirty||photosPending()){await send();await syncPhotos();if((dirty||photosPending())&&!force)return false;}
+      const s=login.s;login=null;gruppe=null;grpKnown=false;ready=false;lsSet(LOGIN_KEY,null);lsSet(metaKey(),null);lastSent='';dirty=false;setStatus('');
+      suppress=true;C.setState(null);suppress=false;showLogin(s,'');return true;
+    }
+  };
+})();
+
+/* =====================================================================
+   🧮 Physik 11 – Bausteine: Zahlen, Formeln, Aufgaben-Generatoren
+   Aufgabe = { kind:'mc'|'num'|'faktor', q, opts, c, why[], a, tol, unit, pre, hint, sol, tgt }
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+function h(tag, attrs = {}, html = '') { const e = document.createElement(tag); for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (html) e.innerHTML = html; return e; }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const shuffle = (a, r = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const RI = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+const PICK = (r, a) => a[Math.floor(r() * a.length)];
+
+/* ---------- Konstanten ---------- */
+const K = { g: 10 };   // Klasse 8: g ≈ 10 N/kg
+
+/* ---------- Zahlen schreiben und lesen ---------- */
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const sup = s => String(s).split('').map(c => SUP[c] || c).join('');
+/** deutsche Schreibweise, sig gültige Ziffern; große/kleine Zahlen mit Zehnerpotenz */
+function fz(x, sig = 3) {
+  if (!isFinite(x)) return '–'; if (x === 0) return '0';
+  const ex = Math.floor(Math.log10(Math.abs(x)));
+  if (ex >= -2 && ex < 5) { const d = Math.max(0, sig - 1 - ex); return (+x.toFixed(Math.min(d, 6))).toLocaleString('de-DE', { maximumFractionDigits: 6, useGrouping: false }); }
+  let m = x / Math.pow(10, ex); m = +m.toFixed(sig - 1); let e2 = ex; if (Math.abs(m) >= 10) { m /= 10; e2++; }
+  return m.toLocaleString('de-DE', { maximumFractionDigits: sig - 1, useGrouping: false }) + ' · 10' + sup(e2);
+}
+/** Eingabe → Zahl: 1,2e-5 · 1,2·10^-5 · 1,2*10^(-5) · 1,2 x 10⁻⁵ · 3/4 · ½ */
+function parseNum(s) {
+  if (s == null) return NaN;
+  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.').replace(/½/g, '0.5').replace(/¼/g, '0.25').replace(/¾/g, '0.75').replace(/⅓/g, '(1/3)');
+  t = t.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + m.split('').map(c => ({ '⁻': '-', '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 })[c]).join(''));
+  t = t.replace(/(\d)[x×·*]10\^?\(?(-?\d+)\)?/i, '$1e$2').replace(/^10\^\(?(-?\d+)\)?$/, '1e$1');
+  if (/^\(?-?\d*\.?\d+\)?\/\(?-?\d*\.?\d+\)?$/.test(t)) { const [a, b] = t.replace(/[()]/g, '').split('/'); return parseFloat(a) / parseFloat(b); }
+  t = t.replace(/[()]/g, '');
+  if (!/^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(t)) return NaN;
+  return parseFloat(t);
+}
+const near = (v, a, tol) => Math.abs(v - a) <= Math.max(Math.abs(a) * tol, 1e-300);
+
+/* ---------- Formeln darstellen ---------- */
+const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const sq = a => `<span class="sq">√<span>${a}</span></span>`;
+/** Symbol: 'Q_1' → <i>Q</i><sub>1</sub>, 'ε_0', 'ε_r', 'U_A', Zahlen bleiben aufrecht */
+function sym(s) {
+  if (/^[\d½¼π·\s]+$/.test(s)) return s;
+  const m = String(s).match(/^([^_]+)(?:_(.+))?$/);
+  return `<i>${m[1]}</i>${m[2] ? `<sub>${m[2]}</sub>` : ''}`;
+}
+const expS = e => e === 1 ? '' : e === 0.5 ? '<sup>½</sup>' : e === -0.5 ? '<sup>−½</sup>' : sup(e);
+const pow = (s, e) => sym(s) + expS(e);
+/** Monom {sym: Exponent} als Bruch; p = Gesamtpotenz (1, −1, ½, −½) */
+function monoHTML(M, p = 1) {
+  if (p < 0) { const N = {}; for (const k in M) N[k] = -M[k]; M = N; p = -p; }
+  if (M['½'] < 0) { M = Object.assign({}, M); M['2'] = (M['2'] || 0) - M['½']; delete M['½']; }
+  if (M['2'] < 0 && !M['½']) { M = Object.assign({}, M); }
+  const ord = Object.keys(M).filter(k => M[k] !== 0).sort((a, b) => (/^[\d½π]/.test(a) ? -1 : 0) - (/^[\d½π]/.test(b) ? -1 : 0));
+  const num = ord.filter(k => M[k] > 0).map(k => pow(k, M[k])), den = ord.filter(k => M[k] < 0).map(k => pow(k, -M[k]));
+  const n = num.length ? num.join(' · ') : '1';
+  let x = den.length ? fr(n, den.join(' · ')) : n;
+  if (p === 0.5) x = sq(x);
+  return x;
+}
+const monoKey = (M, p) => { if (p < 0) { const N = {}; for (const k in M) N[k] = -M[k]; M = N; p = -p; } return Object.keys(M).filter(k => M[k]).sort().map(k => k + M[k]).join('|') + '^' + p; };
+
+/* ---------- Formel-Sammlung Klasse 8 ---------- */
+const FORMELN = [
+  { id: 'arb', name: 'Mechanische Arbeit', l: 'W', r: { 'F': 1, 's': 1 }, fix: [], kap: 'arbeit', v: { W: 'die Arbeit W', F: 'die Kraft F', s: 'der Weg s' } },
+  { id: 'hub', name: 'Hubarbeit', l: 'W', r: { 'F_G': 1, 'h': 1 }, fix: [], kap: 'arbeit', v: { W: 'die Hubarbeit W', F_G: 'die Gewichtskraft F_G', h: 'die Höhe h' } },
+  { id: 'fg', name: 'Gewichtskraft', l: 'F_G', r: { 'm': 1, 'g': 1 }, fix: ['g'], kap: 'arbeit', v: { F_G: 'die Gewichtskraft F_G', m: 'die Masse m' } },
+  { id: 'leis', name: 'Leistung', l: 'P', r: { 'W': 1, 't': -1 }, fix: [], kap: 'leistung', v: { P: 'die Leistung P', W: 'die Arbeit W', t: 'die Zeit t' } },
+  { id: 'epot', name: 'Lageenergie', l: 'E_pot', r: { 'm': 1, 'g': 1, 'h': 1 }, fix: ['g'], kap: 'energie', v: { E_pot: 'die Lageenergie E_pot', m: 'die Masse m', h: 'die Höhe h' } },
+  { id: 'ekin', name: 'Bewegungsenergie', l: 'E_kin', r: { '½': 1, 'm': 1, 'v': 2 }, fix: ['½'], kap: 'energie', v: { E_kin: 'die Bewegungsenergie E_kin', m: 'die Masse m', v: 'die Geschwindigkeit v' }, nurFak: true },
+  { id: 'eta', name: 'Wirkungsgrad', l: 'η', r: { 'E_nutz': 1, 'E_zu': -1 }, fix: [], kap: 'erhalt', v: { η: 'der Wirkungsgrad η', E_nutz: 'die nutzbare Energie', E_zu: 'die zugeführte Energie' }, nurUmf: true }
+];
+const FML = id => FORMELN.find(f => f.id === id);
+function formelHTML(f) {
+  const M = Object.assign({}, f.r), hasHalf = Object.values(M).some(e => Math.abs(e) === 0.5);
+  if (hasHalf) { const N = {}; for (const k in M) N[k] = M[k] * 2; return `${sym(f.l)} = ${monoHTML(N, 0.5)}`; }
+  return `${sym(f.l)} = ${monoHTML(M)}`;
+}
+/** f nach Symbol s auflösen → {M, p} mit s = (M)^p */
+function aufloesen(f, s) {
+  if (s === f.l) { const M = Object.assign({}, f.r); if (Object.values(M).some(e => Math.abs(e) === 0.5)) { for (const k in M) M[k] *= 2; return { M, p: 0.5 }; } return { M, p: 1 }; }
+  const e = f.r[s], M = { [f.l]: 1 };
+  for (const k in f.r) if (k !== s) M[k] = -f.r[k];
+  // M^(1/e): Exponenten ganzzahlig halten
+  let p = 1 / e;
+  if (Math.abs(p) === 2) { for (const k in M) M[k] *= 2; p = p / 2; }   // e = ±½ → quadrieren
+  if (Math.abs(p) === 0.5 || Math.abs(p) === 1) return { M, p };
+  return { M, p };
+}
+const solHTML = (f, s) => { const x = aufloesen(f, s); return `${sym(s)} = ${monoHTML(x.M, x.p)}`; };
+
+/* ---------- Generator: Formel umstellen (Äquivalenzumformung) ---------- */
+function genUmstellen(r, kap) {
+  const pool = FORMELN.filter(f => !f.nurFak && (!kap || kap.includes(f.kap)));
+  const f = PICK(r, pool), cand = Object.keys(f.r).filter(k => !f.fix.includes(k));
+  const s = PICK(r, cand);
+  const ok = aufloesen(f, s), seen = new Set([monoKey(ok.M, ok.p)]), opts = [{ html: monoHTML(ok.M, ok.p), ok: true }];
+  const add = (M, p, why) => { const k = monoKey(M, p); if (seen.has(k) || opts.length >= 4) return; seen.add(k); opts.push({ html: monoHTML(M, p), why }); };
+  const flip = (M, k) => { const N = Object.assign({}, M); N[k] = -N[k]; return N; };
+  add(ok.M, -ok.p, 'Der Bruch steht auf dem Kopf. Prüfe: Was steht nach dem Umformen im Zähler, was im Nenner?');
+  shuffle(Object.keys(ok.M), r).forEach(k => add(flip(ok.M, k), ok.p, `Die Größe ${sym(k)} steht auf der falschen Seite des Bruchstrichs. Beim Umformen wird aus „· ${sym(k)}“ ein „: ${sym(k)}“ – und umgekehrt.`));
+  if (Math.abs(ok.p) === 0.5) add(ok.M, ok.p * 2, 'Hier fehlt die Wurzel. Wenn die gesuchte Größe im Quadrat vorkommt, musst du am Ende die Wurzel ziehen.');
+  else { const k2 = Object.keys(ok.M).find(k => Math.abs(ok.M[k]) === 2); if (k2) { const N = Object.assign({}, ok.M); N[k2] = N[k2] / 2; add(N, ok.p, `Das Quadrat bei ${sym(k2)} darf nicht verloren gehen.`); } }
+  shuffle(Object.keys(ok.M), r).forEach(k => add(flip(flip(ok.M, k), Object.keys(ok.M)[0]), ok.p, 'Zwei Größen stehen auf der falschen Seite des Bruchstrichs.'));
+  const ord = shuffle(opts.map((_, i) => i), r), O = ord.map(i => opts[i]);
+  return { kind: 'mc', tgt: 75, sub: 'umf', q: `Stelle die Formel nach <b>${sym(s)}</b> um. <span class=\"en\">(rearrange the formula)</span> <div class="fbox">${formelHTML(f)}</div><span class="muted">(${f.name})</span>`,
+    opts: O.map(o => `${sym(s)} = ${o.html}`), c: O.findIndex(o => o.ok), why: O.map(o => o.ok ? '' : o.why),
+    hint: `Bringe alle anderen Größen auf die andere Seite: Was multipliziert wird, wird dividiert – und umgekehrt. ${Math.abs(f.r[s] || 1) === 2 ? 'Am Ende die Wurzel ziehen.' : ''}`,
+    sol: `${solHTML(f, s)}` };
+}
+
+/* ---------- Generator: Faktor-Fragen („Wenn … verdoppelt, dann …?“) ---------- */
+const FW = { 2: 'verdoppelt', 3: 'verdreifacht', 4: 'vervierfacht', 10: 'verzehnfacht', 0.5: 'halbiert', [1 / 3]: 'gedrittelt', 0.25: 'geviertelt', 0.1: 'auf ein Zehntel verkleinert', 5: 'verfünffacht', 9: 'verneunfacht', 100: 'verhundertfacht' };
+const fWort = f => { for (const k in FW) if (Math.abs(+k - f) < 1e-9) return FW[k]; return `mit dem Faktor ${fz(f)} multipliziert`; };
+/** Faktor als schöne Lösung: 1/4, 9, √2 … */
+function faktorTxt(f) {
+  const r = [[1, 1], [2, 1], [3, 1], [4, 1], [8, 1], [9, 1], [10, 1], [12, 1], [16, 1], [18, 1], [27, 1], [100, 1], [1000, 1], [1, 2], [1, 3], [1, 4], [1, 8], [1, 9], [1, 10], [1, 12], [1, 16], [1, 18], [1, 27], [1, 100], [1, 1000], [3, 2], [2, 3], [3, 4], [4, 3], [9, 4], [4, 9], [6, 1], [1, 6], [36, 1], [1, 36], [5, 1], [1, 5], [25, 1], [1, 25], [40, 1], [1, 40], [20, 1], [1, 20], [30, 1], [1, 30], [90, 1], [1, 90], [2, 9], [9, 2]].find(([a, b]) => Math.abs(a / b - f) < 1e-9);
+  if (r) return r[1] === 1 ? String(r[0]) : r[0] + '/' + r[1];
+  const sq2 = [[Math.SQRT2, '√2'], [1 / Math.SQRT2, '1/√2'], [Math.sqrt(3), '√3'], [1 / Math.sqrt(3), '1/√3'], [Math.sqrt(10), '√10'], [1 / Math.sqrt(10), '1/√10']].find(([v]) => Math.abs(v - f) < 1e-9);
+  return sq2 ? sq2[1] : fz(f);
+}
+const faktorSatz = f => Math.abs(f - 1) < 1e-9 ? 'bleibt gleich (Faktor 1)' : f > 1 ? `wird ${faktorTxt(f)}-mal so groß` : `wird auf ${faktorTxt(f)} verkleinert`;
+function genFaktor(r, kap) {
+  const pool = FORMELN.filter(f => !f.nurUmf && (!kap || kap.includes(f.kap)));
+  const f = PICK(r, pool), vars = Object.keys(f.r).filter(k => !f.fix.includes(k));
+  const FAK = [2, 3, 4, 10, 0.5, 0.25];
+  if (r() < 0.25) {   // umgekehrt: Zielgröße soll sich um Faktor ändern → wie muss x geändert werden?
+    const x = PICK(r, vars), e = f.r[x];
+    const want = PICK(r, Math.abs(e) === 2 ? [4, 9, 1 / 4, 100, 1 / 9] : Math.abs(e) === 0.5 ? [2, 3, 0.5, 10] : [2, 3, 0.5, 10, 4]);
+    const a = Math.pow(want, 1 / e);
+    return { kind: 'faktor', tgt: 90, sub: 'fak', q: `<div class="fbox">${formelHTML(f)}</div><b>${(f.v[f.l] || sym(f.l)).replace(/^d/, 'D')}</b> soll ${fWort(want)} werden. Nur <b>${f.v[x] || sym(x)}</b> wird verändert, alles andere bleibt gleich.<br>Mit welchem Faktor muss man ${sym(x)} multiplizieren? <span class="en">(multiply by which factor?)</span>`,
+      a, pre: `${sym(x)} neu = ${sym(x)} alt ·`, tol: 0.01,
+      hint: `${sym(f.l)} hängt von ${sym(x)}${expS(e)} ab. Gesucht ist k mit k${expS(e)} = ${faktorTxt(want)}.`,
+      sol: `k${expS(e)} = ${faktorTxt(want)} ⇒ k = <b>${faktorTxt(a)}</b>` };
+  }
+  const n = vars.length > 1 && r() < 0.4 ? 2 : 1, ch = shuffle(vars, r).slice(0, n), fk = ch.map(() => PICK(r, FAK));
+  let a = 1; ch.forEach((x, i) => { a *= Math.pow(fk[i], f.r[x]); });
+  const satz = ch.map((x, i) => `<b>${f.v[x] || sym(x)}</b> wird ${fWort(fk[i])}`).join(' und ');
+  const schritte = ch.map((x, i) => `(${faktorTxt(fk[i])})${expS(f.r[x])}`).join(' · ');
+  return { kind: 'faktor', tgt: 90, sub: 'fak', q: `<div class="fbox">${formelHTML(f)}</div>${satz.charAt(0).toUpperCase() + satz.slice(1)}. Alles andere bleibt gleich.<br>Wie ändert sich <b>${f.v[f.l] || sym(f.l)}</b>? Gib den Faktor an. <span class=\"en\">(by which factor?)</span>`,
+    a, pre: `${sym(f.l)} neu = ${sym(f.l)} alt ·`, tol: 0.01,
+    hint: `Setze die Faktoren mit ihren Exponenten in die Formel ein: ${ch.map(x => sym(x) + expS(f.r[x])).join(', ')}. Ein Exponent −2 bedeutet: Kehrwert und Quadrat.`,
+    sol: `Faktor = ${schritte} = <b>${faktorTxt(a)}</b> – ${sym(f.l)} ${faktorSatz(a)}.` };
+}
+
+
+/* GEN_NUM: siehe content.js */
+
+/* =====================================================================
+   🧪 Physik 8: Wirkungsgrad-Experimente (Gruppenarbeit, bewertet)
+   Gruppen mit 3–4 Personen über „Partner hinzufügen“ (gemeinsamer Stand der Gruppe).
+   ===================================================================== */
+const APP_ID = 'physik8-wirkungsgrad', TITEL = 'Physik 8: Wirkungsgrad-Experimente', LS_KEY = 'p8w-state-v1';
+const EN = t => `<span class="en">(${t})</span>`;
+const FB = t => `<div class="fbox">${t}</div>`;
+const C_W = 4190, G = 9.81;
+function toast(t, ms) { let d = $('#toast'); if (!d) { d = h('div', { id: 'toast', class: 'toast' }); document.body.appendChild(d); } d.innerHTML = t; d.style.display = 'block'; clearTimeout(d._t); d._t = setTimeout(() => d.style.display = 'none', ms || 3500); }
+function fresh() { return { v: 1, name: '', klasse: '', e: {}, f: {}, fd: '', away: { n: 0, sec: 0, log: [] }, created: new Date().toISOString() }; }
+let state = (() => { try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(LS_KEY)) || {}); } catch (e) { return fresh(); } })();
+function persistLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { try { localStorage.setItem(LS_KEY, JSON.stringify(state, (k, v) => k === 'src' ? undefined : v)); } catch (e2) { } } }
+function save() { state.updated = Date.now(); persistLocal(); try { Cloud.changed(); } catch (e) { } paintHead(); try { chkl(); } catch (e) { } }
+const isLK = () => { try { return LK.on(); } catch (e) { return false; } };
+
+/* ---------- Experimente ---------- */
+const PUNKTE = [['Foto vom Aufbau (alle Geräte und Messgeräte erkennbar)', 2], ['Messwerte vollständig, mit Einheiten', 2], ['Foto der Rechnung: Formel, Einsetzen mit Einheiten, Ergebnis', 3], ['Ergebnis richtig berechnet', 1], ['Unter- oder überschätzt? – mit Begründung', 2]];
+const PUNKTE_FD = [['mindestens drei Fehlerquellen genannt', 3], ['zu jeder Fehlerquelle: Wirkt sie η größer oder kleiner? Warum?', 4], ['Verbesserungsvorschläge für die Messung', 2], ['Fachsprache, verständlich und geordnet', 1]];
+const EXP = [
+  { id: 'E1', icon: '🫖', name: 'Wasserkocher', typ: 'waerme', ort: 'zu Hause oder in der Schule',
+    mat: ['Wasserkocher', 'Energiemessgerät (Zwischenstecker, zeigt U, I bzw. P)', 'Messbecher', 'Thermometer', 'Stoppuhr'],
+    sicher: ['Nur mit Erlaubnis eines Erwachsenen bzw. der Lehrkraft.', 'Heißes Wasser und Dampf: Verbrühungsgefahr! Nur am Griff anfassen.', 'Nicht über die MAX-Marke füllen.'],
+    schritte: ['Fülle genau abgemessenes kaltes Wasser ein (z. B. 1000 mL ≙ 1,0 kg). Miss die Anfangstemperatur T₁.', 'Stecke das Energiemessgerät zwischen Steckdose und Wasserkocher. Starte gleichzeitig den Kocher und die Stoppuhr.', 'Lies während des Heizens Spannung U und Stromstärke I ab (oder die Leistung P).', 'Schalte nach etwa 2 Minuten aus (bevor das Wasser kocht!). Stoppe die Zeit t.', 'Rühre kurz um und miss die Endtemperatur T₂.'],
+    denk: 'Denk an: Energie, die den Kocher selbst und die Luft erwärmt; Wasser, das verdampft; die Messgenauigkeit von Thermometer und Energiemessgerät.' },
+  { id: 'E2', icon: '🍳', name: 'Elektroherd', typ: 'waerme', ort: 'zu Hause oder in der Schulküche',
+    mat: ['Elektroherd (Kochplatte oder Ceranfeld)', 'Topf', 'Messbecher', 'Thermometer', 'Stoppuhr', 'Leistungsangabe des Herdes (Typenschild/Anleitung) oder Energiemessgerät bei Einzelkochplatten'],
+    sicher: ['Nur mit Erlaubnis und unter Aufsicht eines Erwachsenen.', 'Kochplatte und Topf werden sehr heiß – Topflappen benutzen.', 'Kein Messgerät in einen fest angeschlossenen Herd einbauen! Dann die Leistung vom Typenschild nehmen.'],
+    schritte: ['Starte mit einer <b>kalten</b> Kochplatte. Fülle abgemessenes Wasser in den Topf und miss T₁.', 'Stelle die Platte auf die höchste Stufe und starte die Stoppuhr.', 'Notiere U und I (Energiemessgerät) oder die Leistung P der Kochplatte.', 'Nach etwa 4 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
+    denk: 'Denk an: Die Kochplatte und der Topf müssen erst warm werden; Wärme geht an die Luft; die Leistung vom Typenschild ist nur ein Nennwert.' },
+  { id: 'E3', icon: '🧲', name: 'Induktionsherd', typ: 'waerme', ort: 'zu Hause oder in der Schule (mobile Induktionsplatte)',
+    mat: ['Induktionsplatte', 'geeigneter Topf (magnetischer Boden)', 'Energiemessgerät', 'Messbecher', 'Thermometer', 'Stoppuhr'],
+    sicher: ['Nur mit Erlaubnis und unter Aufsicht eines Erwachsenen.', 'Der Topf wird sehr heiß – Topflappen benutzen.', 'Keine Metallgegenstände (Löffel, Schmuck) auf die eingeschaltete Platte legen.'],
+    schritte: ['Fülle abgemessenes Wasser in den Topf und miss T₁.', 'Schalte auf die höchste Stufe und starte die Stoppuhr.', 'Lies am Energiemessgerät U und I ab – zeigt es die Leistung P direkt an, nimm P (beim Induktionsherd ist P etwas kleiner als U · I).', 'Nach etwa 2–3 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
+    denk: 'Denk an: Beim Induktionsherd wird der Topfboden direkt warm. Wohin geht trotzdem Energie verloren? Vergleiche mit dem Elektroherd.' },
+  { id: 'E4', icon: '💡', name: 'Glühlampe', typ: 'lampe', ort: 'in der Schule (Physikraum)',
+    mat: ['Kleinspannungs-Glühlampe (6 V oder 12 V) mit isolierten Anschlüssen', 'Netzgerät', 'Spannungsmesser und Strommesser', 'durchsichtiges Becherglas mit wenig abgemessenem Wasser', 'Thermometer', 'Stoppuhr'],
+    sicher: ['NUR Kleinspannung (höchstens 12 V) aus dem Netzgerät der Schule! Niemals eine Haushaltslampe (220 V) ins Wasser!', 'Anschlüsse vor dem Eintauchen gut isolieren (Lehrkraft fragen).', 'Die Lampe wird heiß.'],
+    schritte: ['Fülle so viel abgemessenes Wasser in das Becherglas, dass der Glaskolben der Lampe ganz bedeckt ist (z. B. 100 mL). Miss T₁.', 'Schalte das Netzgerät ein (Nennspannung der Lampe) und starte die Stoppuhr. Rühre vorsichtig um.', 'Lies U und I ab.', 'Nach etwa 5 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
+    denk: 'Wir nehmen an: Die ganze Wärme der Lampe geht ins Wasser, das Licht geht durch Wasser und Glas hinaus. Stimmt das? Ein Teil des Lichts wird im Wasser absorbiert, ein Teil der Wärme geht an Glas und Luft.' },
+  { id: 'E5', icon: '🔩', name: 'Bohrmaschine', typ: 'heben', ort: 'in der Schule',
+    mat: ['Bohrmaschine bzw. Akkuschrauber (am Netzgerät oder mit Energiemessgerät)', 'Stange (z. B. Holzstab), fest im Bohrfutter', 'Schnur, 1-kg-Massestück', 'Maßband', 'Stoppuhr', 'Spannungs- und Strommesser bzw. Energiemessgerät'],
+    sicher: ['Schutzbrille, lange Haare zusammenbinden, keine weiten Ärmel.', 'Bohrmaschine fest einspannen bzw. gut festhalten. Niedrige Drehzahl wählen.', 'Füße weg unter dem Massestück. Rechtzeitig stoppen, bevor die Schnur zu Ende ist.'],
+    schritte: ['Befestige die Schnur an der Stange und hänge das 1-kg-Massestück an. Markiere eine Höhe von 1,00 m.', 'Lies U und I schon im Leerlauf ab (zum Vergleich).', 'Starte die Bohrmaschine und die Stoppuhr gleichzeitig. Die Schnur wickelt sich auf der Stange auf und hebt das Massestück.', 'Lies U und I während des Hebens ab. Stoppe Zeit t, wenn das Massestück 1,00 m gehoben ist.', 'Wiederhole die Messung zweimal und nimm den Mittelwert.'],
+    denk: 'Denk an: Wie viel Energie braucht die Maschine schon im Leerlauf? Reibung der Schnur an der Stange, Messung von t und I (I schwankt!).' }
+];
+const EXPI = id => EXP.find(x => x.id === id);
+const ES = id => state.e[id] || (state.e[id] = {});
+const pz = v => { const x = parseNum(v); return isFinite(x) ? x : NaN; };
+function tsec(v) { const s = String(v || '').trim(); const m = s.match(/^(\d+):(\d{1,2}(?:[.,]\d+)?)$/); return m ? +m[1] * 60 + parseNum(m[2]) : pz(s); }
+const close = (a, b, tol = 0.04) => isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-9;
+function werte(x) {
+  const s = ES(x.id), U = pz(s.U), I = pz(s.I), P = pz(s.P), t = tsec(s.t);
+  const Pel = isFinite(U) && isFinite(I) ? U * I : P, Ezu = Pel * t;
+  let En = NaN, eta = NaN, Q = NaN;
+  if (x.typ === 'waerme' || x.typ === 'lampe') { const m = pz(s.V) / 1000, dT = pz(s.T2) - pz(s.T1); Q = C_W * m * dT; }
+  if (x.typ === 'waerme') { En = Q; eta = En / Ezu; }
+  if (x.typ === 'lampe') { En = Ezu - Q; eta = En / Ezu; }
+  if (x.typ === 'heben') { En = pz(s.mL || 1) * G * pz(s.hL || 1); eta = En / Ezu; }
+  return { U, I, P, t, Pel, Ezu, Q, En, eta };
+}
+const WFORMELN = {
+  waerme: `${FB('<i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i> &nbsp;(oder <i>P</i> · <i>t</i>) &nbsp;&nbsp;·&nbsp;&nbsp; <i>E</i><sub>nutz</sub> = <i>c</i> · <i>m</i> · Δ<i>T</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub>')}
+    <p class="muted small"><i>c</i> = 4190 J/(kg · °C) (spezifische Wärmekapazität von Wasser: 4190 J erwärmen 1 kg Wasser um 1 °C) · <i>m</i> in kg (1 mL Wasser ≈ 1 g) · Δ<i>T</i> = <i>T</i>₂ − <i>T</i>₁ in °C · <i>t</i> in Sekunden!</p>`,
+  lampe: `${FB('<i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>Q</i> = <i>c</i> · <i>m</i> · Δ<i>T</i> (Wärme) &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = ( <i>E</i><sub>zu</sub> − <i>Q</i> ) : <i>E</i><sub>zu</sub>')}
+    <p class="muted small">Annahme: Die ganze Energie, die <b>nicht</b> zu Licht wird, erwärmt das Wasser. Nutzbar ist also E<sub>nutz</sub> = E<sub>zu</sub> − Q. · <i>c</i> = 4190 J/(kg · °C)</p>`,
+  heben: `${FB('<i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>E</i><sub>nutz</sub> = <i>m</i> · <i>g</i> · <i>h</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub>')}
+    <p class="muted small"><i>g</i> = 9,81 N/kg · <i>m</i> = 1 kg · <i>h</i> = 1 m · Erwarte einen kleinen Wirkungsgrad!</p>`
+};
+const FELDER = {
+  waerme: [['V', 'Wassermenge V', 'mL'], ['T1', 'Anfangstemperatur T₁', '°C'], ['T2', 'Endtemperatur T₂', '°C'], ['U', 'Spannung U', 'V'], ['I', 'Stromstärke I', 'A'], ['P', 'oder: Leistung P', 'W'], ['t', 'Zeit t', 's (oder mm:ss)']],
+  lampe: [['V', 'Wassermenge V', 'mL'], ['T1', 'Anfangstemperatur T₁', '°C'], ['T2', 'Endtemperatur T₂', '°C'], ['U', 'Spannung U', 'V'], ['I', 'Stromstärke I', 'A'], ['t', 'Zeit t', 's (oder mm:ss)']],
+  heben: [['mL', 'Masse m', 'kg'], ['hL', 'Höhe h', 'm'], ['U0', 'Leerlauf: U', 'V'], ['I0', 'Leerlauf: I', 'A'], ['U', 'beim Heben: U', 'V'], ['I', 'beim Heben: I', 'A'], ['P', 'oder: Leistung P', 'W'], ['t', 'Zeit t (Mittelwert)', 's']]
+};
+const MESS = { waerme: ['V', 'T1', 'T2', 't'], lampe: ['V', 'T1', 'T2', 'U', 'I', 't'], heben: ['mL', 'hL', 't'] };
+
+/* ---------- Fortschritt eines Experiments ---------- */
+function teile(x) {
+  const s = ES(x.id), w = werte(x), messOk = MESS[x.typ].every(k => isFinite(pz(s[k])) || (k === 't' && isFinite(tsec(s.t)))) && isFinite(w.Pel);
+  const ein = s.ein && String(s.beg || '').trim().split(/\s+/).length >= 12;
+  return [['Foto Aufbau', !!state.f[x.id + 'A']], ['Messwerte', messOk], ['Foto Rechnung', !!state.f[x.id + 'R']], ['Ergebnis geprüft', !!s.ok], ['Einschätzung', !!ein]];
+}
+const fertig = x => teile(x).every(t => t[1]);
+
+/* ---------- Navigation ---------- */
+const TABS = [{ id: 'start', tab: '🏠 Start' }].concat(EXP.map(x => ({ id: x.id, tab: x.icon + ' ' + x.name })), [{ id: 'fd', tab: '📝 Fehlerdiskussion' }, { id: 'abgabe', tab: '✅ Abgabe' }]);
+let PAGE = 'start';
+function renderNav() {
+  const n = $('#nav'); n.innerHTML = '';
+  TABS.forEach(t => { const x = EXPI(t.id), done = x ? fertig(x) : t.id === 'fd' ? fdOk() : false;
+    const b = h('button', { class: 'tab' + (PAGE === t.id ? ' active' : '') + (done ? ' done' : '') }, t.tab + (done ? ' ✓' : '')); b.onclick = () => go(t.id); n.appendChild(b); });
+}
+function go(id) { PAGE = id; renderNav(); const m = $('#main'); m.innerHTML = ''; ({ start: renderStart, fd: renderFd, abgabe: renderAbgabe })[id] ? ({ start: renderStart, fd: renderFd, abgabe: renderAbgabe })[id](m) : renderExp(m, EXPI(id)); window.scrollTo(0, 0); }
+
+function renderStart(m) {
+  m.appendChild(h('div', { class: 'card' }, `<h2>🧪 Wirkungsgrad-Experimente ${EN('efficiency experiments')}</h2>
+    <p>Kein Gerät wandelt Energie vollständig in die gewünschte Form um. Ein Teil wird immer zu <b>Wärme</b> (oder Licht, Schall …), die wir nicht nutzen. Der <b>Wirkungsgrad</b> <i>η</i> sagt, welcher Anteil nützlich ist:</p>
+    ${FB('<i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub> &nbsp;&nbsp; (· 100 % für Prozent)')}
+    <p>Ihr messt den Wirkungsgrad von <b>fünf Geräten</b>. Die zugeführte elektrische Energie berechnet ihr mit <i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i>. Die nutzbare Energie hängt vom Gerät ab.</p>
+    <p class="muted small">⚡ In Hongkong hat die Steckdose 220 V. Ein <b>Energiemessgerät</b> (Zwischenstecker) zeigt U, I und oft auch die Leistung P. Gerät nie öffnen!</p>`));
+  const g = h('div', { class: 'card' }, `<h3>👥 Eure Gruppe ${EN('your group')}</h3><p>Arbeitet in Gruppen mit <b>3 bis 4 Personen</b> auf <b>einem</b> iPad. Meldet euch an und fügt eure Partner hinzu. Alle Gruppenmitglieder bekommen dieselbe Bewertung.</p><div id="grpBox"></div><div id="grpWarn"></div>`);
+  m.appendChild(g);
+  if (Cloud.active()) { Cloud.renderGroup($('#grpBox', g)); grpWarn(); } else $('#grpBox', g).innerHTML = '<div class="lockbox">🔐 Meldet euch zuerst an.</div>';
+  m.appendChild(h('div', { class: 'card' }, `<h3>📋 Bewertung ${EN('grading')}</h3><p>Diese Arbeit wird <b>bewertet</b>. So viele Punkte gibt es:</p>
+    <table class="tab1 bew"><tr><th>Für jedes der 5 Experimente</th><th>Punkte</th></tr>${PUNKTE.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('')}<tr><td><b>pro Experiment</b></td><td><b>10</b></td></tr></table>
+    <table class="tab1 bew"><tr><th>Fehlerdiskussion (Text am Ende)</th><th>Punkte</th></tr>${PUNKTE_FD.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('')}<tr><td><b>Fehlerdiskussion</b></td><td><b>10</b></td></tr></table>
+    <p><b>Gesamt: 5 · 10 + 10 = 60 Punkte.</b> Eure Lehrkraft sieht alle Fotos, Messwerte und Texte.</p>`));
+  m.appendChild(h('div', { class: 'card' }, `<h3>📷 So dokumentiert ihr ${EN('documentation')}</h3><ol>
+    <li><b>Foto vom Aufbau:</b> Alle Geräte und Messgeräte müssen zu sehen sein – am besten mit lesbarer Anzeige.</li>
+    <li><b>Messwerte</b> in die Tabelle eintragen – immer mit der richtigen Einheit.</li>
+    <li><b>Rechnung im Heft:</b> Formel hinschreiben, Werte mit Einheiten einsetzen, Ergebnis. Dann <b>Foto der Rechnung</b>.</li>
+    <li>Eure Ergebnisse eintragen und <b>prüfen</b> lassen.</li>
+    <li><b>Einschätzung:</b> Habt ihr den Wirkungsgrad <b>unterschätzt</b> (echter Wert ist größer) oder <b>überschätzt</b> (echter Wert ist kleiner)? Begründet!</li></ol>
+    <div class="row"><button class="btn" id="los">➡ Los geht’s: ${EXP[0].icon} ${EXP[0].name}</button></div>`));
+  $('#los').onclick = () => go('E1');
+}
+function grpWarn() {
+  const el = $('#grpWarn'); if (!el) return; const g = Cloud.gruppe(), n = g ? 1 + g.partner.length : 1;
+  el.innerHTML = n < 3 ? `<div class="fb info">Ihr seid ${n === 1 ? 'noch allein' : 'zu zweit'}. Fügt noch ${3 - n} Partner hinzu (3–4 Personen).</div>` : `<div class="fb ok">✅ Gruppe mit ${n} Personen.</div>`;
+}
+
+function renderExp(m, x) {
+  const s = ES(x.id), i = EXP.indexOf(x);
+  m.appendChild(h('div', { class: 'card' }, `<h2>${x.icon} Experiment ${i + 1}: Wirkungsgrad ${({ E1: 'eines Wasserkochers', E2: 'eines Elektroherds', E3: 'eines Induktionsherds', E4: 'einer Glühlampe', E5: 'einer Bohrmaschine' })[x.id]}</h2>
+    <p class="muted">📍 ${x.ort} · 10 Punkte</p>
+    <div class="two"><div><h4>🧰 Material</h4><ul>${x.mat.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <div class="warnbox"><h4>⚠️ Sicherheit</h4><ul>${x.sicher.map(t => `<li>${t}</li>`).join('')}</ul></div></div>
+    <h4>📝 Durchführung</h4><ol>${x.schritte.map(t => `<li>${t}</li>`).join('')}</ol>
+    <h4>🧮 Formeln</h4>${WFORMELN[x.typ]}`));
+  // 1 Foto Aufbau
+  const f1 = h('div', { class: 'card' }, `<h3>① Foto vom Aufbau <span class="pkt">2 P</span></h3>`); f1.appendChild(fotoBox(x.id + 'A')); m.appendChild(f1);
+  // 2 Messwerte
+  const mw = h('div', { class: 'card' }, `<h3>② Messwerte <span class="pkt">2 P</span></h3><div class="mwgrid">${FELDER[x.typ].map(([k, l, u]) => `<label>${l}<span><input inputmode="decimal" data-k="${k}" value="${esc(s[k] != null ? s[k] : (k === 'mL' ? '1' : k === 'hL' ? '1' : ''))}"> ${u}</span></label>`).join('')}</div><div class="simout" id="mwInfo"></div>`);
+  m.appendChild(mw);
+  if (x.typ === 'heben') { if (s.mL == null) s.mL = '1'; if (s.hL == null) s.hL = '1'; }
+  const info = () => { const w = werte(x);
+    $('#mwInfo', mw).innerHTML = isFinite(w.Pel) ? `Elektrische Leistung: <b>${fz(w.Pel)} W</b>${isFinite(w.U) && isFinite(w.I) ? ' (= U · I)' : ' (Leistungsangabe)'}${isFinite(w.t) ? ` · t = ${fz(w.t)} s` : ''}${x.typ !== 'heben' && isFinite(pz(s.T2) - pz(s.T1)) ? ` · ΔT = ${fz(pz(s.T2) - pz(s.T1))} °C` : ''}`
+      : 'Trage U und I (oder die Leistung P) ein.'; };
+  $$('input', mw).forEach(inp => { inp.oninput = () => { s[inp.dataset.k] = inp.value; s.ok = false; persistLocal(); info(); }; inp.onchange = () => { save(); renderNav(); }; });
+  info();
+  // 3 Foto Rechnung
+  const f2 = h('div', { class: 'card' }, `<h3>③ Foto eurer Rechnung <span class="pkt">3 P</span></h3><p>Rechnet im Heft: Formel → Werte mit Einheiten einsetzen → Ergebnis. ${x.typ === 'lampe' ? 'Erst Q, dann E<sub>nutz</sub> = E<sub>zu</sub> − Q, dann η.' : 'Erst E<sub>zu</sub>, dann E<sub>nutz</sub>, dann η.'}</p>`); f2.appendChild(fotoBox(x.id + 'R')); m.appendChild(f2);
+  // 4 Ergebnisse prüfen
+  const er = h('div', { class: 'card' }, `<h3>④ Eure Ergebnisse <span class="pkt">1 P</span></h3>
+    <p class="ans">E<sub>zu</sub> = <input inputmode="decimal" data-r="rEzu" value="${esc(s.rEzu || '')}"> J</p>
+    ${x.typ === 'lampe' ? `<p class="ans">Q = <input inputmode="decimal" data-r="rQ" value="${esc(s.rQ || '')}"> J</p>` : ''}
+    <p class="ans">E<sub>nutz</sub> = <input inputmode="decimal" data-r="rEn" value="${esc(s.rEn || '')}"> J</p>
+    <p class="ans">η = <input inputmode="decimal" data-r="rEta" value="${esc(s.rEta || '')}"> %</p>
+    <button class="btn" id="pruef">Prüfen</button><div class="fb" id="erFb"></div>`);
+  m.appendChild(er);
+  $$('input', er).forEach(inp => inp.oninput = () => { s[inp.dataset.r] = inp.value; s.ok = false; persistLocal(); });
+  $('#pruef', er).onclick = () => pruefen(x, er);
+  if (s.ok) erFb(x, er, true);
+  // 5 Einschätzung
+  const ei = h('div', { class: 'card' }, `<h3>⑤ Unterschätzt oder überschätzt? <span class="pkt">2 P</span></h3>
+    <p>Ist der <b>echte</b> Wirkungsgrad des Geräts wahrscheinlich <b>größer</b> oder <b>kleiner</b> als euer Messwert?</p>
+    <div class="ein">${[['unter', 'Wir haben η <b>unterschätzt</b> (echter Wert ist größer).'], ['ueber', 'Wir haben η <b>überschätzt</b> (echter Wert ist kleiner).']].map(([k, t]) => `<label><input type="radio" name="ein" value="${k}"${s.ein === k ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+    <p class="muted small">💡 ${x.denk}</p>
+    <textarea id="beg" rows="4" placeholder="Begründung: Welche Energie haben wir nicht mitgezählt oder zu viel gezählt? …">${esc(s.beg || '')}</textarea><div class="muted small" id="begZ"></div>`);
+  m.appendChild(ei);
+  $$('input[name=ein]', ei).forEach(r => r.onchange = () => { s.ein = r.value; save(); renderNav(); });
+  const ta = $('#beg', ei), z = () => { const n = (ta.value.match(/\S+/g) || []).length; $('#begZ', ei).textContent = n + ' Wörter' + (n < 12 ? ' – schreibt mindestens zwei vollständige Sätze.' : ''); };
+  ta.oninput = () => { s.beg = ta.value; persistLocal(); z(); }; ta.onchange = () => { save(); renderNav(); }; z();
+  // Checkliste + weiter
+  const nx = TABS[TABS.findIndex(t => t.id === x.id) + 1];
+  const cl = h('div', { class: 'card' }, `<h3>Checkliste</h3><div class="chkl" id="chkl"></div><div class="row"><button class="btn" id="weiter">➡ Weiter: ${nx.tab}</button></div>`);
+  m.appendChild(cl); $('#weiter', cl).onclick = () => go(nx.id); chkl();
+}
+function chkl() { const el = $('#chkl'), x = EXPI(PAGE); if (!el || !x) return; el.innerHTML = teile(x).map(([t, ok]) => `<span class="${ok ? 'ok' : ''}">${ok ? '✅' : '⬜'} ${t}</span>`).join(''); }
+function pruefen(x, er) {
+  const s = ES(x.id), w = werte(x);
+  if (!isFinite(w.Ezu) || !isFinite(w.En)) { toast('Tragt zuerst alle Messwerte ein.'); return; }
+  s.ok = close(pz(s.rEzu), w.Ezu) && close(pz(s.rEn), w.En, 0.05) && close(pz(s.rEta), w.eta * 100, 0.06) && (x.typ !== 'lampe' || close(pz(s.rQ), w.Q, 0.05));
+  s.nPr = (s.nPr || 0) + 1; save(); renderNav(); erFb(x, er, s.ok);
+}
+function erFb(x, er, ok) {
+  const s = ES(x.id), w = werte(x), fb = $('#erFb', er);
+  if (ok) { fb.className = 'fb ok'; fb.innerHTML = `✅ Eure Rechnung passt zu euren Messwerten: η ≈ <b>${fz(w.eta * 100)} %</b>` + (w.eta > 1 || w.eta < 0 ? '<br>⚠️ Ein Wirkungsgrad über 100 % oder unter 0 % ist physikalisch unmöglich – das zeigt einen großen Messfehler. Schreibt in der Fehlerdiskussion, woran es liegen kann.' : ''); return; }
+  const tips = [];
+  if (!close(pz(s.rEzu), w.Ezu)) { const a = pz(s.rEzu); tips.push(isFinite(a) && close(a * 60, w.Ezu, 0.05) ? 'E<sub>zu</sub>: Die Zeit muss in <b>Sekunden</b> stehen, nicht in Minuten.' : isFinite(a) && close(a, w.Pel, 0.05) ? 'E<sub>zu</sub>: Das ist nur die Leistung U · I. Multipliziert noch mit t.' : 'E<sub>zu</sub> = U · I · t (t in Sekunden).'); }
+  if (x.typ === 'lampe' && !close(pz(s.rQ), w.Q, 0.05)) tips.push('Q = c · m · ΔT mit m in <b>kg</b> (100 mL = 0,1 kg) und c = 4190 J/(kg·°C).');
+  if (!close(pz(s.rEn), w.En, 0.05)) tips.push(x.typ === 'heben' ? 'E<sub>nutz</sub> = m · g · h = 1 kg · 9,81 N/kg · 1 m.' : x.typ === 'lampe' ? 'E<sub>nutz</sub> = E<sub>zu</sub> − Q.' : 'E<sub>nutz</sub> = c · m · ΔT mit m in <b>kg</b> und c = 4190 J/(kg·°C).');
+  if (!close(pz(s.rEta), w.eta * 100, 0.06)) tips.push('η = E<sub>nutz</sub> : E<sub>zu</sub>, dann · 100 %.');
+  fb.className = 'fb bad'; fb.innerHTML = '❌ Noch nicht alles passt zu euren Messwerten.<br>💡 ' + tips.join('<br>💡 ');
+}
+
+/* ---------- Fotos ---------- */
+function takePhoto() {
+  return new Promise((res, rej) => {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.style.display = 'none';
+    i.onchange = () => { const f = i.files[0]; i.remove(); if (!f) { res(null); return; }
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => { const M = 1100, sc = Math.min(1, M / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * sc), hh = Math.round(img.naturalHeight * sc), c = document.createElement('canvas'); c.width = w; c.height = hh;
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, hh); x.drawImage(img, 0, 0, w, hh); URL.revokeObjectURL(url); res({ src: c.toDataURL('image/jpeg', 0.65), w, h: hh, t: new Date().toISOString() }); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Das Bild kann nicht gelesen werden.')); }; img.src = url; };
+    document.body.appendChild(i); i.click();
+  });
+}
+function fotoBox(key) {
+  const box = h('div', { class: 'photo phbox' });
+  const draw = () => { const ph = state.f[key]; box.innerHTML = '';
+    if (ph && ph.src) { const im = h('img'); im.src = ph.src; im.onclick = () => { const o = h('div', { class: 'overlay' }, `<img src="${ph.src}">`); o.onclick = () => o.remove(); document.body.appendChild(o); }; box.appendChild(im);
+      box.appendChild(h('span', { class: 'pt' }, '✅ Foto vom ' + new Date(ph.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) + (Cloud.active() ? (ph.fid ? ' · ☁️ gespeichert' : ' · ⏳ wird hochgeladen') : ''))); }
+    else if (ph) box.appendChild(h('div', { class: 'phwait' }, ph.missing ? '⚠️ Foto nicht mehr online' : ph.fid ? '⏳ Foto wird geladen …' : '📱 Foto ist auf einem anderen iPad'));
+    const b = h('button', { class: 'btn ' + (ph ? 'sec' : 'yellow') }, ph ? '📷 Neues Foto' : '📷 Foto machen');
+    b.onclick = async () => { try { const r = await takePhoto(); if (!r) return; state.f[key] = r; save(); draw(); renderNav(); } catch (e) { toast('❌ ' + e.message, 5000); } };
+    box.appendChild(b); };
+  draw(); box._draw = draw; return box;
+}
+
+/* ---------- Fehlerdiskussion ---------- */
+const fdWorte = () => (String(state.fd || '').match(/\S+/g) || []).length;
+const fdOk = () => fdWorte() >= 80;
+function renderFd(m) {
+  m.appendChild(h('div', { class: 'card' }, `<h2>📝 Fehlerdiskussion ${EN('discussion of errors')} <span class="pkt">10 P</span></h2>
+    <p>Schreibt einen kurzen Text (etwa 120–250 Wörter): Warum sind eure Wirkungsgrade <b>nicht genau</b>? Geht auf alle Experimente ein.</p>
+    <ul><li>Nennt <b>mindestens drei Fehlerquellen</b> (z. B. Wärme an Topf, Kocher oder Luft; verdampftes Wasser; Licht, das im Wasser absorbiert wird; Ablesen von Thermometer, Stoppuhr, Strommesser; schwankende Stromstärke; Leerlauf der Bohrmaschine; Leistung vom Typenschild statt gemessen).</li>
+    <li>Erklärt bei jeder Fehlerquelle: Wird η dadurch <b>größer oder kleiner</b>, als es in Wirklichkeit ist – und warum?</li>
+    <li>Macht <b>Verbesserungsvorschläge</b>: Wie könnte man genauer messen?</li>
+    <li>Vergleicht kurz: Welches Gerät hatte den größten, welches den kleinsten Wirkungsgrad? Passt das zu euren Erwartungen?</li></ul>
+    <table class="tab1 bew">${PUNKTE_FD.map(p => `<tr><td>${p[0]}</td><td>${p[1]} P</td></tr>`).join('')}</table>
+    <div class="simout small">${EXP.map(x => { const w = werte(x); return `${x.icon} ${x.name}: ${isFinite(w.eta) ? '<b>' + fz(w.eta * 100) + ' %</b>' : '–'}${ES(x.id).ein ? ' (' + (ES(x.id).ein === 'unter' ? 'unterschätzt' : 'überschätzt') + ')' : ''}`; }).join(' · ')}</div>
+    <textarea id="fdT" rows="14" placeholder="Unsere Messungen sind nicht genau, weil …">${esc(state.fd || '')}</textarea><div class="muted small" id="fdZ"></div>`));
+  const ta = $('#fdT'), z = () => { const n = fdWorte(); $('#fdZ').textContent = n + ' Wörter' + (n < 80 ? ' – noch zu kurz (mindestens etwa 120 Wörter).' : n < 120 ? ' – fast genug.' : ' ✓'); };
+  ta.oninput = () => { state.fd = ta.value; persistLocal(); z(); }; ta.onchange = () => { save(); renderNav(); }; z();
+}
+
+/* ---------- Abgabe-Übersicht ---------- */
+function renderAbgabe(m) {
+  const g = Cloud.active() && Cloud.gruppe(), mit = g ? [g.leiter].concat(g.partner).map(p => p.name) : [state.name || '(nicht angemeldet)'];
+  m.appendChild(h('div', { class: 'card' }, `<h2>✅ Abgabe-Übersicht</h2><p>👥 <b>Gruppe:</b> ${mit.map(esc).join(', ')}</p>
+    <table class="tab1 abg"><tr><th>Experiment</th><th>η</th><th>Einschätzung</th>${['Foto Aufbau', 'Messwerte', 'Foto Rechnung', 'Ergebnis', 'Begründung'].map(t => `<th>${t}</th>`).join('')}</tr>
+    ${EXP.map(x => { const w = werte(x), s = ES(x.id); return `<tr><td>${x.icon} ${x.name}</td><td>${isFinite(w.eta) ? fz(w.eta * 100) + ' %' : '–'}</td><td>${s.ein === 'unter' ? 'unterschätzt' : s.ein === 'ueber' ? 'überschätzt' : '–'}</td>${teile(x).map(t => `<td>${t[1] ? '✅' : '⬜'}</td>`).join('')}</tr>`; }).join('')}
+    <tr><td>📝 Fehlerdiskussion</td><td colspan="7">${fdWorte()} Wörter ${fdOk() ? '✅' : '⬜'}</td></tr></table>
+    <p>${EXP.every(fertig) && fdOk() ? '🎉 <b>Alles vollständig!</b> Eure Arbeit ist gespeichert – eure Lehrkraft kann sie jetzt bewerten.' : 'Noch nicht alles vollständig. Alles ist trotzdem schon gespeichert – ihr könnt später weiterarbeiten.'}</p>
+    <p class="muted small">Gespeichert wird automatisch für die ganze Gruppe. Fotos werden hochgeladen, sobald das iPad online ist (oben rechts: ☁️ Gespeichert).</p>`));
+}
+
+/* ---------- 👀 Seite verlassen: still zählen ---------- */
+let AWAY_T0 = 0, AWAY_HID = false;
+function awayStart(hidden) { if (camActive() || !Cloud.active()) return; if (hidden) AWAY_HID = true; if (AWAY_T0) return; AWAY_T0 = Date.now(); }
+function awayEnd() {
+  if (!AWAY_T0) return; const sec = (Date.now() - AWAY_T0) / 1000, hid = AWAY_HID; AWAY_T0 = 0; AWAY_HID = false;
+  if (camActive()) return; if (!hid && sec < 2) return;
+  const A = state.away; A.n++; A.sec = Math.round(A.sec + sec); A.log.push([new Date().toISOString().slice(0, 16), Math.round(sec), PAGE]); if (A.log.length > 40) A.log = A.log.slice(-40); save();
+}
+function awayAlarm() { }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') awayStart(true); else setTimeout(awayEnd, 300); });
+window.addEventListener('blur', () => awayStart(false));
+window.addEventListener('focus', () => setTimeout(awayEnd, 300));
+
+/* ---------- ☁️ Speichern ---------- */
+function cloudSummary() {
+  const T = {};
+  EXP.forEach(x => { const tt = teile(x), d = tt.filter(t => t[1]).length; T[x.id] = [d, tt.length, 0, d === tt.length ? 2 : d ? 1 : 0, tt.length, x.icon + ' ' + x.name, x.name + ': erledigte Teile (Foto Aufbau, Messwerte, Foto Rechnung, Ergebnis, Einschätzung)']; });
+  T.FD = [fdOk() ? 1 : 0, 1, 0, fdOk() ? 2 : fdWorte() ? 1 : 0, 1, '📝 Fehlerdiskussion', 'Fehlerdiskussion geschrieben'];
+  const ex = {};
+  EXP.forEach(x => { const s = ES(x.id), w = werte(x);
+    ex[x.id] = [x.icon + ' ' + x.name, (isFinite(w.eta) ? 'η ' + fz(w.eta * 100) + ' %' : 'η –') + (s.rEta ? ' (Gruppe: ' + s.rEta + ' %' + (s.ok ? ' ✓' : '') + ')' : '') + ' · E_zu ' + (isFinite(w.Ezu) ? Math.round(w.Ezu) + ' J' : '–') +
+      ' · ' + (s.ein === 'unter' ? 'unterschätzt' : s.ein === 'ueber' ? 'überschätzt' : '–') + (s.beg ? ': ' + String(s.beg).trim() : '')]; });
+  ex.fd = ['📝 Fehlerdiskussion', String(state.fd || '').trim() || '–'];
+  ex.away = ['🚪 Seite verlassen', state.away.n ? state.away.n + '× · ' + mmss(state.away.sec) : '–'];
+  const done = EXP.filter(fertig).length + (fdOk() ? 1 : 0);
+  return { stars: Object.values(T).reduce((a, t) => a + t[0], 0), max: Object.values(T).reduce((a, t) => a + t[1], 0), err: 0, done, n: EXP.length + 1, tasks: T,
+    labels: { sterne: '✅ Teile', max: 'von', fehler: '–', erledigt: 'fertig' }, fotos: Object.keys(state.f).filter(k => state.f[k]), extra: ex };
+}
+function paintHead() {
+  $('#hProg').textContent = '✅ ' + (EXP.filter(fertig).length + (fdOk() ? 1 : 0)) + ' / 6'; $('#hInfo').textContent = state.name ? state.name + (state.klasse ? ' · ' + state.klasse : '') : '';
+  try { $('#hOut').classList.toggle('hidden', !Cloud.active()); } catch (e) { }
+}
+let reloadSoon = false;
+$('#hOut').onclick = async () => { const ok = await Cloud.logout(window._outArm); if (!ok) { window._outArm = true; toast('⚠️ Noch nicht alles gespeichert (Fotos?). Tippe noch einmal auf „Abmelden“, dann geht Ungespeichertes verloren.', 7000); setTimeout(() => window._outArm = false, 8000); } };
+const serverState = () => JSON.parse(JSON.stringify(state, (k, v) => (k === 'src' || k === 'updated' || k === 'missing') ? undefined : v));
+Cloud.init({ app: APP_ID, titel: TITEL, getState: serverState,
+  hasProgress: () => !!(Object.keys(state.e).length || Object.keys(state.f).length || state.fd),
+  setState: st => { const before = JSON.stringify(serverState()); const alt = state.f; state = st ? Object.assign(fresh(), st) : fresh();
+    Object.keys(state.f || {}).forEach(k => { if (alt[k] && alt[k].src && state.f[k] && alt[k].fid === state.f[k].fid) state.f[k].src = alt[k].src; });
+    if (JSON.stringify(serverState()) === before) return; persistLocal(); if (!reloadSoon) { reloadSoon = true; setTimeout(() => location.reload(), 50); } },
+  getSummary: cloudSummary,
+  photos: () => Object.keys(state.f).filter(k => state.f[k]).map(k => ({ key: k, ph: state.f[k] })),
+  onPhotos: () => { persistLocal(); $$('.phbox').forEach(b => b._draw && b._draw()); },
+  onGroup: () => { grpWarn(); renderNav(); },
+  onLogin: info => { if (info.voll) state.name = info.voll; if (info.klasse) state.klasse = info.klasse; persistLocal(); paintHead(); setTimeout(() => Cloud.changed(), 0); if (PAGE === 'start') go('start'); } });
+paintHead();
+window.LK_ON_CHANGE = () => { try { go(PAGE); } catch (e) { } };
+renderNav(); go('start');
+</script>
+<!-- GS-PRUEFUNG START -->
+<script>
+/* Anmeldung für Ticket/Test bereitstellen (Seiten mit CONFIG/ST) */
+if (typeof Cloud === 'undefined' && typeof ST !== 'undefined' && typeof SERVER_ID !== 'undefined') window.Cloud = {
+  active: () => !!(typeof SERVER_URL !== 'undefined' && SERVER_URL && ST && ST.user && ST.user.u && ST.user.pin && !ST.user.guest),
+  user: () => ({ u: ST.user.u, p: ST.user.pin, s: SERVER_ID, name: ST.user.name, voll: ST.user.name, klasse: ST.user.klasse || '' })
+};
+if (typeof APP_ID === 'undefined' && typeof CONFIG !== 'undefined' && CONFIG.APP_ID) window.APP_ID = CONFIG.APP_ID;
+</script>
+<script>
+/* =====================================================================
+   🎫 EINGANGSTICKET (Version 2 – gleich auf allen Übungsseiten)
+   Lehrkräfte (Klasse mit „LK“) starten ein Ticket für eine Klasse. Die Schüler:innen müssen
+   zuerst die Ticket-Fragen lösen, dann geht die Seite auf. Jede:r bekommt eigene Zahlen.
+   Braucht Code.gs ab Version 5.4 – mit älteren Versionen bleibt alles wie bisher (kein Ticket).
+   Die Seite liefert vorher: window.TICKET_BANK = [{id, grp, title, make(rnd) → Aufgabe}]
+     Aufgabe: {q (HTML), kind:'num'|'mc', a, tol (relativ, z. B. 0.01), unit, opts, c, why[], hint}
+   ===================================================================== */
+const Ticket = (function () {
+  const POLL_MS = 45000, EST_S = 60;
+  let me = null, server = true, cur = null, ov = null, pollT = null, teach = false, lastTicket = null;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bank = () => window.TICKET_BANK || [];
+  const item = id => bank().find(b => b.id === String(id).replace(/__\d+$/, ''));
+  const app = () => { try { if (typeof APP_ID !== 'undefined' && APP_ID) return APP_ID; } catch (e) { } try { if (typeof CONFIG !== 'undefined' && CONFIG.APP_ID) return CONFIG.APP_ID; } catch (e) { } return ''; };
+  const lsKey = () => 'ticket|' + app() + '|' + (me && me.u) + '|' + (cur && cur.id);
+  const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  const newSeed = () => (Math.random() * 4e9) >>> 0;
+
+  /* ---------- Zahlen: Komma, chinesische Tastatur, 7,85e-19, 7,85·10^-19, 7,85 · 10⁻¹⁹ ---------- */
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
+  function num(s) {
+    s = String(s == null ? '' : s); try { s = s.normalize('NFKC'); } catch (e) { }
+    s = s.replace(/[、，﹐،٫]/g, ',').replace(/[−–—﹣－‐‑]/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, c => SUP[c]).replace(/\s+/g, '');
+    s = s.replace(/[a-zA-Zµ°Ω/·×*]+$/, m => /^(e|·|×|\*)/.test(m) ? m : '');              // Einheit am Ende weg
+    s = s.replace(',', '.');
+    let m = s.match(/^([+-]?\d*\.?\d+)(?:(?:[·×*x]10\^?\(?([+-]?\d+)\)?)|(?:e([+-]?\d+)))?$/i);
+    if (!m) return NaN;
+    return Number(m[1]) * Math.pow(10, Number(m[2] || m[3] || 0));
+  }
+  const fmt = (x, d) => { if (!isFinite(x)) return '–'; let s = (Math.round(x * Math.pow(10, d == null ? 2 : d)) / Math.pow(10, d == null ? 2 : d)).toString(); return s.replace('.', ','); };
+  const sci = (x, d) => { if (!x) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); const m = x / Math.pow(10, e); return fmt(m, d == null ? 2 : d) + ' · 10<sup>' + String(e).replace('-', '−') + '</sup>'; };
+
+  /* ---------- Server ---------- */
+  async function call(body) {
+    const u = me; if (!u) throw new Error('login');
+    const r = await fetch('https://script.google.com/macros/s/' + u.s + '/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ u: u.u, p: u.p, app: app(), titel: document.title, link: location.origin + location.pathname }, body)), redirect: 'follow' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+  async function poll() {
+    if (!me || !server || document.visibilityState === 'hidden') return;
+    try {
+      const r = await call({ action: 'ticket' });
+      if (!r.ok) { if (r.err === 'aktion') { server = false; } return; }   // alte Code.gs: kein Ticket
+      teach = !!r.lehrer; showTeachBtn();
+      lastTicket = r.ticket || null;
+      if (teach) return;
+      if (r.ticket && !r.done && (!cur || cur.id !== r.ticket.id || !ov)) open(r.ticket);
+      if (!r.ticket && ov && cur && !cur.preview) close();                     // Ticket wurde beendet
+    } catch (e) { }
+  }
+
+  /* ---------- Schüler:innen: Ticket lösen ---------- */
+  function make(q) { const b = item(q.qid); if (!b) return null; const t = b.make(rng(q.seed)); t.title = b.title; if (t.kind === 'mc' && !q.ord) { const r = rng(q.seed + 7), o = t.opts.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } q.ord = o; } return t; }
+  function open(t, preview) {
+    cur = { id: t.id, fragen: t.fragen.filter(item), preview: !!preview, titel: t.titel || '' };
+    let st = preview ? null : lsGet(lsKey());
+    if (!st || !st.qs) st = { start: Date.now(), versuche: 0, fehl: 0, away: 0, done: false, qs: cur.fragen.map(id => ({ qid: id, seed: newSeed(), ok: false, tries: 0, last: '' })) };
+    cur.st = st; if (st.done && !preview) { report(); return; }
+    render();
+  }
+  function save() { if (!cur.preview) lsSet(lsKey(), cur.st); }
+  function close() { if (ov) ov.remove(); ov = null; document.body.classList.remove('tk-lock'); if (cur && cur.clk) clearInterval(cur.clk); cur = null; }
+  function render() {
+    if (!ov) { ov = document.createElement('div'); ov.id = 'tkOv'; document.body.appendChild(ov); document.body.classList.add('tk-lock'); }
+    const st = cur.st, n = st.qs.length;
+    ov.innerHTML = `<div class="tk-box"><div class="tk-head"><span class="tk-t">🎫 Eingangsticket${cur.preview ? ' <span class="tk-prev">Vorschau für die Lehrkraft</span>' : ''}</span><span class="tk-clk" id="tkClk"></span></div>
+      <p class="tk-intro">Löse zuerst diese <b>${n} ${n === 1 ? 'Frage' : 'Fragen'}</b>. Dann geht die Seite auf. Falsche Antworten bekommst du mit <b>neuen Zahlen</b> noch einmal. <span class="tk-en">(solve the entry ticket to open the page)</span></p>
+      <div class="tk-note" id="tkNote"></div><div id="tkQs"></div>
+      <div class="tk-row"><button class="tk-btn" id="tkGo" type="button">✅ Antworten prüfen</button><span class="tk-stat" id="tkStat"></span></div>
+      ${cur.preview ? '<div class="tk-row"><button class="tk-btn tk-sec" id="tkX" type="button">✖ Vorschau schließen</button></div>' : ''}</div>`;
+    const box = ov.querySelector('#tkQs');
+    st.qs.forEach((q, i) => {
+      const t = make(q); if (!t) return;
+      const d = document.createElement('div'); d.className = 'tk-q' + (q.ok ? ' ok' : q.tries ? ' bad' : '');
+      let h = `<div class="tk-qn">Frage ${i + 1} · ${esc(t.title)}</div><div class="tk-qq">${t.q}</div>`;
+      if (q.ok) h += `<div class="tk-ok">✅ richtig${q.tries > 1 ? ` (nach ${q.tries} Versuchen)` : ''}</div>`;
+      else {
+        const hh = !q.hint ? '' : typeof q.hint === 'string' ? q.hint : q.hint.num ? '❌ Das war falsch. Hier ist die Aufgabe mit <b>neuen Zahlen</b>. ' + (t.hint || '') + (q.hint.pot ? ' Achte auf die <b>Zehnerpotenz</b> bzw. das Komma.' : '') : '❌ ' + q.hint.txt;
+        if (hh) h += `<div class="tk-hint">💡 ${hh}</div>`;
+        if (t.kind === 'mc') h += `<div class="tk-opts">${q.ord.map(k => `<label class="tk-opt"><input type="radio" name="tk${i}" value="${k}"> <span>${t.opts[k]}</span></label>`).join('')}</div>`;
+        else h += `<div class="tk-in">${t.pre ? `<span>${t.pre}</span>` : ''}<input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" placeholder="Zahl">${t.unit ? `<span>${t.unit}</span>` : ''}</div>`;
+      }
+      d.innerHTML = h; box.appendChild(d);
+    });
+    ov.querySelector('#tkGo').onclick = check;
+    const x = ov.querySelector('#tkX'); if (x) x.onclick = close;
+    const allOk = st.qs.every(q => q.ok);
+    if (allOk) {
+      ov.querySelector('.tk-row').innerHTML = `<div class="tk-win">🎉 <b>Geschafft!</b> ${st.fehl ? `Du hattest ${st.fehl} ${st.fehl === 1 ? 'Fehlversuch' : 'Fehlversuche'}.` : 'Alles beim ersten Versuch richtig!'}</div><button class="tk-btn" id="tkEnd" type="button">▶ Weiter zur Seite</button>`;
+      ov.querySelector('#tkEnd').onclick = close;
+      ov.querySelector('.tk-intro').style.display = 'none';
+    }
+    stat(); tick(); if (cur.clk) clearInterval(cur.clk); cur.clk = setInterval(tick, 1000);
+  }
+  function stat() { const st = cur.st, s = ov && ov.querySelector('#tkStat'); if (s) s.textContent = st.versuche ? `${st.qs.filter(q => q.ok).length} von ${st.qs.length} richtig · Versuche: ${st.versuche}` : ''; }
+  function tick() {
+    if (!cur || !ov) return; const st = cur.st, sec = ((st.end || Date.now()) - st.start) / 1000, soll = EST_S * st.qs.length, c = ov.querySelector('#tkClk'), n = ov.querySelector('#tkNote');
+    if (c) c.textContent = '⏱ ' + Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+    if (n && !st.done) { const q = sec / soll; n.className = 'tk-note' + (q > 1.5 ? ' over' : q > 1.2 ? ' show' : ''); n.innerHTML = q > 1.5 ? '⏰ Du brauchst schon <b>viel länger</b> als geplant. Lies die Tipps 💡 genau.' : q > 1.2 ? '⏰ Du bist <b>über der Zeit</b>. Konzentriere dich!' : ''; }
+  }
+  function check() {
+    const st = cur.st; let wrong = 0, any = false;
+    st.qs.forEach((q, i) => {
+      if (q.ok) return; const t = make(q); let ok = false, why = '', ans = '';
+      if (t.kind === 'mc') { const r = ov.querySelector(`input[name="tk${i}"]:checked`); if (!r) { why = 'Wähle eine Antwort.'; } else { any = true; const k = +r.value; ans = t.opts[k]; ok = k === t.c; why = { txt: (t.why && t.why[k]) || t.hint || 'Lies die Frage noch einmal genau.' }; } }
+      else { const inp = ov.querySelector(`input[data-i="${i}"]`), v = num(inp && inp.value); ans = inp ? inp.value : ''; if (!ans.trim()) why = 'Gib eine Zahl ein.'; else { if (!isFinite(v)) { why = 'Das ist keine Zahl. Schreibe z. B. 4,9 oder 7,85e-19.'; ans = ''; } else { any = true; ok = Math.abs(v - t.a) <= Math.max(Math.abs(t.a) * (t.tol == null ? 0.01 : t.tol), 1e-12); why = ok ? '' : { num: true, pot: [10, 100, 1000, 0.1, 0.01, 0.001].some(f => Math.abs(v / t.a / f - 1) < .02) || Math.abs(Math.log10(Math.abs(v / t.a))) > 2.5 }; } } }
+      if (ok) { q.ok = true; q.tries++; q.hint = ''; }
+      else if (ans) { q.tries++; wrong++; q.hint = why; if (t.kind === 'mc') q.wrongs = (q.wrongs || []).concat([String(ans).replace(/<[^>]+>/g, '').slice(0, 40)]).slice(-5); q.seed = newSeed(); q.ord = null; }
+      else q.hint = why;
+    });
+    if (!any && wrong === 0) { render(); return; }
+    st.versuche++; if (wrong) st.fehl++;
+    if (st.qs.every(q => q.ok)) { st.done = true; st.end = Date.now(); }
+    save(); report(); render();
+  }
+  function report() {
+    if (!cur || cur.preview || !server) return; const st = cur.st;
+    const res = { bestanden: !!st.done, versuche: st.versuche, fehl: st.fehl, sek: Math.round(((st.end || Date.now()) - st.start) / 1000), away: st.away,
+      q: Object.fromEntries(st.qs.map(q => [q.qid, [q.tries, q.ok ? 1 : 0, (q.wrongs || []).join(' | ')]])) };
+    call({ action: 'ticketErgebnis', tid: cur.id, res }).catch(() => { });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (cur && ov && !cur.st.done) { cur.st.away++; save(); } }
+    else poll();
+  });
+
+  /* ---------- Lehrkraft: Ticket starten, live auswerten ---------- */
+  let tp = null, liveT = null;
+  function showTeachBtn() {
+    let b = document.getElementById('tkTeach');
+    if (!teach) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.id = 'tkTeach'; b.type = 'button'; b.textContent = '🎫 Eingangsticket'; b.onclick = teachOpen; document.body.appendChild(b); }
+  }
+  async function teachOpen() {
+    if (!tp) { tp = document.createElement('div'); tp.id = 'tkTp'; document.body.appendChild(tp); }
+    tp.innerHTML = '<div class="tk-box tk-wide"><p>⏳ Lade …</p></div>';
+    await teachRender();
+  }
+  function teachClose() { if (tp) tp.remove(); tp = null; clearInterval(liveT); liveT = null; }
+  async function teachRender() {
+    let r; try { r = await call({ action: 'ticketLive' }); } catch (e) { r = { ok: false, err: 'netz' }; }
+    if (!tp) return;
+    if (!r.ok) { tp.innerHTML = `<div class="tk-box tk-wide"><h2>🎫 Eingangsticket</h2><p>${r.err === 'aktion' ? 'Dafür braucht der Server die neue <b>Code.gs (Version 5.4)</b>.' : r.err === 'lehrer' ? 'Nur Lehrkräfte (Klasse „LK“) können Tickets starten.' : 'Keine Verbindung zum Server.'}</p><button class="tk-btn tk-sec" type="button" id="tkTx">Schließen</button></div>`; tp.querySelector('#tkTx').onclick = teachClose; return; }
+    const t = r.ticket, aktiv = t && t.bis > Date.now();
+    let h = `<div class="tk-box tk-wide"><div class="tk-head"><span class="tk-t">🎫 Eingangsticket · Lehrkraft</span><button class="tk-btn tk-sec" type="button" id="tkTx">✖</button></div>`;
+    if (aktiv) h += liveHtml(r, true);
+    else {
+      const groups = [...new Set(bank().map(b => b.grp))];
+      h += `<h3>Neues Ticket</h3><div class="tk-lbl">Für welche Klasse(n)?</div><div class="tk-chips">${(r.klassen || []).map(k => `<label class="tk-chip"><input type="checkbox" name="tkK" value="${esc(k)}"> ${esc(k)}</label>`).join('') || '<i>Keine Klassen gefunden.</i>'}</div>
+        <div class="tk-lbl">Welche Fragen? <span class="tk-en">Jede:r bekommt eigene Zahlen bzw. eine eigene Reihenfolge.</span></div>
+        ${(window.TICKET_COUNTS !== false) ? '<div class="tk-en" style="margin:4px 0 8px">Wähle bei jedem Aufgabentyp, <b>wie viele</b> Aufgaben davon ins Ticket sollen (0 = keine).</div>' : ''}
+        ${groups.map(g => `<div class="tk-grp"><b>${esc(g)}</b>${bank().filter(b => b.grp === g).map(b => (window.TICKET_COUNTS !== false)
+          ? `<label class="tk-fr tk-cnt"><select name="tkN" data-id="${b.id}">${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`).join('')}</select> ${esc(b.title)}</label>`
+          : `<label class="tk-fr"><input type="checkbox" name="tkF" value="${b.id}"> ${esc(b.title)}</label>`).join('')}</div>`).join('')}
+        ${(window.TICKET_COUNTS !== false) ? '<div class="tk-stat" id="tkSum">0 Aufgaben gewählt</div>' : ''}
+        <div class="tk-lbl">Wie lange ist das Ticket aktiv?</div><select id="tkMin">${[10, 15, 20, 30, 45, 60, 90].map(m => `<option value="${m}"${m === 20 ? ' selected' : ''}>${m} Minuten</option>`).join('')}</select>
+        <div class="tk-row"><button class="tk-btn" type="button" id="tkStart">▶ Ticket starten</button><button class="tk-btn tk-sec" type="button" id="tkTry">🧪 Selbst ausprobieren</button><span class="tk-stat" id="tkMsg"></span></div>`;
+      if (t) h += `<details class="tk-old"><summary>Letztes Ticket (${new Date(t.start).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}) – Ergebnisse</summary>${liveHtml(r, false)}</details>`;
+    }
+    h += '</div>'; tp.innerHTML = h;
+    tp.querySelector('#tkTx').onclick = teachClose;
+    const sel = () => ({ klassen: [...tp.querySelectorAll('input[name=tkK]:checked')].map(x => x.value),
+      fragen: [...tp.querySelectorAll('input[name=tkF]:checked')].map(x => x.value).concat([...tp.querySelectorAll('select[name=tkN]')].flatMap(x => Array.from({ length: +x.value }, (_, k) => x.dataset.id + (k ? '__' + (k + 1) : '')))) });
+    tp.querySelectorAll('select[name=tkN]').forEach(x => x.onchange = () => { const n = sel().fragen.length, e = tp.querySelector('#tkSum'); if (e) e.innerHTML = n + ' Aufgabe' + (n === 1 ? '' : 'n') + ' gewählt' + (n > 20 ? ' – <b style="color:#b91c1c">höchstens 20 möglich!</b>' : ''); x.closest('label').classList.toggle('tk-on', +x.value > 0); });
+    const s = tp.querySelector('#tkStart');
+    if (s) s.onclick = async () => {
+      const v = sel(), m = tp.querySelector('#tkMsg');
+      if (!v.klassen.length || !v.fragen.length) { m.textContent = '⚠️ Bitte mindestens eine Klasse und eine Frage wählen.'; return; }
+      if (v.fragen.length > 20) { m.textContent = '⚠️ Höchstens 20 Aufgaben pro Ticket.'; return; }
+      s.disabled = true; m.textContent = '⏳ …';
+      try { const q = await call({ action: 'ticketStart', cfg: { klassen: v.klassen, fragen: v.fragen, minuten: +tp.querySelector('#tkMin').value, titel: document.title } }); if (!q.ok) { m.textContent = '❌ ' + (q.err || 'Fehler'); s.disabled = false; return; } } catch (e) { m.textContent = '❌ Keine Verbindung.'; s.disabled = false; return; }
+      teachRender();
+    };
+    const tr = tp.querySelector('#tkTry'); if (tr) tr.onclick = () => { const v = sel(); if (!v.fragen.length) { tp.querySelector('#tkMsg').textContent = '⚠️ Bitte Fragen wählen.'; return; } open({ id: 'vorschau', fragen: v.fragen }, true); };
+    const stp = tp.querySelector('#tkStop'); if (stp) stp.onclick = async () => { if (stp.dataset.arm !== '1') { stp.dataset.arm = '1'; stp.textContent = '⚠️ Wirklich beenden? Nochmal klicken'; return; } await call({ action: 'ticketStop' }).catch(() => { }); teachRender(); };
+    const big = tp.querySelector('#tkBig'); if (big) big.onclick = () => tp.classList.toggle('tk-beamer');
+    clearInterval(liveT); if (aktiv) liveT = setInterval(() => { if (tp && !tp.querySelector('input:focus,select:focus')) teachRender(); }, 8000);
+  }
+  function liveHtml(r, aktiv) {
+    const t = r.ticket, rows = r.rows || [], byU = Object.fromEntries(rows.map(x => [x.u, x]));
+    const schueler = (r.schueler || []).slice().sort((a, b) => a.klasse.localeCompare(b.klasse) || a.name.localeCompare(b.name));
+    const fertig = rows.filter(x => x.bestanden).length, dabei = rows.length;
+    const restMin = Math.max(0, Math.round((t.bis - Date.now()) / 60000));
+    let h = aktiv ? `<div class="tk-live"><b>▶ Läuft</b> für ${esc(t.klassen.join(', '))} · noch ${restMin} min · <b>${fertig}</b> von ${schueler.length} fertig, ${dabei - fertig} arbeiten noch
+      <button class="tk-btn tk-sec" type="button" id="tkBig">🖥 Große Ansicht (Beamer)</button> <button class="tk-btn tk-stop" type="button" id="tkStop">⏹ Ticket beenden</button></div>` : '';
+    // Auswertung pro Frage (anonym – für die Tafel)
+    h += '<h3>Fragen – für die Rückmeldung an die Klasse</h3><table class="tk-tab"><tr><th>Frage</th><th>beim 1. Versuch richtig</th><th>Ø Versuche</th><th>häufige falsche Antworten</th></tr>';
+    t.fragen.forEach((f, i) => {
+      const b = item(f), rs = rows.map(x => x.q && x.q[f]).filter(Boolean), first = rs.filter(q => q[1] && q[0] === 1).length, solved = rs.filter(q => q[1]);
+      const p = rs.length ? Math.round(first / rs.length * 100) : 0, avg = solved.length ? (solved.reduce((a, q) => a + q[0], 0) / solved.length) : 0;
+      const wr = {}; rs.forEach(q => String(q[2] || '').split(' | ').filter(Boolean).forEach(w => wr[w] = (wr[w] || 0) + 1));
+      const top = Object.entries(wr).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w, c]) => `${esc(w)} (${c}×)`).join(', ');
+      h += `<tr><td style="text-align:left">${i + 1}. ${esc(b ? b.title : f)}${/__\d+$/.test(f) ? ' (' + String(f).split('__').pop() + ')' : ''}</td><td><div class="tk-bar"><i style="width:${p}%"></i></div>${rs.length ? p + ' %' : '–'}</td><td>${avg ? fmt(avg, 1) : '–'}</td><td class="tk-small">${top || '–'}</td></tr>`;
+    });
+    h += '</table>';
+    h += `<h3>Schüler:innen</h3><table class="tk-tab tk-names"><tr><th>Name</th><th>Klasse</th><th>Status</th><th>Versuche</th><th>Fehlversuche</th><th>Zeit</th><th>👀</th></tr>` +
+      schueler.map(s => { const x = byU[s.u]; return `<tr><td style="text-align:left">${esc(s.name)}</td><td>${esc(s.klasse)}</td><td>${!x ? '<span class="tk-grey">noch nicht da</span>' : x.bestanden ? '✅ bestanden' : '⏳ arbeitet'}</td><td>${x ? x.versuche : ''}</td><td>${x ? x.fehl : ''}</td><td>${x ? Math.floor(x.sek / 60) + ':' + String(x.sek % 60).padStart(2, '0') : ''}</td><td>${x && x.away ? x.away : ''}</td></tr>`; }).join('') + '</table>';
+    return h;
+  }
+
+  /* ---------- Start: wartet auf die Anmeldung (Cloud) ---------- */
+  function boot() {
+    setInterval(() => {
+      const u = (typeof Cloud !== 'undefined' && Cloud.active && Cloud.active()) ? Cloud.user() : null;
+      if ((u && u.u) !== (me && me.u)) { me = u; close(); teach = false; showTeachBtn(); server = true; if (me) poll(); }
+    }, 1000);
+    pollT = setInterval(poll, POLL_MS);
+    const st = document.createElement('style'); st.textContent = `
+body.tk-lock{overflow:hidden}
+#tkOv,#tkTp{position:fixed;inset:0;z-index:9100;background:rgba(15,23,42,.88);overflow:auto;padding:24px 12px;font-family:inherit}
+#tkTp{z-index:9050;background:rgba(15,23,42,.7)}
+.tk-box{background:#fff;color:#1d2433;max-width:760px;margin:0 auto;border-radius:18px;padding:18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:17px;line-height:1.5}
+.tk-wide{max-width:1050px}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.tk-t{font-size:22px;font-weight:800}.tk-clk{font-weight:700;font-variant-numeric:tabular-nums}
+.tk-prev{font-size:13px;background:#fde68a;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.tk-en{color:#64748b;font-style:italic;font-size:.9em}
+.tk-cnt select{font-size:16px;padding:2px 4px;margin-right:6px;border-radius:6px}.tk-cnt.tk-on{background:#dbeafe;border-radius:8px}
+.tk-q{border:2px solid #dde3ee;border-radius:14px;padding:10px 14px;margin:10px 0}
+.tk-q.ok{border-color:#86efac;background:#f0fdf4}.tk-q.bad{border-color:#fca5a5;background:#fff7f7}
+.tk-qn{font-size:13.5px;color:#64748b}.tk-qq{font-size:18px;margin:4px 0 8px}
+.tk-opt{display:flex;gap:8px;align-items:flex-start;border:1px solid #dde3ee;border-radius:10px;padding:6px 10px;margin:5px 0;cursor:pointer;background:#fff}
+.tk-opt input{margin-top:5px}
+.tk-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tk-in input{font-size:20px;padding:6px 10px;border:2px solid #cbd5e1;border-radius:10px;width:200px}
+.tk-hint{background:#fff8e1;border-radius:8px;padding:6px 10px;margin:4px 0 8px;font-size:15.5px}
+.tk-ok{color:#15803d;font-weight:700}
+.tk-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.tk-btn{background:#16a34a;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.tk-btn:disabled{opacity:.5}.tk-sec{background:#e5e9f2;color:#1d2433}.tk-stop{background:#dc2626}
+.tk-stat{color:#475569;font-size:15px}
+.tk-note{display:none}.tk-note.show,.tk-note.over{display:block;border-radius:8px;padding:6px 10px;margin:6px 0;background:#fff1dc}.tk-note.over{background:#fde2e2}
+.tk-win{font-size:20px;flex-basis:100%}
+.tk-lbl{font-weight:700;margin:12px 0 4px}
+.tk-chips{display:flex;flex-wrap:wrap;gap:6px}.tk-chip{border:1px solid #cbd5e1;border-radius:20px;padding:4px 12px;cursor:pointer}
+.tk-grp{border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;margin:6px 0}.tk-fr{display:block;margin:3px 0 3px 4px;cursor:pointer}
+.tk-live{background:#ecfdf5;border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tk-tab{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 12px}.tk-tab th,.tk-tab td{border:1px solid #e2e8f0;padding:5px 8px;text-align:center}.tk-tab th{background:#f1f5f9}
+.tk-bar{height:10px;background:#e5e9f2;border-radius:6px;overflow:hidden;margin-bottom:2px}.tk-bar i{display:block;height:100%;background:#16a34a}
+.tk-small{font-size:13px;color:#475569}.tk-grey{color:#94a3b8}.tk-old{margin-top:14px}
+#tkTp.tk-beamer .tk-box{max-width:none;font-size:22px}#tkTp.tk-beamer .tk-names{display:none}#tkTp.tk-beamer .tk-names+*{display:none}#tkTp.tk-beamer .tk-tab{font-size:22px}#tkTp.tk-beamer h3:last-of-type{display:none}
+#tkTeach{position:fixed;left:12px;bottom:12px;z-index:8000;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media print{#tkOv,#tkTp,#tkTeach{display:none!important}}`;
+    document.head.appendChild(st);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  return { num, fmt, sci, poll, open };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   📝 TEST (Version 1) – gleich auf allen Übungsseiten
+   Lehrkräfte (Klasse mit „LK“) starten einen Test für Klassen:
+     – Fragen auswählen (aus window.TICKET_BANK, mit Lösung zur Kontrolle),
+     – Dauer (geschätzt, änderbar) und Gewicht für die Lernstand-Karte,
+     – beim Start entsteht ein neuer 4-stelliger Entsperr-Code.
+   Schüler:innen: zuerst die Regeln lesen und zustimmen, dann schreiben.
+     – Jede:r hat eine eigene Reihenfolge, eigene Zahlen, gemischte Antworten.
+     – Uhr oben rechts, blinkt rot in den letzten 10 % (bzw. 2 Minuten).
+     – Seite verlassen → Bildschirm gesperrt, nur der Code der Lehrkraft entsperrt.
+     – „Abgeben“ (oder Zeit um → automatisch). Danach zurück zur Lernseite.
+     – Ergebnis erst, wenn alle fertig sind oder die Lehrkraft freigibt.
+   Braucht Code.gs ab Version 5.5 – mit älteren Versionen passiert nichts.
+   ===================================================================== */
+const Pruefung = (function () {
+  'use strict';
+  const POLL_MS = 20000, POLL_TEST_MS = 10000;
+  let me = null, server = true, teach = false, info = null, st = null, ov = null, lockOv = null, resOv = null, clkT = null, offset = 0, pollT = null, preview = false;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const bank = () => window.TICKET_BANK || [];
+  const baseId = id => String(id).replace(/__\d+$/, '');
+  const item = id => bank().find(b => b.id === baseId(id));
+  const app = () => { try { if (typeof APP_ID !== 'undefined' && APP_ID) return APP_ID; } catch (e) { } try { if (typeof CONFIG !== 'undefined' && CONFIG.APP_ID) return CONFIG.APP_ID; } catch (e) { } return (window.GS_KOPF_CFG || {}).app || ''; };
+  const name = () => window.GS_SEITEN_NAME || document.title;
+  const lsKey = () => 'test|' + app() + '|' + (me && me.u) + '|' + (info && info.id);
+  const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  const newSeed = () => (Math.random() * 4e9) >>> 0;
+  const num = x => (typeof Ticket !== 'undefined' && Ticket.num) ? Ticket.num(x) : Number(String(x).replace(',', '.'));
+  const fmtZ = x => { if (!isFinite(x)) return '–'; const r = Math.round(x * 1e6) / 1e6; return String(r).replace('.', ','); };
+  const now = () => Date.now() + offset;
+  const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  /* ---------- Aufgaben bauen (gleich für Schüler:in, Ergebnis und Lehrkraft) ---------- */
+  function build(q) {
+    const b = item(q.qid); if (!b) return null;
+    let t; try { t = b.make(rng(q.seed)); } catch (e) { return null; }
+    if (!t) return null;
+    t = Object.assign({}, t); t.title = b.title;
+    if (t.kind === 'mc') { const r = rng(q.seed + 7), o = t.opts.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = o[i]; o[i] = o[j]; o[j] = x; } t.ord = o; }
+    return t;
+  }
+  function richtig(t, ans) {
+    if (ans == null || ans === '') return false;
+    if (t.kind === 'mc') return Number(ans) === t.c;
+    const v = num(ans); if (!isFinite(v)) return false;
+    const tol = t.tol == null ? 0.01 : t.tol;
+    return Math.abs(v - t.a) <= Math.max(Math.abs(t.a) * tol, t.tolAbs || 1e-9);
+  }
+  function loesung(t) {
+    if (t.kind === 'mc') return t.opts[t.c];
+    return (t.pre ? strip(t.pre) + ' ' : '') + (t.dec != null ? Number(t.a).toFixed(t.dec).replace('.', ',') : fmtZ(t.a)) + (t.unit ? ' ' + strip(t.unit) : '');
+  }
+  function schaetzMin(id) { const b = item(id); if (!b) return 1; if (b.min) return b.min; const t = build({ qid: id, seed: 12345 }); return t && t.kind === 'mc' ? 1 : 2; }
+
+  /* ---------- Server ---------- */
+  async function call(body) {
+    const u = me; if (!u) throw new Error('login');
+    const r = await fetch('https://script.google.com/macros/s/' + u.s + '/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ u: u.u, p: u.p, app: app(), titel: name(), link: location.origin + location.pathname }, body)), redirect: 'follow' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+  async function poll() {
+    if (!me || !server || preview) return;
+    try {
+      const r = await call({ action: 'test' });
+      if (!r.ok) { if (r.err === 'aktion') server = false; return; }
+      if (r.jetzt) offset = r.jetzt - Date.now();
+      teach = !!r.lehrer; showTeachBtn();
+      if (teach) return;
+      const t = r.test;
+      if (!t) { if (ov && st && !st.abgegeben) close(); return; }
+      info = t; st = lsGet(lsKey());
+      const fertig = r.status === 'abgegeben' || r.status === 'Zeit um' || (st && st.abgegeben);
+      if (st && st.abgegeben && !st.gesendet && t.laeuft !== undefined) senden();       // Abgabe noch nicht angekommen
+      if (t.laeuft && !fertig) { if (!ov) start(); return; }
+      if (ov && !fertig && !t.laeuft) { abgeben(true); return; }                        // Lehrkraft hat beendet
+      if (fertig && r.frei && r.ergebnis && !(st && st.gesehen)) zeigeErgebnis(r.ergebnis);
+    } catch (e) { }
+  }
+
+  /* ---------- Schüler:innen ---------- */
+  function neuerStand() {
+    const fr = info.fragen.filter(item);
+    const s0 = newSeed(), r = rng(s0), qs = fr.map(id => ({ qid: id, seed: newSeed() }));
+    for (let i = qs.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = qs[i]; qs[i] = qs[j]; qs[j] = x; }
+    return { qs, ans: {}, ok: false, gesperrt: false, sperren: 0, away: 0, start: 0, abgegeben: false };
+  }
+  function save() { if (!preview && st) lsSet(lsKey(), st); }
+  function start() {
+    if (!st || !st.qs) st = neuerStand();
+    save();
+    if (!st.ok) intro(); else schreiben();
+  }
+  function frame(id) { let d = document.getElementById(id); if (!d) { d = document.createElement('div'); d.id = id; document.body.appendChild(d); } return d; }
+  function intro() {
+    ov = frame('txOv'); document.body.classList.add('tx-on');
+    const n = st.qs.length, min = info.minuten || Math.round((info.bis - info.start) / 60000);
+    ov.innerHTML = `<div class="tx-box"><div class="tx-t">📝 Test${info.titel ? ': ' + esc(info.titel) : ''}${preview ? ' <span class="tx-prev">Vorschau</span>' : ''}</div>
+      <p>Lies die Regeln genau. <span class="tx-en">(read the rules carefully)</span></p>
+      <ul class="tx-rules">
+        <li>⏱ Du hast <b>${min} Minuten</b> für <b>${n} ${n === 1 ? 'Aufgabe' : 'Aufgaben'}</b>. Die Uhr ist oben rechts. <span class="tx-en">(time limit)</span></li>
+        <li>🔀 Jede:r hat eine <b>eigene Reihenfolge</b> und <b>eigene Zahlen</b>.</li>
+        <li>🔒 <b>Wenn du die Seite oder die App verlässt, wird der Bildschirm gesperrt.</b> Nur deine Lehrkraft kann ihn mit einem <b>Code</b> wieder öffnen. Die Zeit läuft weiter. <span class="tx-en">(leaving locks the screen – only your teacher can unlock it)</span></li>
+        <li>📤 Am Ende tippst du auf <b>„Abgeben“</b>. Wenn die Zeit um ist, wird <b>automatisch</b> abgegeben. <span class="tx-en">(submit / automatic submit)</span></li>
+        <li>📊 Dein <b>Ergebnis</b> siehst du, wenn <b>alle fertig</b> sind. Dann kommt eine Nachricht auf dieser Seite. <span class="tx-en">(results when everybody is finished)</span></li>
+      </ul>
+      <label class="tx-ok"><input type="checkbox" id="txOk"> Ich habe die Regeln verstanden und bin einverstanden. <span class="tx-en">(I understand and agree)</span></label>
+      <div class="tx-row"><button class="tx-btn" id="txGo" type="button" disabled>▶ Test beginnen</button>${preview ? '<button class="tx-btn tx-sec" id="txX" type="button">✖ Vorschau schließen</button>' : ''}</div></div>`;
+    const ok = ov.querySelector('#txOk'), go = ov.querySelector('#txGo');
+    ok.onchange = () => { go.disabled = !ok.checked; };
+    go.onclick = () => { st.ok = true; st.start = now(); save(); if (!preview) call({ action: 'testBeginn', tid: info.id }).catch(() => { }); schreiben(); };
+    const x = ov.querySelector('#txX'); if (x) x.onclick = close;
+  }
+  function schreiben() {
+    ov = frame('txOv'); document.body.classList.add('tx-on');
+    const n = st.qs.length;
+    let h = `<div class="tx-box"><div class="tx-t">📝 Test${info.titel ? ': ' + esc(info.titel) : ''}${preview ? ' <span class="tx-prev">Vorschau</span>' : ''}</div>
+      <p class="tx-en">Schreibe Zahlen mit Komma, z. B. 4,5. Deine Antworten werden automatisch gespeichert. (answers are saved automatically)</p>`;
+    st.qs.forEach((q, i) => {
+      const t = build(q); if (!t) return;
+      const a = st.ans[i];
+      h += `<div class="tx-q"><div class="tx-qn">Aufgabe ${i + 1} von ${n}</div><div class="tx-qq">${t.q}</div>`;
+      if (t.kind === 'mc') h += `<div class="tx-opts">${t.ord.map(k => `<label class="tx-opt"><input type="radio" name="tx${i}" value="${k}"${String(a) === String(k) ? ' checked' : ''}> <span>${t.opts[k]}</span></label>`).join('')}</div>`;
+      else h += `<div class="tx-in">${t.pre ? `<span>${t.pre}</span>` : ''}<input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" value="${esc(a == null ? '' : a)}" placeholder="Zahl">${t.unit ? `<span>${t.unit}</span>` : ''}</div>`;
+      h += '</div>';
+    });
+    h += `<div class="tx-row"><button class="tx-btn" id="txAb" type="button">📤 Abgeben</button><span class="tx-stat" id="txStat"></span></div></div>`;
+    ov.innerHTML = h;
+    ov.querySelectorAll('input[type=radio]').forEach(x => x.onchange = () => { st.ans[+x.name.slice(2)] = x.value; save(); stat(); });
+    ov.querySelectorAll('input[data-i]').forEach(x => x.oninput = () => { st.ans[+x.dataset.i] = x.value; save(); stat(); });
+    ov.querySelector('#txAb').onclick = () => {
+      const b = ov.querySelector('#txAb'), offen = n - Object.keys(st.ans).filter(k => String(st.ans[k]).trim() !== '').length;
+      if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = offen ? `⚠️ ${offen} ${offen === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} leer. Trotzdem abgeben?` : '✅ Wirklich abgeben? Nochmal tippen'; return; }
+      abgeben(false);
+    };
+    stat(); uhr(); if (clkT) clearInterval(clkT); clkT = setInterval(uhr, 500);
+    if (st.gesperrt) sperren(false);
+  }
+  function stat() { const s = ov && ov.querySelector('#txStat'); if (s) { const k = Object.keys(st.ans).filter(k => String(st.ans[k]).trim() !== '').length; s.textContent = `${k} von ${st.qs.length} beantwortet`; } }
+  function uhr() {
+    if (!info || !st || st.abgegeben) return;
+    let c = document.getElementById('txClk');
+    if (!c) { c = document.createElement('div'); c.id = 'txClk'; document.body.appendChild(c); }
+    const rest = info.bis - now(), ges = Math.max(60000, info.bis - info.start);
+    c.textContent = '⏱ ' + mmss(rest);
+    c.className = rest < Math.max(ges * 0.1, 60000) ? 'tx-knapp' : '';
+    if (rest <= 0) abgeben(true);
+  }
+  function auswerten() {
+    let punkte = 0;
+    const antworten = st.qs.map((q, i) => { const t = build(q), a = st.ans[i] == null ? '' : String(st.ans[i]), ok = !!(t && richtig(t, a)); if (ok) punkte++; return { qid: q.qid, seed: q.seed, a: a.slice(0, 60), ok: ok ? 1 : 0 }; });
+    return { punkte, max: st.qs.length, antworten };
+  }
+  async function senden() {
+    if (preview || !st || !info) return;
+    const e = auswerten();
+    try {
+      const r = await call({ action: 'testAbgabe', tid: info.id, res: Object.assign(e, { zeit: !!st.zeitUm, sek: Math.round(((st.ende || now()) - (st.start || info.start)) / 1000), away: st.away }) });
+      if (r.ok || r.err === 'spaet' || r.err === 'test') { st.gesendet = true; save(); }
+    } catch (x) { }
+  }
+  function abgeben(zeitUm) {
+    if (!st || st.abgegeben) return;
+    st.abgegeben = true; st.zeitUm = !!zeitUm; st.ende = now(); save();
+    senden();
+    const e = auswerten(); close();
+    if (preview) { zeigeErgebnis(e, true); return; }
+    toast(zeitUm ? '⏰ Die Zeit ist um. Deine Antworten wurden abgegeben.' : '✅ Abgegeben!', 'Dein Ergebnis siehst du, wenn alle fertig sind. <span class="tx-en">(results when everybody is finished)</span>');
+  }
+  function close() {
+    [ov, lockOv].forEach(x => x && x.remove()); ov = null; lockOv = null;
+    const c = document.getElementById('txClk'); if (c) c.remove();
+    document.body.classList.remove('tx-on'); if (clkT) clearInterval(clkT); clkT = null;
+    if (preview) { preview = false; info = null; st = null; }
+  }
+  function toast(t, sub) {
+    const d = document.createElement('div'); d.className = 'tx-toast'; d.innerHTML = `<div class="tx-box"><div class="tx-t">${t}</div><p>${sub}</p><div class="tx-row"><button class="tx-btn" type="button">OK</button></div></div>`;
+    d.querySelector('button').onclick = () => d.remove(); document.body.appendChild(d);
+  }
+
+  /* ---------- Sperre beim Verlassen ---------- */
+  function sperren(neu) {
+    if (!st || st.abgegeben) return;
+    if (neu) { st.gesperrt = true; st.sperren++; st.away++; save(); if (!preview) call({ action: 'testSperre', tid: info.id, away: st.away }).catch(() => { }); }
+    lockOv = frame('txLock');
+    lockOv.innerHTML = `<div class="tx-box tx-red"><div class="tx-t">🔒 Gesperrt</div>
+      <p>Du hast die Seite verlassen. Deine <b>Lehrkraft</b> muss den <b>Code</b> eingeben. Die Zeit läuft weiter. <span class="tx-en">(you left the page – your teacher must enter the code)</span></p>
+      ${preview ? '<p class="tx-prev">Vorschau: Der Code ist 0000.</p>' : ''}
+      <div class="tx-row"><input id="txCode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><button class="tx-btn" id="txUn" type="button">🔓 Entsperren</button></div>
+      <div class="tx-stat" id="txMsg"></div></div>`;
+    const go = async () => {
+      const c = lockOv.querySelector('#txCode').value.trim(), m = lockOv.querySelector('#txMsg');
+      if (!/^\d{4}$/.test(c)) { m.textContent = 'Der Code hat 4 Ziffern.'; return; }
+      m.textContent = '⏳ …';
+      let ok = false, err = '';
+      if (preview) ok = c === '0000';
+      else { try { const r = await call({ action: 'testEntsperren', tid: info.id, code: c }); ok = r.ok; err = r.err; } catch (e) { err = 'netz'; } }
+      if (!ok) { m.textContent = err === 'netz' ? '❌ Keine Verbindung – nochmal versuchen.' : err === 'zuviele' ? '❌ Zu viele falsche Codes. Bitte 5 Minuten warten.' : '❌ Falscher Code.'; lockOv.querySelector('#txCode').value = ''; return; }
+      st.gesperrt = false; save(); if (lockOv) lockOv.remove(); lockOv = null;
+    };
+    lockOv.querySelector('#txUn').onclick = go;
+    lockOv.querySelector('#txCode').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+  let wegT = 0;
+  function weg() { if (ov && st && st.ok && !st.abgegeben && !st.gesperrt) { clearTimeout(wegT); wegT = setTimeout(() => { if (document.visibilityState === 'hidden' || !document.hasFocus()) sperren(true); }, 400); } }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') weg(); else { poll(); if (st && st.gesperrt && ov && !lockOv) sperren(false); } });
+  window.addEventListener('blur', weg);
+
+  /* ---------- Ergebnis (nach der Freigabe) ---------- */
+  function zeigeErgebnis(e, vorschau) {
+    if (resOv) return;
+    resOv = frame('txRes');
+    const an = e.antworten || [], pz = e.max ? Math.round(e.punkte / e.max * 100) : 0;
+    let h = `<div class="tx-box"><div class="tx-t">📊 Dein Test-Ergebnis${info && info.titel ? ': ' + esc(info.titel) : ''}</div>
+      <p class="tx-big"><b>${e.punkte} von ${e.max} Punkten</b> (${pz} %)</p>`;
+    const falsch = an.filter(x => !x.ok);
+    h += falsch.length ? `<p>Diese Aufgaben waren nicht richtig. Schau dir die Lösung an: <span class="tx-en">(check the solutions)</span></p>` : '<p>🎉 Alles richtig!</p>';
+    an.forEach((x, i) => {
+      if (x.ok) return; const t = build({ qid: x.qid, seed: x.seed }); if (!t) return;
+      const deine = x.a === '' ? '<i>keine Antwort</i>' : t.kind === 'mc' ? (t.opts[+x.a] != null ? t.opts[+x.a] : esc(x.a)) : esc(x.a);
+      const why = t.kind === 'mc' && x.a !== '' && t.why && t.why[+x.a] ? t.why[+x.a] : t.hint || '';
+      h += `<div class="tx-q tx-bad"><div class="tx-qq">${t.q}</div><div>Deine Antwort: ${deine}</div><div class="tx-sol">✅ Richtig: <b>${t.kind === 'mc' ? t.opts[t.c] : esc(loesung(t))}</b></div>${why ? `<div class="tx-hint">💡 ${why}</div>` : ''}</div>`;
+    });
+    h += `<div class="tx-row"><button class="tx-btn" id="txRx" type="button">Schließen</button></div></div>`;
+    resOv.innerHTML = h;
+    resOv.querySelector('#txRx').onclick = () => { if (st && !vorschau) { st.gesehen = true; save(); } else if (!vorschau && info && me) { lsSet(lsKey(), Object.assign(lsGet(lsKey()) || {}, { gesehen: true, abgegeben: true, gesendet: true })); } resOv.remove(); resOv = null; };
+  }
+
+  /* ---------- Lehrkraft ---------- */
+  let tp = null, liveT = null, minHand = false;
+  function showTeachBtn() {
+    let b = document.getElementById('txTeach');
+    if (!teach) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.id = 'txTeach'; b.type = 'button'; b.textContent = '📝 Test'; b.onclick = teachOpen; document.body.appendChild(b); }
+  }
+  async function teachOpen() { tp = frame('txTp'); tp.innerHTML = '<div class="tx-box tx-wide"><p>⏳ Lade …</p></div>'; minHand = false; await teachRender(); }
+  function teachClose() { if (tp) tp.remove(); tp = null; clearInterval(liveT); liveT = null; }
+  async function teachRender() {
+    let r; try { r = await call({ action: 'testLive' }); } catch (e) { r = { ok: false, err: 'netz' }; }
+    if (!tp) return;
+    if (!r.ok) { tp.innerHTML = `<div class="tx-box tx-wide"><div class="tx-t">📝 Test</div><p>${r.err === 'aktion' ? 'Dafür braucht der Server die neue <b>Code.gs (Version 5.5)</b>.' : r.err === 'lehrer' ? 'Nur Lehrkräfte (Klasse „LK“) können Tests starten.' : 'Keine Verbindung zum Server.'}</p><button class="tx-btn tx-sec" type="button" id="txTx">Schließen</button></div>`; tp.querySelector('#txTx').onclick = teachClose; return; }
+    if (r.jetzt) offset = r.jetzt - Date.now();
+    const t = r.test, laeuft = t && t.bis > now() && !t.beendet;
+    let h = `<div class="tx-box tx-wide"><div class="tx-head"><span class="tx-t">📝 Test · Lehrkraft</span><button class="tx-btn tx-sec" type="button" id="txTx">✖</button></div>`;
+    if (t && (laeuft || !r.frei)) h += live(r, laeuft);
+    else h += formular(r) + (t ? `<details class="tx-old"><summary>Letzter Test: ${esc(t.titel || '')} (${new Date(t.start).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}) – Ergebnisse</summary>${live(r, false)}</details>` : '');
+    h += '</div>';
+    const scroll = tp.scrollTop; tp.innerHTML = h; tp.scrollTop = scroll;
+    tp.querySelector('#txTx').onclick = teachClose;
+    verdrahten(r, t, laeuft);
+    clearInterval(liveT); if (t && (laeuft || !r.frei)) liveT = setInterval(() => { if (tp && !tp.querySelector('input:focus,select:focus')) teachRender(); }, 8000);
+  }
+  function formular(r) {
+    const groups = [...new Set(bank().map(b => b.grp))];
+    const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+    const kurz = String(name()).replace(/^(Physik|Mathematik)\s*[\d–-]+\s*:\s*/, '');
+    let h = `<h3>Neuen Test starten</h3>
+      <div class="tx-lbl">Für welche Klasse(n)?</div><div class="tx-chips">${(r.klassen || []).map(k => `<label class="tx-chip"><input type="checkbox" name="txK" value="${esc(k)}"> ${esc(k)}</label>`).join('') || '<i>Keine Klassen gefunden.</i>'}</div>
+      <div class="tx-lbl">Welche Aufgaben? <span class="tx-en">Wähle bei jedem Aufgabentyp, wie viele. Jede:r bekommt eigene Zahlen und eine eigene Reihenfolge. Darunter siehst du ein Beispiel mit Lösung.</span></div>`;
+    groups.forEach(g => {
+      h += `<div class="tx-grp"><b>${esc(g)}</b>`;
+      bank().filter(b => b.grp === g).forEach(b => {
+        const t = build({ qid: b.id, seed: 12345 });
+        h += `<div class="tx-fr"><label><select name="txN" data-id="${b.id}">${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`).join('')}</select> <b>${esc(b.title)}</b> <span class="tx-grey">(~${schaetzMin(b.id)} min)</span></label>
+          ${t ? `<div class="tx-bsp">Beispiel: ${esc(strip(t.q)).slice(0, 220)}${t.kind === 'mc' ? '<br>Antworten: ' + t.opts.map((o, k) => k === t.c ? '<b class="tx-rt">✔ ' + esc(strip(o)) + '</b>' : esc(strip(o))).join(' · ') : '<br><b class="tx-rt">✔ Lösung: ' + esc(loesung(t)) + '</b>'}</div>` : ''}</div>`;
+      });
+      h += '</div>';
+    });
+    if (!bank().length) h += '<p><i>Für diese Seite gibt es noch keine Aufgaben.</i></p>';
+    h += `<div class="tx-sum" id="txSum">0 Aufgaben gewählt</div>
+      <div class="tx-grid">
+        <label>⏱ Dauer (Minuten)<br><input type="number" id="txMin" min="1" max="240" value="10"></label>
+        <label>⚖️ Gewicht auf der Lernstand-Karte (%)<br><input type="number" id="txGew" min="0" max="100" value="10"></label>
+        <label style="flex:2">Titel<br><input type="text" id="txTit" value="${esc('Test ' + kurz + ' ' + heute)}"></label>
+      </div>
+      <div class="tx-row"><button class="tx-btn" type="button" id="txStart">▶ Test starten</button><button class="tx-btn tx-sec" type="button" id="txTry">🧪 Selbst ausprobieren</button><span class="tx-stat" id="txMsg"></span></div>`;
+    return h;
+  }
+  function auswahl() { return [...tp.querySelectorAll('select[name=txN]')].flatMap(x => Array.from({ length: +x.value }, (_, k) => x.dataset.id + (k ? '__' + (k + 1) : ''))); }
+  function verdrahten(r, t, laeuft) {
+    const sum = () => { const f = auswahl(), m = f.reduce((a, id) => a + schaetzMin(id), 0), e = tp.querySelector('#txSum');
+      const vorschlag = Math.max(5, Math.ceil((m + 2) / 5) * 5);
+      if (e) e.innerHTML = `${f.length} ${f.length === 1 ? 'Aufgabe' : 'Aufgaben'} gewählt · geschätzt <b>${m} min</b> + 2 min Puffer → Vorschlag <b>${vorschlag} min</b>`;
+      const mi = tp.querySelector('#txMin'); if (mi && !minHand) mi.value = vorschlag; };
+    tp.querySelectorAll('select[name=txN]').forEach(x => x.onchange = () => { x.closest('.tx-fr').classList.toggle('tx-on', +x.value > 0); sum(); });
+    const mi = tp.querySelector('#txMin'); if (mi) mi.oninput = () => { minHand = true; };
+    const s = tp.querySelector('#txStart');
+    if (s) s.onclick = async () => {
+      const kl = [...tp.querySelectorAll('input[name=txK]:checked')].map(x => x.value), fr = auswahl(), m = tp.querySelector('#txMsg');
+      if (!kl.length || !fr.length) { m.textContent = '⚠️ Bitte mindestens eine Klasse und eine Aufgabe wählen.'; return; }
+      if (fr.length > 40) { m.textContent = '⚠️ Höchstens 40 Aufgaben.'; return; }
+      s.disabled = true; m.textContent = '⏳ …';
+      try {
+        const q = await call({ action: 'testStart', cfg: { klassen: kl, fragen: fr, minuten: +tp.querySelector('#txMin').value, gewicht: +tp.querySelector('#txGew').value, titel: tp.querySelector('#txTit').value } });
+        if (!q.ok) { m.textContent = '❌ ' + (q.err || 'Fehler'); s.disabled = false; return; }
+      } catch (e) { m.textContent = '❌ Keine Verbindung.'; s.disabled = false; return; }
+      teachRender();
+    };
+    const tr = tp.querySelector('#txTry');
+    if (tr) tr.onclick = () => {
+      const fr = auswahl(); if (!fr.length) { tp.querySelector('#txMsg').textContent = '⚠️ Bitte Aufgaben wählen.'; return; }
+      const min = +tp.querySelector('#txMin').value || 10;
+      preview = true; info = { id: 'vorschau', fragen: fr, start: now(), bis: now() + min * 60000, minuten: min, titel: tp.querySelector('#txTit').value }; st = neuerStand(); start();
+    };
+    const stp = tp.querySelector('#txStop');
+    if (stp) stp.onclick = async () => { if (stp.dataset.arm !== '1') { stp.dataset.arm = '1'; stp.textContent = '⚠️ Wirklich beenden? Nochmal klicken'; return; } await call({ action: 'testStop' }).catch(() => { }); teachRender(); };
+    const fg = tp.querySelector('#txFrei');
+    if (fg) fg.onclick = async () => { fg.disabled = true; await call({ action: 'testFreigeben' }).catch(() => { }); teachRender(); };
+    const big = tp.querySelector('#txBig'); if (big) big.onclick = () => tp.classList.toggle('tx-beamer');
+    sum();
+  }
+  function live(r, laeuft) {
+    const t = r.test, rows = r.rows || [], byU = Object.fromEntries(rows.map(x => [x.u, x]));
+    const sch = (r.schueler || []).slice().sort((a, b) => a.klasse.localeCompare(b.klasse) || a.name.localeCompare(b.name));
+    const ab = rows.filter(x => x.status === 'abgegeben' || x.status === 'Zeit um').length;
+    let h = '';
+    if (laeuft) h += `<div class="tx-live"><div class="tx-code">🔑 Entsperr-Code: <b>${esc(t.code)}</b></div>
+      <div>▶ <b>Läuft</b> für ${esc(t.klassen.join(', '))} · noch <b>${mmss(t.bis - now())}</b> · <b>${ab}</b> von ${sch.length} abgegeben</div>
+      <div class="tx-row"><button class="tx-btn tx-sec" type="button" id="txBig">🖥 Große Ansicht</button><button class="tx-btn tx-stop" type="button" id="txStop">⏹ Test beenden (alle geben ab)</button>
+      ${r.frei ? '' : '<button class="tx-btn" type="button" id="txFrei">📊 Ergebnisse jetzt freigeben</button>'}</div></div>`;
+    else h += `<div class="tx-live">${r.frei ? '📊 Die Ergebnisse sind <b>freigegeben</b>.' : `⏸ Test beendet. Ergebnisse noch nicht freigegeben. <button class="tx-btn" type="button" id="txFrei">📊 Ergebnisse freigeben</button>`}</div>`;
+    // pro Aufgabe (anonym)
+    const st2 = {};
+    rows.forEach(x => (x.antworten || []).forEach(a => { const k = baseId(a.qid); st2[k] = st2[k] || { n: 0, ok: 0 }; st2[k].n++; st2[k].ok += a.ok ? 1 : 0; }));
+    const ids = [...new Set(t.fragen.map(baseId))];
+    h += '<h3>Aufgaben</h3><table class="tx-tab"><tr><th>Aufgabe</th><th>richtig</th></tr>' + ids.map(id => { const b = item(id), x = st2[id], p = x && x.n ? Math.round(x.ok / x.n * 100) : null;
+      return `<tr><td style="text-align:left">${esc(b ? b.title : id)}</td><td><div class="tx-bar"><i style="width:${p || 0}%"></i></div>${p == null ? '–' : p + ' %'}</td></tr>`; }).join('') + '</table>';
+    h += `<h3>Schüler:innen</h3><table class="tx-tab tx-names"><tr><th>Name</th><th>Klasse</th><th>Status</th><th>Punkte</th><th>%</th><th>🔒</th><th>👀</th></tr>` +
+      sch.map(s => { const x = byU[s.u]; const stt = !x ? '<span class="tx-grey">nicht da</span>' : x.status === 'abgegeben' ? '✅ abgegeben' : x.status === 'Zeit um' ? '⏰ Zeit um' : '✏️ schreibt';
+        return `<tr><td style="text-align:left">${esc(s.name)}</td><td>${esc(s.klasse)}</td><td>${stt}</td><td>${x && x.max ? x.punkte + ' / ' + x.max : '–'}</td><td>${x && x.prozent !== '' && x.prozent != null ? x.prozent + ' %' : '–'}</td><td>${x && x.gesperrt ? x.gesperrt + '×' : ''}</td><td>${x && x.away ? x.away + '×' : ''}</td></tr>`; }).join('') + '</table>';
+    return h;
+  }
+
+  /* ---------- Start: wartet auf die Anmeldung ---------- */
+  function boot() {
+    const css = document.createElement('style'); css.textContent = `
+body.tx-on{overflow:hidden}
+#txOv,#txTp,#txLock,#txRes,.tx-toast{position:fixed;inset:0;z-index:9200;background:rgba(15,23,42,.92);overflow:auto;padding:24px 12px 60px;font-family:inherit}
+#txTp{z-index:9050;background:rgba(15,23,42,.7)}#txLock{z-index:9400;background:rgba(127,29,29,.96);display:flex;align-items:center;justify-content:center}
+#txRes,.tx-toast{z-index:9300;background:rgba(15,23,42,.75)}
+.tx-box{background:#fff;color:#1d2433;max-width:780px;margin:0 auto;border-radius:18px;padding:18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:17px;line-height:1.5}
+.tx-wide{max-width:1050px}.tx-red{border:6px solid #dc2626;text-align:center;max-width:480px}
+.tx-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tx-t{font-size:22px;font-weight:800;margin-bottom:6px}.tx-big{font-size:24px}
+.tx-prev{font-size:13px;background:#fde68a;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle;font-weight:600}
+.tx-en{color:#64748b;font-style:italic;font-size:.9em}
+.tx-rules li{margin:6px 0}.tx-ok{display:flex;gap:8px;align-items:flex-start;background:#eef4ff;border-radius:10px;padding:10px 12px;margin:10px 0;cursor:pointer;font-weight:700}.tx-ok input{margin-top:5px;transform:scale(1.3)}
+.tx-q{border:2px solid #dde3ee;border-radius:14px;padding:10px 14px;margin:10px 0}.tx-bad{border-color:#fca5a5;background:#fff7f7}
+.tx-qn{font-size:13.5px;color:#64748b}.tx-qq{font-size:18px;margin:4px 0 8px}
+.tx-opt{display:flex;gap:8px;align-items:flex-start;border:1px solid #dde3ee;border-radius:10px;padding:6px 10px;margin:5px 0;cursor:pointer;background:#fff}.tx-opt input{margin-top:5px}
+.tx-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tx-in input{font-size:20px;padding:6px 10px;border:2px solid #cbd5e1;border-radius:10px;width:200px}
+.tx-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;justify-content:inherit}
+.tx-btn{background:#16a34a;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.tx-btn:disabled{opacity:.45;cursor:not-allowed}.tx-sec{background:#e5e9f2;color:#1d2433}.tx-stop{background:#dc2626}
+.tx-stat{color:#475569;font-size:15px}.tx-sol{color:#15803d}.tx-hint{background:#fff8e1;border-radius:8px;padding:6px 10px;margin-top:4px;font-size:15.5px}
+#txCode{font-size:28px;letter-spacing:10px;width:150px;text-align:center;padding:6px;border:3px solid #dc2626;border-radius:12px}
+#txClk{position:fixed;top:10px;right:10px;z-index:9500;background:#16325c;color:#fff;font:800 22px/1 system-ui,sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+#txClk.tx-knapp{background:#dc2626;animation:txBlink 1s steps(2,start) infinite}
+@keyframes txBlink{to{visibility:hidden}}
+.tx-lbl{font-weight:700;margin:12px 0 4px}.tx-chips{display:flex;flex-wrap:wrap;gap:6px}.tx-chip{border:1px solid #cbd5e1;border-radius:20px;padding:4px 12px;cursor:pointer}
+.tx-grp{border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;margin:6px 0}.tx-fr{margin:6px 0;padding:4px 6px;border-radius:8px}.tx-fr.tx-on{background:#dbeafe}
+.tx-fr select{font-size:16px;padding:2px 4px;margin-right:4px;border-radius:6px}.tx-bsp{font-size:13.5px;color:#475569;margin:2px 0 0 52px}.tx-rt{color:#15803d}.tx-grey{color:#94a3b8}
+.tx-sum{background:#f1f5f9;border-radius:8px;padding:8px 12px;margin:10px 0}
+.tx-grid{display:flex;gap:12px;flex-wrap:wrap}.tx-grid label{flex:1;min-width:160px;font-weight:700;font-size:15px}.tx-grid input{width:100%;font-size:17px;padding:6px 8px;border:2px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+.tx-live{background:#ecfdf5;border-radius:12px;padding:12px 14px}.tx-code{font-size:26px;margin-bottom:4px}.tx-code b{letter-spacing:6px;color:#b91c1c}
+.tx-tab{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 12px}.tx-tab th,.tx-tab td{border:1px solid #e2e8f0;padding:5px 8px;text-align:center}.tx-tab th{background:#f1f5f9}
+.tx-bar{height:10px;background:#e5e9f2;border-radius:6px;overflow:hidden;margin-bottom:2px}.tx-bar i{display:block;height:100%;background:#16a34a}
+.tx-old{margin-top:14px}#txTp.tx-beamer .tx-box{max-width:none;font-size:24px}#txTp.tx-beamer .tx-names{display:none}
+#txTeach{position:fixed;left:12px;bottom:62px;z-index:8000;background:#b45309;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media print{#txOv,#txTp,#txLock,#txRes,#txTeach,#txClk{display:none!important}}`;
+    document.head.appendChild(css);
+    setInterval(() => {
+      const u = (typeof Cloud !== 'undefined' && Cloud.active && Cloud.active()) ? Cloud.user() : null;
+      if ((u && u.u) !== (me && me.u)) { me = u; if (!preview) close(); teach = false; showTeachBtn(); server = true; if (me) poll(); }
+    }, 1000);
+    pollT = setInterval(() => poll(), POLL_MS);
+    setInterval(() => { if (ov && st && !st.abgegeben) poll(); }, POLL_TEST_MS);        // im Test öfter fragen (Lehrkraft beendet?)
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  return { poll, _build: build, _richtig: richtig };
+})();
+</script>
+<!-- GS-PRUEFUNG ENDE -->
+<!-- GS-KOPF START -->
+<script>window.GS_KOPF_CFG = {"kopf": ".top > header", "titelEl": "h1", "rechts": ".hright", "el": {"punkte": "#hProg,#hInfo", "cloud": "#cloudStatus", "ab": "#hOut"}, "app": "physik8-wirkungsgrad"};</script>
+<script>
+/* =====================================================================
+   GSIS-Kopfleiste (gleich auf allen Übungsseiten)
+   – links der Name der Seite, rechts immer in derselben Reihenfolge:
+     👤 Name · ☁️ Speicher-Status · ⭐ Punkte · ❌ Fehler · Werkzeuge · 💾 Speichern · 📂 Laden · 🚪 Abmelden
+   – Die Knöpfe und Anzeigen der Seite bleiben dieselben (gleiche Funktion),
+     sie werden nur einheitlich angeordnet und gestaltet.
+   – Die Namen aller Seiten stehen hier zentral (NAMEN).
+   Einstellungen je Seite: window.GS_KOPF_CFG (steht direkt davor).
+   ===================================================================== */
+(function () {
+  'use strict';
+  var NAMEN = {
+    'physik7-elektrizitaet': 'Physik 7: Elektrizitätslehre',
+    'flaschenzug-ebene': 'Physik 8: Einfache Maschinen: Flaschenzug und schiefe Ebene',
+    'hebel-exp': 'Physik 8: Experiment: Das Hebelgesetz',
+    'physik9-motor-trafo': 'Physik 9: Generator, Elektromotor, Transformator',
+    'physik9-induktion': 'Physik 9: Magnetfeld & Induktion',
+    'physik8-energie': 'Physik 8: Arbeit, Energie und Leistung',
+    'physik8-wirkungsgrad': 'Physik 8: Wirkungsgrad-Experimente',
+    'physik12-franck-hertz-roentgen': 'Physik 12: Franck-Hertz und Röntgen',
+    'physik12-klausur-probeabitur': 'Physik 12: Klausur und Probeabitur',
+    'k5-geld-diagramme': 'Mathematik 5: Geld & Diagramme',
+    'k5-geometrie-ka': 'Mathematik 5: Vorbereitung auf die Klassenarbeit Geometrie',
+    'bruch-trainer': 'Mathematik 6: Bruch-Trainer',
+    'k6-dezimalzahlen': 'Mathematik 6: Rechnen mit Dezimalzahlen',
+    'kompetenzraster-geo-7': 'Mathematik 7: Geometrie: Ortslinien und Dreiecke',
+    'ortslinien-7': 'Mathematik 7: Geometrie: Ortslinien',
+    'ortslinien-7-zeichnen': 'Mathematik 7: Geometrie: Ortslinien zeichnen',
+    'mathe7-lineare-gleichungen': 'Mathematik 7: Lineare Gleichungen',
+    'rechentrainer': 'Mathematik 5-9: Rechentrainer'
+  };
+  var C = window.GS_KOPF_CFG || {};
+  var TITEL = NAMEN[C.app] || C.titel || document.title;
+  window.GS_SEITEN_NAME = TITEL;
+  try { document.title = TITEL; } catch (e) { }
+
+  var ROLLEN = ['wer', 'cloud', 'punkte', 'fehler', 'extra', 'speichern', 'laden', 'loeschen', 'ab'];
+  var css = document.createElement('style');
+  css.id = 'gs-kopf-css';
+  css.textContent = [
+    '.gs-kopf{max-width:none!important;width:auto!important;background:#16325c!important;color:#fff!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;padding:8px 14px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:50px;box-sizing:border-box;font-family:inherit}',
+    '.gs-kopf .gs-titel{color:#fff!important;font-size:17px!important;font-weight:700!important;line-height:1.25!important;margin:0!important;padding:0!important;flex:0 1 auto!important;min-width:0;letter-spacing:0!important;cursor:pointer}',
+    '.gs-kopf .gs-titel small,.gs-kopf .gs-titel span{display:none!important}',
+    '.gs-kopf .gs-rechts{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;margin:0 0 0 auto!important;padding:0!important;background:none!important;border:0!important;flex:0 1 auto!important;justify-content:flex-end}',
+    '.gs-kopf .gs-el{font-size:13.5px!important;font-weight:600!important;line-height:1.25!important;border-radius:999px!important;padding:5px 11px!important;margin:0!important;min-height:0!important;height:auto!important;box-shadow:none!important;white-space:nowrap;text-decoration:none!important;width:auto!important;transform:none!important;vertical-align:middle;letter-spacing:0!important}',
+    '.gs-kopf span.gs-el,.gs-kopf div.gs-el,.gs-kopf label.gs-el{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important}',
+    '.gs-kopf button.gs-el{background:#fff!important;color:#16325c!important;border:1px solid #fff!important;cursor:pointer}',
+    '.gs-kopf button.gs-el:hover{background:#e6eefc!important}',
+    '.gs-kopf button.gs-el.gs-loeschen{background:#fff!important;color:#b42318!important}',
+    '.gs-kopf .gs-el *{font-size:inherit!important;font-weight:inherit!important;color:inherit!important;background:none!important;border:0!important;padding:0!important;margin:0!important;line-height:inherit!important;box-shadow:none!important;border-radius:0!important}',
+    '.gs-kopf .gs-el input{background:#fff!important;color:#16325c!important;border-radius:6px!important;padding:2px 6px!important;margin-left:4px!important;font-weight:400!important;width:150px!important}',
+    '.gs-kopf [hidden],.gs-kopf .hidden,.gs-kopf .gs-el:empty{display:none!important}',
+    '.gs-kopf .gs-wer{order:1}.gs-kopf .gs-cloud{order:2}.gs-kopf .gs-punkte{order:3}.gs-kopf .gs-fehler{order:4}.gs-kopf .gs-extra{order:5}',
+    '.gs-kopf .gs-speichern{order:6}.gs-kopf .gs-laden{order:7}.gs-kopf .gs-loeschen{order:8}.gs-kopf .gs-ab{order:9}',
+    '.gs-kopf .gs-unten{order:99;flex:1 1 100%!important;margin:2px 0 0!important}',
+    '.gs-jahr{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center;background:#e8eef8!important;padding:5px 14px!important;margin:0!important;border-bottom:1px solid #c7d4ea;font-family:inherit;font-size:14px;line-height:1.3;box-sizing:border-box;width:auto}',
+    '.gs-jahr a,.gs-jahr span{text-decoration:none!important;border-radius:999px;padding:3px 11px;font-weight:600;white-space:nowrap}',
+    '.gs-jahr .gs-jt{color:#16325c!important;font-weight:800;padding-left:0}',
+    '.gs-jahr .gs-jl{color:#16325c!important;background:#fff;border:1px solid #c7d4ea}',
+    '.gs-jahr .gs-jl.cur{background:#16325c;color:#fff!important;border-color:#16325c}',
+    '.gs-jahr a.gs-jl:hover{background:#dbe6f7}',
+    '@media print{.gs-kopf{background:#fff!important;color:#000!important}.gs-jahr{display:none!important}}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  var $$ = function (s, r) { try { return Array.prototype.slice.call((r || document).querySelectorAll(s)); } catch (e) { return []; } };
+  var cloudOk = function () { try { return typeof Cloud !== 'undefined' && Cloud && typeof Cloud.active === 'function'; } catch (e) { return false; } };
+  var busy = false;
+  // Seite von Chrome/Safari übersetzt? Dann den Titel nicht mehr anfassen – sonst übersetzt der Browser ihn immer wieder neu dazu.
+  var uebersetzt = function () {
+    var h = document.documentElement;
+    return /\btranslated-(ltr|rtl)\b/.test(h.className || '') || (h.lang && !/^de\b/i.test(h.lang)) || !!document.querySelector('.gs-titel font');
+  };
+
+  function eigeneKnoepfe(R) {
+    if (!cloudOk()) return;
+    var hatWer = C.el && C.el.wer, hatAb = C.el && C.el.ab;
+    if (!hatWer && !R.querySelector('#gsWer')) {
+      var alt = document.getElementById('gsWer'); if (alt) alt.remove();
+      var w = document.createElement('span'); w.id = 'gsWer'; w.className = 'gs-el gs-wer'; w.hidden = true; R.appendChild(w);
+    }
+    if (!hatAb && !R.querySelector('#gsAb')) {
+      var altb = document.getElementById('gsAb'); if (altb) altb.remove();
+      var b = document.createElement('button'); b.id = 'gsAb'; b.type = 'button'; b.className = 'gs-el gs-ab'; b.hidden = true; b.textContent = '🚪 Abmelden';
+      b.onclick = function () {
+        try {
+          Promise.resolve(Cloud.logout(false)).then(function (ok) {
+            if (!ok && confirm('Noch nicht alles ist gespeichert (keine Verbindung?). Trotzdem abmelden? Dann gehen die neuesten Sterne verloren.')) Cloud.logout(true);
+          });
+        } catch (e) { }
+      };
+      R.appendChild(b);
+    }
+  }
+  function eigeneMalen() {
+    if (!cloudOk()) return;
+    var on = false, u = null;
+    try { on = !!Cloud.active(); u = Cloud.user ? Cloud.user() : null; } catch (e) { }
+    var w = document.getElementById('gsWer'), b = document.getElementById('gsAb');
+    if (w) { var t = on && u ? '👤 ' + (u.voll || u.name || u.u || '') + (u.klasse ? ' · ' + u.klasse : '') : ''; w.hidden = !t; if (w.textContent !== t && (!uebersetzt() || !t || !w.textContent)) w.textContent = t; }
+    if (b) {
+      // Hat die Seite schon einen eigenen Abmelden-Knopf (z. B. „Laden“ wird nach dem Anmelden zu „Abmelden“), keinen zweiten zeigen.
+      var R2 = b.parentElement, schon = false;
+      if (R2) $$('button', R2).forEach(function (e) { if (e !== b && !e.hidden && e.style.display !== 'none' && /Abmelden|Log ?out|Sign ?out/i.test(e.textContent)) schon = true; });
+      b.hidden = !on || schon;
+    }
+  }
+
+  /* ---------- 📚 Jahrgang: Themen-Leiste unter dem Kopf (Spalte H „Jahrgang“ im Blatt „Seiten“) ---------- */
+  var JK = 'gs-seiten', jahrDaten = null, jahrLaden = 0;
+  function jsonLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function serverId() {
+    var ok = function (x) { return /^[A-Za-z0-9_-]{20,}$/.test(x || '') ? x : ''; };
+    try { var q = ok(new URLSearchParams(location.search).get('s')); if (q) return q; } catch (e) { }
+    var l = jsonLS('fs-login'); if (l && ok(l.s)) return l.s;
+    try { if (typeof SERVER_ID !== 'undefined' && ok(SERVER_ID)) return SERVER_ID; } catch (e) { }
+    try { return ok(localStorage.getItem('hub_server_id')) || ''; } catch (e) { return ''; }
+  }
+  function jahrHolen() {
+    if (!jahrDaten) jahrDaten = jsonLS(JK);
+    if (jahrDaten && Date.now() - jahrDaten.t < 3600000 || Date.now() - jahrLaden < 60000) return;
+    var sid = serverId(); if (!sid || !window.fetch) return; jahrLaden = Date.now();
+    fetch('https://script.google.com/macros/s/' + sid + '/exec?action=seiten&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' })
+      .then(function (r) { return r.json(); }).then(function (d) { if (!d || !d.ok || !Array.isArray(d.seiten)) return; jahrDaten = { t: Date.now(), seiten: d.seiten, sid: sid }; try { localStorage.setItem(JK, JSON.stringify(jahrDaten)); } catch (e) { } jahrMalen(); }).catch(function () { });
+  }
+  function klasseOk(klassen, kl) { var k = String(klassen || '').trim(); if (!k || k === '*' || !kl || /(^|[^a-z0-9])lk([^a-z0-9]|$)/i.test(kl)) return true; return k.split(/[,;]/).map(function (x) { return x.trim().toLowerCase(); }).indexOf(String(kl).trim().toLowerCase()) >= 0; }
+  function jahrMalen() {
+    var K = document.querySelector(C.kopf); if (!K || !jahrDaten) return;
+    var ich = jahrDaten.seiten.filter(function (x) { return x.app === C.app; })[0], J = ich && String(ich.jahrgang || '').trim();
+    var bar = document.getElementById('gsJahr');
+    if (!J) { if (bar) bar.remove(); return; }
+    var l = jsonLS('fs-login'), kl = l && l.klasse || '';
+    var alle = jahrDaten.seiten.filter(function (x) { return String(x.jahrgang || '').trim() === J && x.link && (x.app === C.app || klasseOk(x.klassen, kl)); });
+    if (alle.length < 2) { if (bar) bar.remove(); return; }
+    var kurz = function (t) { return String(t || '').replace(new RegExp('^\\s*' + J.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*:\\s*'), '').replace(/^\s*(Mathematik|Physik)\s*([\d-]+)\s*:\s*/, /\d/.test(J) ? '' : '$2 · '); };
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var start = 'https://heldermarchetto.github.io/Overview/?jahr=' + encodeURIComponent(J) + (jahrDaten.sid ? '&s=' + jahrDaten.sid : '');
+    var html = '<a class="gs-jt" href="' + esc(start) + '">📚 ' + esc(J) + '</a>' + alle.map(function (x) {
+      return x.app === C.app ? '<span class="gs-jl cur">' + esc(kurz(x.titel)) + '</span>' : '<a class="gs-jl" href="' + esc(x.link) + '">' + esc(kurz(x.titel)) + '</a>';
+    }).join('');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'gsJahr'; bar.className = 'gs-jahr';
+      bar.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a'); if (!a) return;
+        var imTest = document.body.classList.contains('testing') || !!document.querySelector('.tk-ov,#prOv,.pr-ov');
+        if (imTest && !confirm('Du bist mitten in einem Test oder Ticket. Wirklich die Seite wechseln?')) e.preventDefault();
+      });
+    }
+    if (K.nextElementSibling !== bar) K.insertAdjacentElement('afterend', bar);
+    if (bar.innerHTML !== html) bar.innerHTML = html;
+  }
+
+  function anwenden() {
+    if (busy) return;
+    busy = true;
+    try {
+      var K = document.querySelector(C.kopf);
+      if (!K) return;
+      K.classList.add('gs-kopf');
+      // Titel
+      var T = C.titelEl ? K.querySelector(C.titelEl) || document.querySelector(C.titelEl) : null;
+      if (T) {
+        T.classList.add('gs-titel');
+        if (!uebersetzt()) {
+          if (C.titelModus === 'ersterText') {
+            var tn = null;
+            for (var i = 0; i < T.childNodes.length; i++) if (T.childNodes[i].nodeType === 3 && T.childNodes[i].textContent.trim()) { tn = T.childNodes[i]; break; }
+            if (tn) { if (tn.textContent !== TITEL) tn.textContent = TITEL; }
+            else if (!T.hasAttribute('data-gs-titel')) T.insertBefore(document.createTextNode(TITEL), T.firstChild);   // nur einmal einfügen
+          } else if (T.textContent !== TITEL) T.textContent = TITEL;
+          T.setAttribute('data-gs-titel', '1');
+        }
+      }
+      // rechte Gruppe
+      var R = C.rechts ? K.querySelector(C.rechts) : null;
+      if (!R) R = K.querySelector(':scope > .gs-rechts');
+      if (!R) { R = document.createElement('div'); K.appendChild(R); }
+      R.classList.add('gs-rechts');
+      if (R.parentElement === K && K.lastElementChild !== R && !C.rechts) K.appendChild(R);
+      ROLLEN.forEach(function (rolle) {
+        var sel = C.el && C.el[rolle];
+        if (!sel) return;
+        $$(sel).forEach(function (e) {
+          if (e.closest('.gs-rechts') !== R) R.appendChild(e);
+          e.classList.add('gs-el', 'gs-' + rolle);
+          if (rolle === 'ab' && /^\s*Abmelden\s*$/.test(e.textContent)) e.textContent = '🚪 Abmelden';
+        });
+      });
+      (C.unten || []).forEach(function (sel) { $$(sel, K).forEach(function (e) { e.classList.add('gs-unten'); }); });
+      (C.verstecken || []).forEach(function (sel) { $$(sel, K).forEach(function (e) { e.style.display = 'none'; }); });
+      eigeneKnoepfe(R);
+      eigeneMalen();
+      try { jahrHolen(); jahrMalen(); } catch (e) { }
+    } finally { busy = false; }
+  }
+
+  function start() {
+    anwenden();
+    var K = document.querySelector(C.kopf);
+    var ziel = K && C.beobachten ? document.querySelector(C.beobachten) || K : null;
+    if (ziel && window.MutationObserver) {
+      var t = 0;
+      new MutationObserver(function () { if (busy) return; clearTimeout(t); t = setTimeout(anwenden, 0); }).observe(ziel, { childList: true, subtree: true });
+    }
+    setInterval(function () { anwenden(); }, 2000);   // z. B. nach dem Anmelden
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!-- GS-KOPF ENDE -->
+</body>
+</html>
