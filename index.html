@@ -179,6 +179,19 @@ label.chk{display:block;margin:6px 0}
 .tvbar{height:9px;background:#f1f5f9;border-radius:5px;margin:2px 0}.tvbar span{display:block;height:100%;border-radius:5px}.tvbar .n{background:#3b82f6}.tvbar .s{background:#ef4444}
 .tvmw td{font-weight:700;background:#f8fafc}
 .lkonly{border:2px dashed #a855f7}
+/* Druck */
+.demo{border-top:1px dashed var(--line);padding:6px 0}.demo h4{margin:8px 0}.dopts{display:flex;flex-wrap:wrap;gap:6px}
+.heim h4{margin:12px 0 4px}
+.pkt{float:right;background:#1d2433;color:#fff;border-radius:8px;padding:1px 9px;font-size:14px}
+.mwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 18px}
+.mwgrid label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+.mwgrid input{font-size:18px;width:120px;padding:5px 8px;border:2px solid #c7d2fe;border-radius:8px}
+.heim textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:2px solid #c7d2fe;border-radius:12px}
+.chkl{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}.chkl span{color:var(--muted)}.chkl span.ok{color:#166534;font-weight:600}
+table.bew td:first-child{text-align:left}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0}.photo img{max-width:220px;max-height:160px;border-radius:8px;border:2px solid #86efac;cursor:zoom-in}.photo .pt{font-size:14px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;cursor:zoom-out}.overlay img{max-width:95vw;max-height:92vh;border-radius:8px}
+.phwait{width:160px;height:110px;border-radius:8px;border:2px dashed #86efac;background:#f0fdf4;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
 </style>
 </head>
 <body>
@@ -1152,6 +1165,355 @@ function treppVergleichKarte() {
 }
 
 /* =====================================================================
+   🧱 Physik 8 – Druck (Kapitel, Demos, Simulationen, Heimexperimente)
+   ===================================================================== */
+(() => {
+  const i = KAP.findIndex(k => k.id === 'druck');
+  KAP.splice(i, 1,
+    { id: 'druck', tab: '🧱 Druck', need: 8 },
+    { id: 'schwere', tab: '🌊 Schweredruck & Auftrieb', need: 8 },
+    { id: 'heim', tab: '🏠 Heimexperimente' });
+})();
+const p_ = '<i>p</i>', A_ = '<i>A</i>', rho_ = '<i>ρ</i>', V_ = '<i>V</i>', FA_ = '<i>F</i><sub>A</sub>';
+
+Object.assign(THEORIE, {
+  druck: `
+<h3>Kraft ist nicht alles ${EN('force is not everything')}</h3>
+<p>Mit Schuhen sinkst du im Schnee ein, mit Schneeschuhen nicht – obwohl deine Gewichtskraft gleich bleibt. Ein scharfes Messer schneidet, ein stumpfes nicht. Es kommt also nicht nur auf die <b>Kraft</b> an, sondern auch auf die <b>Fläche</b>, auf die sie wirkt.</p>
+${MERK('Der <b>Druck</b> sagt, wie groß die Kraft auf <b>1 m²</b> Fläche ist. Gleiche Kraft auf kleiner Fläche → großer Druck. Gleiche Kraft auf großer Fläche → kleiner Druck.')}
+${FB(`${p_} = ${F_} : ${A_} &nbsp;&nbsp; Einheit: 1 Pa (Pascal) = 1 N/m²`)}
+<p>1 Pa ist sehr wenig: Ein Blatt Papier, das auf dem Tisch liegt, drückt mit etwa 1 Pa. Deshalb benutzt man oft größere Einheiten:</p>
+<table class="tab1"><tr><td>1 hPa (Hektopascal)</td><td>= 100 Pa</td></tr><tr><td>1 bar</td><td>= 100 000 Pa = 1000 hPa</td></tr></table>
+<table class="tab1"><tr><th>Beispiel</th><th>Druck</th></tr><tr><td>Luftdruck auf Meereshöhe</td><td>≈ 1013 hPa ≈ 1 bar</td></tr><tr><td>Mensch steht auf beiden Füßen</td><td>≈ 15 000 Pa</td></tr><tr><td>Autoreifen</td><td>≈ 2,5 bar</td></tr><tr><td>Fahrradreifen (Rennrad)</td><td>≈ 7 bar</td></tr><tr><td>Absatz eines Stöckelschuhs</td><td>einige Millionen Pa</td></tr></table>
+<div class="two"><div><h4>Druck klein machen</h4><p>Große Fläche: Schneeschuhe, breite Reifen bei Traktoren, Ketten bei Baggern, ein Nagelbrett mit vielen Nägeln.</p></div>
+<div><h4>Druck groß machen</h4><p>Kleine Fläche: Messerschneide, Nadel, Reißzwecke, Spikes an Sportschuhen.</p></div></div>
+${TIPP('Achte auf die Einheiten! Flächen in cm² musst du in m² umrechnen: 1 m² = 10 000 cm². Also: 1 cm² = 0,0001 m².')}
+<h3>Druck in Flüssigkeiten und Gasen – das Teilchenmodell ${EN('particle model')}</h3>
+<p>Flüssigkeiten und Gase bestehen aus winzigen Teilchen, die sich ständig bewegen. Sie stoßen immer wieder gegen die Wände des Gefäßes. Diese vielen Stöße zusammen sind der <b>Druck</b>.</p>
+<ul><li>Drückt man mit einem Kolben auf eine eingeschlossene Flüssigkeit oder ein Gas, breitet sich der Druck <b>in alle Richtungen gleich</b> aus.</li>
+<li>In einem <b>Gas</b> sind die Teilchen weit voneinander entfernt – man kann es <b>zusammendrücken</b> (eine zugehaltene Spritze mit Luft).</li>
+<li>In einer <b>Flüssigkeit</b> liegen die Teilchen dicht aneinander – sie lässt sich <b>kaum zusammendrücken</b> (eine zugehaltene Spritze mit Wasser bewegt sich nicht).</li></ul>
+<h3>Hydraulische Anlagen ${EN('hydraulics')}</h3>
+<p>Zwei Kolben mit verschiedener Fläche sind durch ein Rohr mit Öl oder Wasser verbunden. Weil der Druck überall gleich ist, gilt:</p>
+${FB(`${p_} = ${F_}<sub>1</sub> : ${A_}<sub>1</sub> = ${F_}<sub>2</sub> : ${A_}<sub>2</sub> &nbsp;&nbsp; ⇒ &nbsp;&nbsp; ${F_}<sub>2</sub> = ${F_}<sub>1</sub> · ${A_}<sub>2</sub> : ${A_}<sub>1</sub>`)}
+<p>Ist der große Kolben 50-mal so groß, ist auch die Kraft 50-mal so groß. Aber: Der kleine Kolben muss einen <b>50-mal so langen Weg</b> gehen – die Arbeit <i>W</i> = <i>F</i> · <i>s</i> bleibt gleich. Das ist wieder die <b>Goldene Regel der Mechanik</b>!</p>
+<p><b>Beispiele:</b> Hebebühne in der Autowerkstatt, Bremse im Auto, Bagger, Wagenheber, Hydraulikpresse.</p>`,
+
+  schwere: `
+<h3>Schweredruck in Flüssigkeiten ${EN('hydrostatic pressure')}</h3>
+<p>Das Wasser über dir hat ein Gewicht. Je tiefer du tauchst, desto mehr Wasser liegt über dir – desto größer wird der Druck. Diesen Druck nennt man <b>Schweredruck</b>.</p>
+${MERK('Der Schweredruck hängt nur ab von der <b>Tiefe h</b> und von der <b>Dichte ρ</b> der Flüssigkeit. Er hängt <b>nicht</b> von der Form des Gefäßes und nicht von der Wassermenge ab. In einer Tiefe wirkt er in <b>alle Richtungen gleich</b>.')}
+${FB(`${p_} = ${rho_} · ${g_} · ${h_} &nbsp;&nbsp; (Wasser: ${rho_} = 1000 kg/m³)`)}
+<p>Faustregel: Alle <b>10 m</b> Wassertiefe kommt ungefähr <b>1 bar</b> dazu. In 10 m Tiefe spürt ein Taucher also 1 bar Wasserdruck plus 1 bar Luftdruck.</p>
+<ul><li><b>Staudamm:</b> Unten ist er viel dicker als oben, weil der Druck unten am größten ist.</li>
+<li><b>Flasche mit Löchern:</b> Aus dem untersten Loch spritzt das Wasser am weitesten.</li>
+<li><b>Messen:</b> Mit einer <b>Drucksonde</b> (Gummimembran) und einem <b>U-Rohr-Manometer</b>: Je größer der Druck auf die Membran, desto größer der Höhenunterschied im U-Rohr.</li></ul>
+<h3>Auftrieb ${EN('buoyancy')}</h3>
+<p>Ein Körper im Wasser wird von allen Seiten gedrückt. Unten ist er tiefer als oben – dort ist der Druck <b>größer</b>. Deshalb drückt das Wasser von unten stärker als von oben: Es entsteht eine Kraft nach oben, die <b>Auftriebskraft</b> ${FA_}.</p>
+${MERK('<b>Gesetz des Archimedes:</b> Die Auftriebskraft ist so groß wie die <b>Gewichtskraft der verdrängten Flüssigkeit</b>.')}
+${FB(`${FA_} = ${rho_}<sub>Fl</sub> · ${g_} · ${V_} &nbsp;&nbsp; (${V_} = Volumen des eingetauchten Körpers)`)}
+<p>So misst man die Auftriebskraft: Gewichtskraft in Luft minus „Gewichtskraft“ im Wasser (Kraftmesser) = ${FA_}.</p>
+<table class="tab1"><tr><th>Vergleich</th><th>was passiert?</th><th>Dichte</th></tr>
+<tr><td>${FG_} &gt; ${FA_}</td><td>Der Körper <b>sinkt</b>.</td><td>ρ<sub>Körper</sub> &gt; ρ<sub>Fl</sub></td></tr>
+<tr><td>${FG_} = ${FA_}</td><td>Der Körper <b>schwebt</b>.</td><td>ρ<sub>Körper</sub> = ρ<sub>Fl</sub></td></tr>
+<tr><td>${FG_} &lt; ${FA_}</td><td>Der Körper <b>steigt</b> und <b>schwimmt</b> dann an der Oberfläche.</td><td>ρ<sub>Körper</sub> &lt; ρ<sub>Fl</sub></td></tr></table>
+<p><b>Ein Schiff aus Stahl schwimmt</b>, weil es durch seine Form sehr viel Wasser verdrängt: Die mittlere Dichte des Schiffs (Stahl + viel Luft) ist kleiner als die von Wasser.</p>
+<p class="muted small">Erinnerung Dichte: ρ = m : V. Wasser: 1 g/cm³ = 1000 kg/m³. Salzwasser ist etwas dichter – darin schwimmt man leichter.</p>`
+});
+
+Object.assign(MCB, {
+  druck: [
+    { q: 'Warum sinkst du mit Schneeschuhen weniger tief in den Schnee ein?', o: ['Die Kraft verteilt sich auf eine größere Fläche.', 'Deine Gewichtskraft wird kleiner.', 'Der Schnee wird fester.', 'Die Kraft wird größer.'], w: ['', 'Deine Masse bleibt gleich.', 'Der Schnee ändert sich nicht.', 'Die Kraft bleibt gleich – nur die Fläche ändert sich.'], hint: 'p = F : A' },
+    { q: 'Was bedeutet 1 Pascal?', o: ['1 N Kraft auf 1 m² Fläche', '1 N Kraft auf 1 cm² Fläche', '1 kg Masse auf 1 m²', '100 000 N auf 1 m²'], w: ['', 'Die Einheit bezieht sich auf m².', 'Druck ist Kraft pro Fläche, nicht Masse pro Fläche.', 'Das ist 1 bar.'], hint: '1 Pa = 1 N/m²' },
+    { q: 'Wie viel Pascal sind 1 bar?', o: ['100 000 Pa', '1000 Pa', '100 Pa', '1 000 000 Pa'], w: ['', '1000 hPa = 100 000 Pa.', 'Das ist 1 hPa.', 'Das sind 10 bar.'], hint: '1 bar = 1000 hPa' },
+    { q: 'Mit welchem Gegenstand erzeugst du bei gleicher Kraft den größten Druck?', o: ['mit einer Nadel', 'mit einem Daumen', 'mit einem Buch', 'mit einem Brett'], w: ['', 'Der Daumen hat eine viel größere Fläche.', 'Das Buch hat eine große Fläche.', 'Das Brett hat die größte Fläche.'], hint: 'kleine Fläche → großer Druck' },
+    { q: 'Du drückst eine Reißzwecke mit dem Daumen in ein Brett. Was gilt?', o: ['Kraft gleich, Druck an der Spitze viel größer', 'Kraft und Druck an Kopf und Spitze gleich', 'Kraft an der Spitze größer, Druck gleich', 'Druck am Kopf größer'], w: ['', 'Die Flächen sind sehr verschieden.', 'Die Kraft wird nur weitergeleitet.', 'Der Kopf hat die größere Fläche – kleiner Druck.'], hint: 'Gleiche Kraft, verschiedene Flächen' },
+    { q: 'Warum kann man eine zugehaltene Spritze mit Luft zusammendrücken, mit Wasser aber kaum?', o: ['Zwischen den Luftteilchen ist viel Platz.', 'Wasser ist schwerer als Luft.', 'Luft hat keine Teilchen.', 'Wasser ist ein Feststoff.'], w: ['', 'Es liegt am Abstand der Teilchen, nicht am Gewicht.', 'Auch Luft besteht aus Teilchen.', 'Wasser ist flüssig – aber die Teilchen liegen dicht.'], hint: 'Teilchenmodell' },
+    { q: 'Wie breitet sich der Druck in einer eingeschlossenen Flüssigkeit aus?', o: ['In alle Richtungen gleich.', 'Nur nach unten.', 'Nur in Richtung des Kolbens.', 'Nur nach oben.'], w: ['', 'Der Druck wirkt auch zur Seite und nach oben.', 'Die Teilchen stoßen in alle Richtungen.', 'Er wirkt in alle Richtungen.'], hint: 'Teilchen stoßen gegen alle Wände' },
+    { q: 'Bei einer Hebebühne ist der große Kolben 20-mal so groß wie der kleine. Was gilt?', o: ['Kraft 20-mal größer, Weg 20-mal kleiner', 'Kraft und Weg 20-mal größer', 'Kraft 20-mal kleiner, Weg 20-mal größer', 'Kraft gleich, Weg 20-mal kleiner'], w: ['', 'Dann bekäme man Arbeit geschenkt.', 'Am großen Kolben ist die Kraft größer.', 'Der Druck ist gleich, die Fläche größer – also die Kraft größer.'], hint: 'Goldene Regel: W bleibt gleich' },
+    { q: 'Warum ist ein Messer mit scharfer Schneide besser zum Schneiden?', o: ['Die Fläche ist klein, der Druck groß.', 'Die Kraft wird größer.', 'Das Messer ist schwerer.', 'Die Fläche ist groß, der Druck klein.'], w: ['', 'Die Kraft kommt von deiner Hand.', 'Das Gewicht ändert sich nicht.', 'Umgekehrt: kleine Fläche!'], hint: 'p = F : A' },
+    { q: 'Eine Kraft von 100 N wirkt auf 0,5 m². Wie groß ist der Druck?', o: ['200 Pa', '50 Pa', '100,5 Pa', '0,005 Pa'], w: ['', 'Du hast multipliziert.', 'Kraft und Fläche addiert man nicht.', 'Du hast A : F gerechnet.'], hint: 'p = 100 N : 0,5 m²' }
+  ],
+  schwere: [
+    { q: 'Wovon hängt der Schweredruck in einer Flüssigkeit ab?', o: ['von der Tiefe und der Dichte der Flüssigkeit', 'von der Form des Gefäßes', 'von der Wassermenge im Gefäß', 'von der Breite des Gefäßes'], w: ['', 'Die Form spielt keine Rolle.', 'Nur die Tiefe zählt, nicht die Menge.', 'Die Breite spielt keine Rolle.'], hint: 'p = ρ · g · h' },
+    { q: 'Ein Taucher taucht von 5 m auf 15 m Tiefe. Um wie viel steigt der Wasserdruck etwa?', o: ['um 1 bar', 'um 15 bar', 'um 0,1 bar', 'gar nicht'], w: ['', 'Nur die 10 m Unterschied zählen.', 'Alle 10 m etwa 1 bar.', 'Der Druck steigt mit der Tiefe.'], hint: 'Faustregel: 10 m Wasser ≈ 1 bar' },
+    { q: 'Warum ist ein Staudamm unten dicker als oben?', o: ['Unten ist der Wasserdruck am größten.', 'Unten ist mehr Platz.', 'Oben ist das Wasser schwerer.', 'Damit er schöner aussieht.'], w: ['', 'Es geht um den Druck.', 'Der Druck hängt von der Tiefe ab.', 'Es ist eine Frage der Sicherheit.'], hint: 'Schweredruck nimmt mit der Tiefe zu' },
+    { q: 'Eine Flasche hat drei Löcher übereinander. Aus welchem spritzt das Wasser am weitesten?', o: ['aus dem untersten', 'aus dem obersten', 'aus allen gleich weit', 'aus dem mittleren'], w: ['', 'Oben ist der Druck am kleinsten.', 'Der Druck ist unten größer.', 'Ganz unten ist der Druck am größten.'], hint: 'Tiefe → Druck' },
+    { q: 'Die Drucksonde wird in gleicher Tiefe zur Seite gedreht. Was zeigt das U-Rohr?', o: ['den gleichen Höhenunterschied', 'einen größeren Höhenunterschied', 'keinen Höhenunterschied mehr', 'einen kleineren Höhenunterschied'], w: ['', 'In gleicher Tiefe ist der Druck in alle Richtungen gleich.', 'Der Druck wirkt auch zur Seite.', 'Nur die Tiefe zählt.'], hint: 'Druck wirkt in alle Richtungen' },
+    { q: 'Warum gibt es eine Auftriebskraft?', o: ['Unten ist der Wasserdruck größer als oben.', 'Wasser ist leichter als der Körper.', 'Das Wasser zieht den Körper nach oben.', 'Luft im Wasser schiebt den Körper hoch.'], w: ['', 'Auch schwere Körper erfahren Auftrieb.', 'Wasser drückt, es zieht nicht.', 'Auch ohne Luftblasen gibt es Auftrieb.'], hint: 'Druckunterschied oben – unten' },
+    { q: 'Ein Stein wiegt in Luft 5 N, im Wasser 3 N. Wie groß ist die Auftriebskraft?', o: ['2 N', '8 N', '3 N', '5 N'], w: ['', 'Man zieht ab, man addiert nicht.', 'Das ist die Anzeige im Wasser.', 'Das ist die Gewichtskraft.'], hint: 'F_A = F_Luft − F_Wasser' },
+    { q: 'Was sagt das Gesetz des Archimedes?', o: ['Auftriebskraft = Gewichtskraft der verdrängten Flüssigkeit', 'Auftriebskraft = Gewichtskraft des Körpers', 'Auftriebskraft = Masse des Wassers im Gefäß', 'Auftriebskraft ist immer 10 N'], w: ['', 'Das gilt nur beim Schweben oder Schwimmen.', 'Es geht um das verdrängte Wasser.', 'Sie hängt vom Volumen ab.'], hint: 'verdrängte Flüssigkeit' },
+    { q: 'Ein Körper hat eine größere Dichte als Wasser. Was passiert?', o: ['Er sinkt.', 'Er schwimmt.', 'Er schwebt.', 'Er steigt.'], w: ['', 'Schwimmen tun Körper mit kleinerer Dichte.', 'Schweben nur bei gleicher Dichte.', 'Steigen tun Körper mit kleinerer Dichte.'], hint: 'ρ_Körper > ρ_Wasser' },
+    { q: 'Warum schwimmt ein Schiff aus Stahl?', o: ['Es verdrängt durch seine Form sehr viel Wasser.', 'Stahl ist leichter als Wasser.', 'Der Motor hält es oben.', 'Im Meer gibt es keinen Schweredruck.'], w: ['', 'Stahl hat eine viel größere Dichte als Wasser.', 'Auch ein Schiff ohne Motor schwimmt.', 'Gerade der Schweredruck erzeugt den Auftrieb.'], hint: 'Mittlere Dichte: Stahl + viel Luft' },
+    { q: 'Beim Flaschentaucher drückst du die Flasche zusammen. Warum sinkt der Taucher?', o: ['Wasser drückt in den Taucher, die Luft wird zusammengedrückt.', 'Der Taucher wird schwerer, weil du drückst.', 'Das Wasser wird leichter.', 'Der Auftrieb wird größer.'], w: ['', 'Seine Masse aus Glas/Plastik ändert sich nicht – aber Wasser kommt hinein.', 'Die Dichte des Wassers bleibt fast gleich.', 'Der Auftrieb wird kleiner, weil die Luftblase kleiner wird.'], hint: 'Luft lässt sich zusammendrücken.' }
+  ]
+});
+
+Object.assign(GEN_NUM, {
+  druckP: r => { const F = PICK(r, [50, 120, 200, 400, 600, 800, 1500, 2000]), Acm = PICK(r, [2, 5, 10, 20, 25, 50, 100, 200, 400]); const p = F / (Acm / 1e4);
+    return N({ kap: 'druck', q: `Eine Kraft von F = ${F} N wirkt auf eine Fläche von A = ${Acm} cm². Wie groß ist der Druck?`, pre: 'p =', a: p, unit: 'Pa', tgt: 150, hint: 'Zuerst cm² in m² umrechnen (: 10 000), dann p = F : A.', sol: `A = ${Acm} cm² = ${fz(Acm / 1e4)} m²; p = ${F} N : ${fz(Acm / 1e4)} m² = <b>${fz(p)} Pa</b>` }); },
+  druckF: r => { const p = PICK(r, [2000, 5000, 20000, 100000, 250000]), A = PICK(r, [0.01, 0.02, 0.05, 0.1, 0.5]); return N({ kap: 'druck', q: `Ein Druck von p = ${fz(p)} Pa wirkt auf A = ${fz(A)} m². Wie groß ist die Kraft?`, pre: 'F =', a: p * A, unit: 'N', hint: 'p = F : A, also F = p · A.', sol: `F = ${fz(p)} Pa · ${fz(A)} m² = <b>${fz(p * A)} N</b>` }); },
+  druckA: r => { const F = PICK(r, [100, 400, 600, 1000, 5000]), p = PICK(r, [1000, 2000, 5000, 10000, 50000]); return N({ kap: 'druck', q: `Eine Kraft von F = ${F} N soll höchstens einen Druck von p = ${fz(p)} Pa erzeugen. Wie groß muss die Fläche mindestens sein?`, pre: 'A =', a: F / p, unit: 'm²', tgt: 150, hint: 'A = F : p', sol: `A = ${F} N : ${fz(p)} Pa = <b>${fz(F / p)} m²</b>` }); },
+  einheit: r => { const t = RI(r, 0, 2);
+    if (t === 0) { const b = PICK(r, [0.5, 1, 2, 2.5, 3, 7]); return N({ kap: 'druck', q: `Ein Reifen hat einen Druck von ${fz(b)} bar. Wie viel Pascal sind das?`, pre: 'p =', a: b * 1e5, unit: 'Pa', tgt: 90, hint: '1 bar = 100 000 Pa', sol: `${fz(b)} · 100 000 Pa = <b>${fz(b * 1e5)} Pa</b>` }); }
+    if (t === 1) { const hp = PICK(r, [980, 1000, 1013, 1025]); return N({ kap: 'druck', q: `Der Luftdruck beträgt ${hp} hPa. Wie viel bar sind das?`, pre: 'p =', a: hp / 1000, unit: 'bar', tgt: 90, hint: '1 bar = 1000 hPa', sol: `${hp} hPa : 1000 = <b>${fz(hp / 1000)} bar</b>` }); }
+    const pa = PICK(r, [15000, 50000, 200000, 350000]); return N({ kap: 'druck', q: `Ein Druck beträgt ${fz(pa)} Pa. Wie viel bar sind das?`, pre: 'p =', a: pa / 1e5, unit: 'bar', tgt: 90, hint: '1 bar = 100 000 Pa', sol: `${fz(pa)} Pa : 100 000 = <b>${fz(pa / 1e5)} bar</b>` }); },
+  fuss: r => { const m = PICK(r, [40, 45, 50, 55, 60, 70]), A = PICK(r, [120, 140, 150, 160, 180]); const p = m * 10 / (2 * A / 1e4);
+    return N({ kap: 'druck', q: `Ein Schüler (m = ${m} kg) steht auf beiden Füßen. Ein Fuß hat die Fläche ${A} cm². Wie groß ist der Druck auf den Boden? (g = 10 N/kg)`, pre: 'p =', a: p, unit: 'Pa', tgt: 180, hint: 'F = m · g; A = 2 · Fußfläche (in m²!); p = F : A', sol: `F = ${m * 10} N; A = 2 · ${A} cm² = ${2 * A} cm² = ${fz(2 * A / 1e4)} m²; p = <b>${fz(p)} Pa</b>` }); },
+  hydr: r => { const F1 = PICK(r, [50, 100, 150, 200]), A1 = PICK(r, [2, 4, 5, 10]), k = PICK(r, [10, 20, 25, 50, 100]); const A2 = A1 * k;
+    return N({ kap: 'druck', q: `Hebebühne: Auf den kleinen Kolben (A₁ = ${A1} cm²) wirkt F₁ = ${F1} N. Der große Kolben hat A₂ = ${A2} cm². Welche Kraft wirkt am großen Kolben?`, pre: 'F₂ =', a: F1 * k, unit: 'N', tgt: 150, hint: 'Der Druck ist überall gleich: F₂ = F₁ · A₂ : A₁ (hier musst du nicht in m² umrechnen).', sol: `F₂ = ${F1} N · ${A2} cm² : ${A1} cm² = <b>${fz(F1 * k)} N</b>` }); },
+  hydrS: r => { const k = PICK(r, [5, 10, 20, 40]), s2 = PICK(r, [2, 5, 10, 20]); return N({ kap: 'druck', q: `Der große Kolben einer Hebebühne ist ${k}-mal so groß wie der kleine. Das Auto soll ${s2} cm hoch gehoben werden. Wie weit muss der kleine Kolben insgesamt bewegt werden?`, pre: 's₁ =', a: k * s2, unit: 'cm', tgt: 120, hint: 'Goldene Regel: k-mal so viel Kraft → k-mal so langer Weg am kleinen Kolben.', sol: `s₁ = ${k} · ${s2} cm = <b>${k * s2} cm</b>` }); },
+  schwer: r => { const h = PICK(r, [0.5, 1, 2, 5, 10, 20, 30]), fl = PICK(r, [['Wasser', 1000], ['Wasser', 1000], ['Salzwasser', 1030], ['Öl', 900]]); const p = fl[1] * 10 * h;
+    return N({ kap: 'schwere', q: `Wie groß ist der Schweredruck in ${fz(h)} m Tiefe in ${fl[0]} (ρ = ${fl[1]} kg/m³)? (g = 10 N/kg)`, pre: 'p =', a: p, unit: 'Pa', tgt: 150, hint: 'p = ρ · g · h', sol: `p = ${fl[1]} kg/m³ · 10 N/kg · ${fz(h)} m = <b>${fz(p)} Pa</b> = ${fz(p / 1e5)} bar` }); },
+  tiefe: r => { const b = PICK(r, [0.5, 1, 2, 3, 5]); return N({ kap: 'schwere', q: `In welcher Tiefe beträgt der Schweredruck im Wasser ${fz(b)} bar? (ρ = 1000 kg/m³, g = 10 N/kg)`, pre: 'h =', a: b * 10, unit: 'm', tgt: 150, hint: 'p in Pa umrechnen, dann h = p : (ρ · g).', sol: `p = ${fz(b * 1e5)} Pa; h = ${fz(b * 1e5)} : (1000 · 10) m = <b>${fz(b * 10)} m</b>` }); },
+  auftr: r => { const Vc = PICK(r, [20, 50, 100, 200, 250, 500, 1000]); const F = 1000 * 10 * Vc / 1e6;
+    return N({ kap: 'schwere', q: `Ein Körper mit dem Volumen V = ${Vc} cm³ ist ganz in Wasser eingetaucht. Wie groß ist die Auftriebskraft? (ρ = 1000 kg/m³, g = 10 N/kg)`, pre: 'F<sub>A</sub> =', a: F, unit: 'N', tgt: 150, hint: 'V in m³ umrechnen (1 cm³ = 0,000001 m³), dann F_A = ρ · g · V. Oder: 1 cm³ Wasser hat 1 g.', sol: `verdrängtes Wasser: ${Vc} g = ${fz(Vc / 1000)} kg → F<sub>A</sub> = ${fz(Vc / 1000)} kg · 10 N/kg = <b>${fz(F)} N</b>` }); },
+  auftrM: r => { const FL = RI(r, 15, 60) / 10, d = RI(r, 3, Math.floor(FL * 10) - 2) / 10; return N({ kap: 'schwere', q: `Ein Körper hängt an einem Kraftmesser: In Luft zeigt er ${fz(FL)} N, ganz im Wasser ${fz(FL - d)} N. Wie groß ist die Auftriebskraft?`, pre: 'F<sub>A</sub> =', a: d, unit: 'N', tgt: 90, hint: 'F_A = F_Luft − F_Wasser', sol: `F<sub>A</sub> = ${fz(FL)} N − ${fz(FL - d)} N = <b>${fz(d)} N</b>` }); }
+});
+FORMELN.push(
+  { id: 'druck', name: 'Druck', l: 'p', r: { 'F': 1, 'A': -1 }, fix: [], kap: 'druck', v: { p: 'der Druck p', F: 'die Kraft F', A: 'die Fläche A' } },
+  { id: 'schwer', name: 'Schweredruck', l: 'p', r: { 'ρ': 1, 'g': 1, 'h': 1 }, fix: ['g'], kap: 'schwere', v: { p: 'der Schweredruck p', ρ: 'die Dichte ρ', h: 'die Tiefe h' } },
+  { id: 'auftr', name: 'Auftriebskraft', l: 'F_A', r: { 'ρ': 1, 'g': 1, 'V': 1 }, fix: ['g'], kap: 'schwere', v: { F_A: 'die Auftriebskraft', ρ: 'die Dichte der Flüssigkeit', V: 'das Volumen V' } }
+);
+ANW.push(
+  { id: 'bremse', t: '🚗 Hydraulische Bremse', kap: 'druck', txt: 'Trittst du auf das Bremspedal, drückt ein kleiner Kolben auf die Bremsflüssigkeit. Der Druck breitet sich in allen Leitungen gleich aus. An den Rädern drücken größere Kolben die Bremsbeläge mit großer Kraft gegen die Bremsscheiben. So reicht eine kleine Fußkraft, um ein schweres Auto zu stoppen.',
+    f: [{ q: 'Warum darf in der Bremsleitung keine Luft sein?', o: ['Luft lässt sich zusammendrücken – das Pedal würde nachgeben.', 'Luft ist zu schwer.', 'Luft leitet den Druck zu stark.', 'Luft macht die Bremse heiß.'], w: ['', 'Luft ist leicht – das ist nicht das Problem.', 'Im Gegenteil: Ein Teil des Pedalwegs geht verloren.', 'Wärme ist hier nicht der Grund.'], hint: 'Teilchenmodell: Gase sind zusammendrückbar.' }] },
+  { id: 'tauchen', t: '🤿 Tauchen und U-Boot', kap: 'schwere', txt: 'Beim Tauchen steigt der Druck alle 10 m um etwa 1 bar. Taucher müssen deshalb langsam auftauchen und ihre Ohren ausgleichen. Ein U-Boot taucht, indem es Wasser in Tanks lässt: Seine Gewichtskraft wird größer als die Auftriebskraft. Zum Auftauchen drückt es das Wasser mit Pressluft wieder hinaus.',
+    f: [{ q: 'Was macht ein U-Boot, um zu schweben?', o: ['Es lässt so viel Wasser in die Tanks, dass F_G = F_A ist.', 'Es schaltet den Motor aus.', 'Es macht alle Tanks leer.', 'Es fährt ganz nach unten.'], w: ['', 'Ohne Motor sinkt oder steigt es trotzdem.', 'Dann würde es steigen.', 'Schweben heißt: in einer Tiefe bleiben.'], hint: 'Schweben: F_G = F_A' }] }
+);
+
+/* ---------- Demonstrationen: erst vermuten, dann beobachten ---------- */
+const DEMOS = {
+  druck: [
+    { id: 'ballon', t: '🎈 Ballon auf dem Nagelbrett', a: 'Ein aufgeblasener Luftballon wird auf <b>einen</b> Nagel gedrückt. Dann wird er auf ein Brett mit <b>vielen</b> Nägeln gelegt und mit einem Buch beschwert.',
+      q: 'Was passiert auf dem Nagelbrett?', o: ['Der Ballon bleibt ganz.', 'Der Ballon platzt sofort.', 'Der Ballon platzt später.'], e: 'Die Kraft verteilt sich auf viele Nagelspitzen. Jede Spitze trägt nur einen kleinen Teil – der Druck an jeder Spitze ist klein. Genauso kann sich ein Mensch auf ein Nagelbrett legen: Bei 600 N und etwa 400 Nägeln trägt jede Spitze nur etwa 1,5 N.' },
+    { id: 'ziegel', t: '🧱 Ziegel auf Schaumstoff', a: 'Ein Ziegel wird auf drei verschiedene Seiten auf weichen Schaumstoff gelegt: flach, auf die lange Kante, aufrecht.',
+      q: 'Wann sinkt der Ziegel am tiefsten ein?', o: ['wenn er aufrecht steht', 'wenn er flach liegt', 'immer gleich tief'], e: 'Die Gewichtskraft ist immer gleich. Aufrecht ist die Fläche am kleinsten – der Druck ist am größten, der Ziegel sinkt am tiefsten ein.' },
+    { id: 'spritze', t: '💉 Zugehaltene Spritze', a: 'Eine Spritze wird einmal mit Luft und einmal mit Wasser gefüllt. Die Öffnung wird mit dem Finger zugehalten, dann drückt man auf den Kolben.',
+      q: 'Was passiert?', o: ['Luft lässt sich zusammendrücken, Wasser kaum.', 'Beides lässt sich gleich gut zusammendrücken.', 'Wasser lässt sich zusammendrücken, Luft nicht.'], e: 'In Luft sind die Teilchen weit voneinander entfernt – man kann sie näher zusammendrücken. Im Wasser liegen sie schon dicht aneinander. Deshalb benutzt man in Hydraulik-Anlagen Flüssigkeiten.' },
+    { id: 'dose', t: '🥫 Die zerdrückte Dose', a: 'In einer Getränkedose wird etwas Wasser erhitzt, bis Dampf herauskommt. Dann wird die Dose schnell mit der Öffnung nach unten in kaltes Wasser getaucht.',
+      q: 'Was passiert mit der Dose?', o: ['Sie wird schlagartig zerdrückt.', 'Sie springt aus dem Wasser.', 'Nichts.'], e: 'Der Dampf in der Dose kondensiert im kalten Wasser zu wenigen Tropfen. In der Dose sind plötzlich kaum noch Teilchen, die von innen gegen die Wand stoßen. Der Luftdruck von außen (etwa 1 bar – auf die Dose wirken mehrere hundert Newton!) drückt sie zusammen.' }
+  ],
+  schwere: [
+    { id: 'sonde', t: '🔍 Drucksonde und U-Rohr', a: 'Eine Drucksonde wird immer tiefer in ein Wasserbecken getaucht. Dann wird sie in gleicher Tiefe nach oben, zur Seite und nach unten gedreht.',
+      q: 'Was zeigt das U-Rohr beim Drehen in gleicher Tiefe?', o: ['immer den gleichen Höhenunterschied', 'den größten Unterschied, wenn die Membran nach oben zeigt', 'keinen Unterschied, wenn sie zur Seite zeigt'], e: 'Der Schweredruck nimmt mit der Tiefe zu. In einer bestimmten Tiefe ist er aber in <b>alle Richtungen gleich</b> – die Wasserteilchen stoßen von allen Seiten gleich stark.' },
+    { id: 'ei', t: '🥚 Das Ei im Salzwasser', a: 'Ein rohes Ei wird in Leitungswasser gelegt. Dann wird nach und nach Salz eingerührt.',
+      q: 'Was passiert mit dem Ei?', o: ['Erst sinkt es, dann schwebt es, dann schwimmt es.', 'Es sinkt immer.', 'Es schwimmt von Anfang an.'], e: 'Salz macht die Dichte des Wassers größer. Damit wird die Auftriebskraft größer. Ist die Dichte des Salzwassers so groß wie die des Eis, schwebt es; ist sie größer, schwimmt es.' }
+  ]
+};
+function demoKarte(kap) {
+  const L = DEMOS[kap]; if (!L) return null;
+  state.demo = state.demo || {};
+  const c = h('div', { class: 'card' }, `<h3>👀 Demonstrationen: Erst vermuten, dann beobachten ${EN('predict, then observe')}</h3><p class="muted">Deine Lehrkraft zeigt diese Versuche. Wähle <b>vorher</b> deine Vermutung.</p>`);
+  L.forEach(d => {
+    const b = h('div', { class: 'demo' }), st = () => state.demo[d.id];
+    const ord = (state.demo['o_' + d.id] = state.demo['o_' + d.id] || shuffle(d.o.map((_, i) => i)));
+    const malen = () => { const v = st();
+      b.innerHTML = `<h4>${d.t}</h4><p>${d.a}</p><p><b>Vermutung:</b> ${d.q}</p><div class="dopts">${ord.map(i => `<button class="btn sec sm${v === i ? ' on' : ''}" data-i="${i}">${d.o[i]}</button>`).join('')}</div>` +
+        (v != null ? `<details${v != null ? ' open' : ''}><summary>🔎 Beobachtung und Erklärung</summary><p>${v === 0 ? '✅ Deine Vermutung stimmt!' : '🤔 Das passiert wirklich: <b>' + d.o[0] + '</b>'}</p><p>${d.e}</p></details>` : '');
+      $$('button', b).forEach(x => x.onclick = () => { if (st() != null) return; state.demo[d.id] = +x.dataset.i; save(); malen(); }); };
+    malen(); c.appendChild(b);
+  });
+  return c;
+}
+
+/* ---------- Simulationen ---------- */
+function simDruckQuader(onUse) {
+  const W = 640, H = 260, box = h('div', { class: 'sim' }), [cv, x] = simCanvas(W, H);
+  const SEITEN = { flach: [24, 12, 'flach'], kante: [24, 6, 'auf der Kante'], hoch: [12, 6, 'aufrecht'] };   // Kantenlängen in cm: 24 × 12 × 6
+  let s = 'flach', m = 2.5;
+  const sel = h('div', { class: 'row' }, Object.keys(SEITEN).map(k => `<button class="btn sec sm" data-k="${k}">${SEITEN[k][2]}</button>`).join(''));
+  const out = h('div', { class: 'simout' });
+  box.append(sel, cv, h('div', { class: 'sliders' }), out);
+  $('.sliders', box).append(slider('Masse m', 0.5, 5, 0.5, m, v => fz(v) + ' kg', v => { m = v; draw(); onUse(); }));
+  $$('button', sel).forEach(b => b.onclick = () => { s = b.dataset.k; draw(); onUse(); });
+  function draw() {
+    $$('button', sel).forEach(b => b.classList.toggle('on', b.dataset.k === s));
+    const Acm = s === 'flach' ? 24 * 12 : s === 'kante' ? 24 * 6 : 12 * 6, F = m * 10, p = F / (Acm / 1e4);
+    const sx = 8, bw = (s === 'hoch' ? 12 : 24) * sx, bh = (s === 'flach' ? 6 : s === 'kante' ? 12 : 24) * sx * 0.55, tief = Math.min(70, p / 60);
+    x.clearRect(0, 0, W, H); x.fillStyle = '#fbfdff'; x.fillRect(0, 0, W, H);
+    const y0 = 170; x.fillStyle = '#fde68a'; x.fillRect(80, y0, 480, 80);
+    x.fillStyle = '#fbfdff'; x.beginPath(); x.moveTo(320 - bw / 2 - 20, y0); x.quadraticCurveTo(320 - bw / 2, y0 + tief, 320 - bw / 2 + 5, y0 + tief); x.lineTo(320 + bw / 2 - 5, y0 + tief); x.quadraticCurveTo(320 + bw / 2, y0 + tief, 320 + bw / 2 + 20, y0); x.fill();
+    x.fillStyle = '#b45309'; x.fillRect(320 - bw / 2, y0 + tief - bh, bw, bh); x.strokeStyle = '#7c2d12'; x.strokeRect(320 - bw / 2, y0 + tief - bh, bw, bh);
+    arrow(x, 320, y0 + tief - bh - 50, 320, y0 + tief - bh - 4, '#dc2626', 3); x.fillStyle = '#dc2626'; x.font = 'bold 14px system-ui'; x.fillText('F = ' + fz(F) + ' N', 330, y0 + tief - bh - 30);
+    x.fillStyle = '#92400e'; x.font = '13px system-ui'; x.fillText('Schaumstoff', 90, y0 + 72);
+    out.innerHTML = `Fläche A = ${Acm} cm² = ${fz(Acm / 1e4)} m² · Druck p = F : A = ${fz(F)} N : ${fz(Acm / 1e4)} m² = <b>${fz(p)} Pa</b>`;
+  }
+  draw(); return box;
+}
+function simDrucksonde(onUse) {
+  const W = 640, H = 330, box = h('div', { class: 'sim' }), [cv, x] = simCanvas(W, H);
+  const FL = { Wasser: [1000, '#bfdbfe'], Salzwasser: [1200, '#a5f3fc'], Öl: [900, '#fde68a'] };
+  let tief = 10, dir = 0, fl = 'Wasser';
+  const sel = h('div', { class: 'row' }, Object.keys(FL).map(k => `<button class="btn sec sm" data-k="${k}">${k}</button>`).join('') + ' <button class="btn sec sm" id="dreh">🔄 Sonde drehen</button>');
+  const out = h('div', { class: 'simout' });
+  box.append(sel, cv, h('div', { class: 'sliders' }), out);
+  $('.sliders', box).append(slider('Tiefe h', 0, 20, 1, tief, v => v + ' cm', v => { tief = v; draw(); onUse(); }));
+  $$('button[data-k]', sel).forEach(b => b.onclick = () => { fl = b.dataset.k; draw(); onUse(); }); $('#dreh', sel).onclick = () => { dir = (dir + 1) % 4; draw(); onUse(); };
+  function draw() {
+    $$('button[data-k]', sel).forEach(b => b.classList.toggle('on', b.dataset.k === fl));
+    const rho = FL[fl][0], p = rho * 10 * tief / 100, dh = p / (1000 * 10) * 1000;   // Wassersäule in mm
+    x.clearRect(0, 0, W, H); x.fillStyle = '#fbfdff'; x.fillRect(0, 0, W, H);
+    const bx = 60, by = 60, bw = 300, bh = 240, px = 10;   // 10 px pro cm
+    x.fillStyle = FL[fl][1]; x.fillRect(bx, by, bw, 220); x.strokeStyle = '#475569'; x.lineWidth = 3; x.strokeRect(bx, by - 20, bw, 240 + 20);
+    const sy = by + tief * px, sx = 210;
+    x.strokeStyle = '#334155'; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx, 30); x.lineTo(470, 30); x.lineTo(470, 120); x.stroke();
+    const ang = [0, Math.PI / 2, Math.PI, -Math.PI / 2][dir];
+    x.save(); x.translate(sx, sy); x.rotate(ang); x.fillStyle = '#334155'; x.fillRect(-14, -8, 28, 16); x.strokeStyle = '#dc2626'; x.lineWidth = 4; x.beginPath(); x.moveTo(-14, 8); x.lineTo(14, 8); x.stroke(); x.restore();
+    // U-Rohr
+    const ux = 470, uy = 120, H0 = 200, d = Math.min(140, dh * 1.5);
+    x.strokeStyle = '#64748b'; x.lineWidth = 2; x.strokeRect(ux - 8, uy, 16, 180); x.strokeRect(ux + 72, uy, 16, 180); x.strokeRect(ux - 8, uy + 172, 96, 16);
+    x.fillStyle = '#ef4444'; x.fillRect(ux - 6, H0 + d / 2, 12, uy + 180 - H0 - d / 2); x.fillRect(ux + 74, H0 - d / 2, 12, uy + 180 - H0 + d / 2); x.fillRect(ux - 6, uy + 174, 92, 12);
+    x.strokeStyle = '#111'; x.setLineDash([4, 3]); x.beginPath(); x.moveTo(ux - 20, H0 + d / 2); x.lineTo(ux + 100, H0 + d / 2); x.moveTo(ux - 20, H0 - d / 2); x.lineTo(ux + 100, H0 - d / 2); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#111'; x.font = '13px system-ui'; x.fillText('Δh', ux + 96, H0 + 4); x.fillText('U-Rohr-Manometer', ux - 20, uy - 8);
+    x.fillStyle = '#1e3a8a'; x.fillText('h = ' + tief + ' cm', bx + 6, sy + 4); x.fillText(fl, bx + 6, by + 210);
+    out.innerHTML = `Schweredruck p = ρ · g · h = ${rho} kg/m³ · 10 N/kg · ${fz(tief / 100)} m = <b>${fz(p)} Pa</b> · Höhenunterschied im U-Rohr (Wasser): <b>${fz(dh)} mm</b><br><span class="muted">Drehe die Sonde: In gleicher Tiefe ändert sich nichts – der Druck wirkt in alle Richtungen gleich.</span>`;
+  }
+  draw(); return box;
+}
+function simHydraulik(onUse) {
+  const W = 640, H = 300, box = h('div', { class: 'sim' }), [cv, x] = simCanvas(W, H);
+  let A1 = 2, A2 = 40, F1 = 100, s1 = 0;
+  const out = h('div', { class: 'simout' });
+  box.append(cv, h('div', { class: 'sliders' }), out);
+  $('.sliders', box).append(slider('kleiner Kolben A₁', 1, 10, 1, A1, v => v + ' cm²', v => { A1 = v; draw(); }), slider('großer Kolben A₂', 10, 100, 5, A2, v => v + ' cm²', v => { A2 = v; draw(); }),
+    slider('Kraft F₁', 20, 300, 10, F1, v => v + ' N', v => { F1 = v; draw(); onUse(); }), slider('Kolben 1 hineindrücken', 0, 20, 1, s1, v => v + ' cm', v => { s1 = v; draw(); onUse(); }));
+  function draw() {
+    const F2 = F1 * A2 / A1, s2 = s1 * A1 / A2, p = F1 / (A1 / 1e4);
+    x.clearRect(0, 0, W, H); x.fillStyle = '#fbfdff'; x.fillRect(0, 0, W, H);
+    const w1 = 16 + A1 * 3, w2 = 40 + A2 * 2, x1 = 140, x2 = 440, top = 80, base = 250, k1 = top + s1 * 4, k2 = top - s2 * 4;
+    x.fillStyle = '#fcd34d'; x.fillRect(x1 - w1 / 2, k1, w1, base - k1); x.fillRect(x2 - w2 / 2, k2, w2, base - k2); x.fillRect(x1 - w1 / 2, base - 24, x2 - x1 + w1 / 2 + w2 / 2, 24);
+    x.strokeStyle = '#475569'; x.lineWidth = 2; x.strokeRect(x1 - w1 / 2, 20, w1, base - 20); x.strokeRect(x2 - w2 / 2, 20, w2, base - 20);
+    x.fillStyle = '#64748b'; x.fillRect(x1 - w1 / 2, k1 - 10, w1, 10); x.fillRect(x2 - w2 / 2, k2 - 10, w2, 10);
+    arrow(x, x1, k1 - 60, x1, k1 - 12, '#dc2626', 3); arrow(x, x2, k2 - 12, x2, k2 - 12 - Math.min(80, 20 + F2 / 40), '#16a34a', 4);
+    x.fillStyle = '#111'; x.font = 'bold 14px system-ui'; x.fillText('F₁ = ' + F1 + ' N', x1 + w1 / 2 + 6, k1 - 30); x.fillText('F₂ = ' + fz(F2) + ' N', x2 + w2 / 2 + 6, k2 - 30);
+    x.font = '13px system-ui'; x.fillText('Öl', x1 + 40, base - 8);
+    out.innerHTML = `Druck überall: p = F₁ : A₁ = ${F1} N : ${fz(A1 / 1e4)} m² = <b>${fz(p)} Pa</b> = ${fz(p / 1e5)} bar · F₂ = p · A₂ = <b>${fz(F2)} N</b> (${fz(A2 / A1)}-mal so groß)<br>Weg: s₁ = ${s1} cm → s₂ = <b>${fz(s2)} cm</b> · Arbeit: F₁ · s₁ = ${fz(F1 * s1 / 100)} J = F₂ · s₂ = ${fz(F2 * s2 / 100)} J ✔`;
+  }
+  draw(); return box;
+}
+function simAuftrieb(onUse) {
+  const W = 640, H = 300, box = h('div', { class: 'sim' }), [cv, x] = simCanvas(W, H);
+  let rhoK = 800, rhoF = 1000, V = 500, y = 150, v = 0, raf = 0, n = 0;
+  const out = h('div', { class: 'simout' });
+  box.append(cv, h('div', { class: 'sliders' }), out);
+  $('.sliders', box).append(slider('Dichte des Körpers', 200, 2000, 50, rhoK, z => z + ' kg/m³', z => { rhoK = z; start(); onUse(); }), slider('Dichte der Flüssigkeit', 700, 1300, 50, rhoF, z => z + ' kg/m³', z => { rhoF = z; start(); }));
+  const wl = 70, bodenY = 280, a = 60;   // Würfel 60 px
+  function start() { y = 160; v = 0; n = 0; cancelAnimationFrame(raf); loop(); }
+  function loop() {
+    if (!cv.isConnected) return;
+    const unter = Math.max(0, Math.min(a, y + a / 2 - wl)) / a, FG = rhoK * 10 * V / 1e6, FA = rhoF * 10 * V / 1e6 * unter;
+    v += (FA - FG) / FG * -0.6; v *= 0.9; y += v; if (y + a / 2 > bodenY) { y = bodenY - a / 2; v = 0; }
+    draw(FG, FA, unter);
+    if (++n < 40 || Math.abs(v) > 0.01) raf = requestAnimationFrame(loop);
+  }
+  function draw(FG, FA, unter) {
+    x.clearRect(0, 0, W, H); x.fillStyle = '#fbfdff'; x.fillRect(0, 0, W, H);
+    x.fillStyle = rhoF > 1100 ? '#a5f3fc' : rhoF < 950 ? '#fde68a' : '#bfdbfe'; x.fillRect(120, wl, 400, bodenY - wl); x.strokeStyle = '#475569'; x.lineWidth = 3; x.strokeRect(120, 20, 400, bodenY - 20);
+    x.fillStyle = '#a16207'; x.fillRect(320 - a / 2, y - a / 2, a, a);
+    arrow(x, 300, y, 300, y + 20 + FG * 12, '#dc2626', 3); arrow(x, 340, y, 340, y - 20 - FA * 12, '#16a34a', 3);
+    x.font = 'bold 13px system-ui'; x.fillStyle = '#dc2626'; x.fillText('F_G', 260, y + 30); x.fillStyle = '#16a34a'; x.fillText('F_A', 350, y - 30);
+    const z = rhoK > rhoF + 1 ? 'sinkt' : Math.abs(rhoK - rhoF) <= 1 ? 'schwebt' : unter < 0.999 ? 'schwimmt' : 'steigt';
+    out.innerHTML = `Gewichtskraft F<sub>G</sub> = ${fz(FG)} N · Auftriebskraft F<sub>A</sub> = ${fz(FA)} N → Der Körper <b>${z}</b>.${z === 'schwimmt' ? ` Eingetaucht: ${Math.round(unter * 100)} % (= ρ<sub>K</sub> : ρ<sub>Fl</sub>)` : ''}`;
+  }
+  start(); return box;
+}
+const DRUCK_SIMS = { druck: [['Druck: gleiche Kraft, andere Fläche', simDruckQuader], ['Hydraulische Hebebühne', simHydraulik]], schwere: [['Drucksonde im Wasserbecken', simDrucksonde], ['Sinken – Schweben – Steigen – Schwimmen', simAuftrieb]] };
+
+/* ---------- 🏠 Heimexperimente (einzeln, bewertet) ---------- */
+const HEIM = [
+  { id: 'H1', t: '🦶 Wie groß ist der Druck deiner Füße?', p: [['Foto: Fußumriss auf Karopapier (Kästchen gezählt und markiert)', 2], ['Messwerte vollständig', 2], ['Foto deiner Rechnung', 3], ['Ergebnis richtig', 1], ['Vergleich und Deutung', 2]],
+    mat: 'Karopapier (Kästchen 5 mm × 5 mm), Stift, Personenwaage',
+    schritte: ['Stell dich mit einem Fuß (ohne Schuh) auf das Karopapier und lass jemanden den Umriss nachzeichnen.', 'Zähle alle <b>ganzen</b> Kästchen im Umriss. Zähle dann die <b>angeschnittenen</b> Kästchen – sie zählen jeweils halb.', 'Fläche eines Kästchens: 0,5 cm · 0,5 cm = 0,25 cm². Also: A = (ganze + angeschnittene : 2) · 0,25 cm².', 'Miss deine Masse mit der Waage.', 'Rechne im Heft: F = m · g (g = 9,81 N/kg), dann den Druck auf <b>beiden Füßen</b> und auf <b>einem Fuß</b>.'],
+    felder: [['m', 'Masse m', 'kg'], ['ng', 'ganze Kästchen', ''], ['nt', 'angeschnittene Kästchen', '']],
+    erg: [['A', 'Fläche eines Fußes A', 'cm²'], ['p2', 'Druck auf beiden Füßen p₂', 'Pa'], ['p1', 'Druck auf einem Fuß p₁', 'Pa']],
+    rechne: s => { const m = +s.m, A = (+s.ng + s.nt / 2) * 0.25, F = m * 9.81; return { A, p2: F / (2 * A / 1e4), p1: F / (A / 1e4) }; },
+    frage: 'Vergleiche deinen Druck mit einem Elefanten (5000 kg, vier Füße mit je 1300 cm² → etwa 94 000 Pa) und mit einem Stöckelschuh-Absatz (50 kg auf 1 cm² → etwa 5 000 000 Pa). Erkläre mit p = F : A, warum ein Stöckelschuh einen Holzboden beschädigen kann, ein Elefant aber kaum mehr Druck macht als du auf einem Fuß.' },
+  { id: 'H2', t: '🍾 Die Flasche mit drei Löchern', p: [['Foto der spritzenden Wasserstrahlen', 3], ['Messwerte und Beobachtung', 3], ['Erklärung mit dem Schweredruck', 4]],
+    mat: 'leere PET-Flasche (1,5 L), dicke Nadel oder Nagel (ein Erwachsener hilft!), Klebeband, Lineal, Waschbecken oder draußen',
+    schritte: ['Stich drei Löcher übereinander in die Flasche: etwa 5 cm, 12 cm und 19 cm über dem Boden. Klebe sie mit einem Streifen Klebeband zu.', 'Fülle die Flasche bis oben mit Wasser und stelle sie an den Rand des Waschbeckens.', 'Zieh das Klebeband ab und mach sofort ein Foto.', 'Miss (oder schätze am Foto), wie weit jeder Strahl spritzt – waagerecht vom Flaschenrand bis zum Auftreffpunkt.'],
+    felder: [['w1', 'Spritzweite oben', 'cm'], ['w2', 'Spritzweite Mitte', 'cm'], ['w3', 'Spritzweite unten', 'cm']],
+    frage: 'Beschreibe deine Beobachtung. Erkläre mit dem Schweredruck, warum die Strahlen verschieden weit spritzen. Was passiert, wenn der Wasserstand in der Flasche sinkt? Warum?' },
+  { id: 'H3', t: '🤿 Der Flaschentaucher', p: [['Foto deines Flaschentauchers', 3], ['Beobachtung genau beschrieben', 3], ['Erklärung mit Teilchenmodell und Auftrieb', 4]],
+    mat: 'PET-Flasche mit Deckel, kleine Pipette oder Kugelschreiberkappe + etwas Knete, Glas Wasser',
+    schritte: ['Fülle die Pipette (oder die Kappe) teilweise mit Wasser – so, dass sie im Glas gerade noch schwimmt. Bei der Kappe: Knete als Gewicht an die Spitze, das Loch zukleben.', 'Fülle die Flasche ganz mit Wasser, setze den Taucher hinein und schraube den Deckel zu.', 'Drücke die Flasche zusammen – und lass wieder los. Beobachte die Luftblase im Taucher genau!', 'Versuche, den Taucher in der Mitte schweben zu lassen.'],
+    felder: [],
+    frage: 'Beschreibe genau, was mit dem Taucher und mit der Luftblase in ihm passiert, wenn du drückst und loslässt. Erkläre: Warum wird die Luftblase kleiner (Teilchenmodell)? Warum sinkt der Taucher dann (Auftrieb, Gewichtskraft)? Wie schaffst du es, dass er schwebt?' }
+];
+const HS = id => (state.heim = state.heim || {})[id] || (state.heim[id] = {});
+const hWorte = t => (String(t || '').match(/\S+/g) || []).length;
+function heimTeile(e) {
+  const s = HS(e.id), f = state.f || {};
+  const t = [['Foto', !!f[e.id + 'A']]];
+  if (e.felder.length) t.push(['Messwerte', e.felder.every(([k]) => isFinite(parseNum(s[k])))]);
+  if (e.erg) t.push(['Foto Rechnung', !!f[e.id + 'R']], ['Ergebnis geprüft', !!s.ok]);
+  t.push(['Text', hWorte(s.txt) >= 40]);
+  return t;
+}
+function renderHeim(m) {
+  m.appendChild(h('div', { class: 'card' }, `<h2>🏠 Heimexperimente zum Druck ${EN('experiments at home')}</h2>
+    <p>Diese drei Experimente machst du <b>allein zu Hause</b>. Sie werden <b>bewertet</b> (je 10 Punkte, zusammen <b>30 Punkte</b>). Für jedes Experiment brauchst du ein Foto, deine Messwerte bzw. Beobachtungen und eine Erklärung in ganzen Sätzen.</p>
+    <p class="muted small">Die Gruppen-Experimente im Physikraum findest du auf einer eigenen Seite: <a href="druck/">➡ Druck-Experimente in der Schule</a>.</p>
+    ${Cloud.active() ? '' : '<div class="lockbox">🔐 Melde dich an, damit Fotos und Texte gespeichert werden.</div>'}`));
+  HEIM.forEach(e => m.appendChild(heimKarte(e)));
+}
+function heimKarte(e) {
+  const s = HS(e.id), c = h('div', { class: 'card heim' });
+  const pz = v => parseNum(v);
+  c.innerHTML = `<h3>${e.t} <span class="pkt">10 P</span></h3><p><b>Material:</b> ${e.mat}</p><ol>${e.schritte.map(x => `<li>${x}</li>`).join('')}</ol>
+    <table class="tab1 bew">${e.p.map(x => `<tr><td>${x[0]}</td><td>${x[1]} P</td></tr>`).join('')}</table>
+    <h4>📷 Foto</h4><div class="fA"></div>
+    ${e.felder.length ? `<h4>📏 Messwerte</h4><div class="mwgrid">${e.felder.map(([k, l, u]) => `<label>${l}<span><input inputmode="decimal" data-k="${k}" value="${esc(s[k] || '')}"> ${u}</span></label>`).join('')}</div>` : ''}
+    ${e.erg ? `<h4>🧮 Foto deiner Rechnung</h4><div class="fR"></div><h4>✅ Deine Ergebnisse</h4><div class="mwgrid">${e.erg.map(([k, l, u]) => `<label>${l}<span><input inputmode="decimal" data-r="${k}" value="${esc(s['r' + k] || '')}"> ${u}</span></label>`).join('')}</div><button class="btn sm pr">Prüfen</button><div class="fb"></div>` : ''}
+    <h4>✍️ ${e.erg ? 'Vergleich und Deutung' : 'Beobachtung und Erklärung'}</h4><p class="muted">${e.frage}</p><textarea rows="6">${esc(s.txt || '')}</textarea><div class="muted small wz"></div><div class="chkl"></div>`;
+  $('.fA', c).appendChild(heimFoto(e.id + 'A', () => chk()));
+  if (e.erg) $('.fR', c).appendChild(heimFoto(e.id + 'R', () => chk()));
+  const chk = () => { $('.chkl', c).innerHTML = heimTeile(e).map(([t, ok]) => `<span class="${ok ? 'ok' : ''}">${ok ? '✅' : '⬜'} ${t}</span>`).join(''); };
+  $$('input[data-k]', c).forEach(i => { i.oninput = () => { s[i.dataset.k] = i.value; s.ok = false; persistLocal(); }; i.onchange = () => { save(); chk(); }; });
+  $$('input[data-r]', c).forEach(i => { i.oninput = () => { s['r' + i.dataset.r] = i.value; s.ok = false; persistLocal(); }; });
+  if (e.erg) {
+    const fb = $('.fb', c), zeig = () => { if (!s.pr) return; if (s.ok) { fb.className = 'fb ok'; fb.innerHTML = '✅ Deine Rechnung passt zu deinen Messwerten.'; return; }
+      const w = e.rechne(s), t = [];
+      e.erg.forEach(([k, l]) => { const a = pz(s['r' + k]); if (!(isFinite(a) && Math.abs(a - w[k]) <= 0.04 * Math.abs(w[k]))) t.push(l + (k === 'A' ? ': (ganze + angeschnittene : 2) · 0,25 cm²' : isFinite(a) && Math.abs(a * 1e4 - w[k]) <= 0.04 * w[k] ? ': Rechne die Fläche in <b>m²</b> um (: 10 000)!' : k === 'p2' ? ': Auf beiden Füßen ist die Fläche doppelt so groß.' : ': p = F : A mit A in m².')); });
+      fb.className = 'fb bad'; fb.innerHTML = '❌ Noch nicht alles passt.<br>💡 ' + t.join('<br>💡 '); };
+    $('.pr', c).onclick = () => { if (!e.felder.every(([k]) => isFinite(pz(s[k])))) { toast('Trage zuerst alle Messwerte ein.'); return; }
+      const w = e.rechne(s); s.ok = e.erg.every(([k]) => { const a = pz(s['r' + k]); return isFinite(a) && Math.abs(a - w[k]) <= 0.04 * Math.abs(w[k]); }); s.pr = (s.pr || 0) + 1; save(); zeig(); chk(); };
+    zeig();
+  }
+  const ta = $('textarea', c), wz = () => { const n = hWorte(ta.value); $('.wz', c).textContent = n + ' Wörter' + (n < 40 ? ' – schreibe ausführlicher (mindestens etwa 40 Wörter).' : ''); };
+  ta.oninput = () => { s.txt = ta.value; persistLocal(); wz(); }; ta.onchange = () => { save(); chk(); }; wz(); chk();
+  return c;
+}
+function heimFoto(key, onChange) {
+  const box = h('div', { class: 'photo phbox' });
+  const draw = () => { state.f = state.f || {}; const ph = state.f[key]; box.innerHTML = '';
+    if (ph && ph.src) { const im = h('img'); im.src = ph.src; im.onclick = () => { const o = h('div', { class: 'overlay' }, `<img src="${ph.src}">`); o.onclick = () => o.remove(); document.body.appendChild(o); }; box.appendChild(im);
+      box.appendChild(h('span', { class: 'pt' }, '✅ Foto vom ' + new Date(ph.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) + (Cloud.active() ? (ph.fid ? ' · ☁️ gespeichert' : ' · ⏳ wird hochgeladen') : ''))); }
+    else if (ph) box.appendChild(h('div', { class: 'phwait' }, ph.missing ? '⚠️ Foto nicht mehr online' : ph.fid ? '⏳ Foto wird geladen …' : '📱 Foto ist auf einem anderen Gerät'));
+    const b = h('button', { class: 'btn ' + (ph ? 'sec' : 'yellow') }, ph ? '📷 Neues Foto' : '📷 Foto machen');
+    b.onclick = async () => { try { const r = await fotoAufnehmen(); if (!r) return; state.f[key] = r; save(); draw(); onChange && onChange(); } catch (e) { toast('❌ ' + e.message, 5000); } };
+    box.appendChild(b); };
+  draw(); box._draw = draw; return box;
+}
+function fotoAufnehmen() {
+  return new Promise((res, rej) => {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.style.display = 'none';
+    i.onchange = () => { const f = i.files[0]; i.remove(); if (!f) { res(null); return; }
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => { const M = 1100, sc = Math.min(1, M / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * sc), hh = Math.round(img.naturalHeight * sc), cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+        const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, hh); x.drawImage(img, 0, 0, w, hh); URL.revokeObjectURL(url); res({ src: cv.toDataURL('image/jpeg', 0.65), w, h: hh, t: new Date().toISOString() }); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Das Bild kann nicht gelesen werden.')); }; img.src = url; };
+    document.body.appendChild(i); i.click();
+  });
+}
+function heimSummary() {
+  const o = {};
+  HEIM.forEach(e => { const s = (state.heim || {})[e.id]; if (!s) return; const t = heimTeile(e);
+    o[e.id] = [e.t, `${t.filter(x => x[1]).length}/${t.length} Teile` + (e.felder.length ? ' · ' + e.felder.map(([k, l, u]) => l + ' ' + (s[k] || '–') + (u ? ' ' + u : '')).join(', ') : '') + (e.erg && s.ok ? ' · Rechnung ✓' : '') + (s.txt ? ' · ' + String(s.txt).trim() : '')]; });
+  return o;
+}
+
+/* =====================================================================
    🏋️ Physik 8: Arbeit, Energie und Leistung – Übungsseite (Klasse 8, DFU)
    ===================================================================== */
 const APP_ID = 'physik8-energie', TITEL = 'Physik 8: Arbeit, Energie und Leistung', LS_KEY = 'p8e-state-v1';
@@ -1159,10 +1521,10 @@ function toast(t, ms) { let d = $('#toast'); if (!d) { d = h('div', { id: 'toast
 const seedNow = () => (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
 
 /* ---------- Zustand ---------- */
-function fresh() { return { v: 1, name: '', klasse: '', ue: {}, sim: {}, tests: {}, run: null, away: { n: 0, sec: 0, log: [] }, created: new Date().toISOString() }; }
+function fresh() { return { v: 1, name: '', klasse: '', ue: {}, sim: {}, tests: {}, run: null, f: {}, away: { n: 0, sec: 0, log: [] }, created: new Date().toISOString() }; }
 let state = (() => { try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(LS_KEY)) || {}); } catch (e) { return fresh(); } })();
 state.away = Object.assign({ n: 0, sec: 0, log: [] }, state.away); state.ue = state.ue || {}; state.tests = state.tests || {}; state.sim = state.sim || {};
-function persistLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { } }
+function persistLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { try { localStorage.setItem(LS_KEY, JSON.stringify(state, (k, v) => k === 'src' ? undefined : v)); } catch (e2) { } } }
 function save() { state.updated = Date.now(); persistLocal(); try { Cloud.changed(); } catch (e) { } paintHead(); }
 const isLK = () => { try { return LK.on(); } catch (e) { return false; } };
 const UE = k => state.ue[k] || (state.ue[k] = { n: 0, f: 0, w: 0 });
@@ -1173,6 +1535,8 @@ const SETS = {
   leistung: { name: 'Leistung', need: 8, src: [['mc', 'leistung', 2], ['num', 'leisP', 1], ['num', 'trepp', 1], ['num', 'leisT', 0.7], ['num', 'kw', 0.7], ['fak', ['leistung'], 0.6]] },
   energie: { name: 'Energie', need: 8, src: [['mc', 'energie', 2.5], ['num', 'epot', 1.2], ['num', 'epotH', 0.8], ['fak', ['energie'], 1]] },
   erhalt: { name: 'Energieerhaltung', need: 8, src: [['mc', 'erhalt', 2.5], ['num', 'fall', 1], ['num', 'eta', 1], ['num', 'etaN', 0.8]] },
+  druck: { name: 'Druck', need: 8, src: [['mc', 'druck', 2.5], ['num', 'druckP', 1.2], ['num', 'druckF', 0.6], ['num', 'druckA', 0.5], ['num', 'einheit', 0.8], ['num', 'fuss', 0.6], ['num', 'hydr', 0.8], ['num', 'hydrS', 0.5], ['fak', ['druck'], 0.6]] },
+  schwere: { name: 'Schweredruck und Auftrieb', need: 8, src: [['mc', 'schwere', 3], ['num', 'schwer', 1], ['num', 'tiefe', 0.6], ['num', 'auftr', 0.8], ['num', 'auftrM', 0.8], ['fak', ['schwere'], 0.6]] },
   anw: { name: 'Anwendungen', need: 10, src: [['anw', null, 4], ['num', 'trepp', 0.5], ['num', 'gold', 0.5]] },
   umf: { name: 'Formeln umstellen', need: 10, src: [['umf', null, 1]] },
   fak: { name: 'Faktor-Fragen', need: 10, src: [['fak', null, 1]] },
@@ -1271,7 +1635,7 @@ function Trainer(setId, opt = {}) {
 
 /* ---------- Navigation ---------- */
 let PAGE = 'start';
-const setOf = { arbeit: 'arbeit', leistung: 'leistung', energie: 'energie', erhalt: 'erhalt', anw: 'anw' };
+const setOf = { arbeit: 'arbeit', leistung: 'leistung', energie: 'energie', erhalt: 'erhalt', druck: 'druck', schwere: 'schwere', anw: 'anw' };
 const kapDone = id => { const s = setOf[id]; if (s) return UE(s).n >= SETS[s].need; if (id === 'formel') return ['umf', 'fak'].every(k => UE(k).n >= SETS[k].need); return false; };
 function renderNav() {
   const nav = $('#nav'); nav.innerHTML = '';
@@ -1284,7 +1648,8 @@ function go(id) {
   if (id === 'run') return renderRun(m);
   const k = KAP.find(x => x.id === id);
   if (k && k.bald) return renderBald(m, id);
-  ({ start: renderStart, anw: renderAnw, formel: renderFormel, tests: renderTests, hist: renderHist })[id] ? ({ start: renderStart, anw: renderAnw, formel: renderFormel, tests: renderTests, hist: renderHist })[id](m) : renderKap(m, id);
+  const R = { start: renderStart, anw: renderAnw, formel: renderFormel, tests: renderTests, hist: renderHist, heim: renderHeim };
+  R[id] ? R[id](m) : renderKap(m, id);
 }
 function nextKapBtn(id) { const i = KAP.findIndex(k => k.id === id), n = KAP.slice(i + 1).find(k => !k.bald); if (!n) return ''; const b = h('button', { class: 'btn sec' }, `Weiter: ${n.tab} ▶`); b.onclick = () => go(n.id); return b; }
 
@@ -1306,7 +1671,9 @@ function renderStart(m) {
 function renderKap(m, id) {
   const k = KAP.find(x => x.id === id);
   const t = h('div', { class: 'card theory' }); t.innerHTML = `<details open><summary><h2>${k.tab}</h2></summary>${THEORIE[id] || ''}</details>`; m.appendChild(t);
-  const sims = { arbeit: [['Goldene Regel – gleiche Arbeit, andere Kraft', simGolden]], leistung: [['Treppenlauf: Wie groß ist deine Leistung?', simTreppe]], erhalt: [['Energie-Bahn: Lageenergie ↔ Bewegungsenergie', simEnergieBahn]] }[id] || [];
+  const dk = demoKarte(id); if (dk) m.appendChild(dk);
+  if (id === 'druck') m.appendChild(h('div', { class: 'card wexp' }, `<h3>🧪 Gruppen-Experimente im Physikraum ${EN('group experiments')}</h3><p>Folie durchstoßen, Drucksonde, Überlaufgefäß und Spritzen-Hydraulik: In Gruppen (3–4 Personen) messt ihr selbst. Diese Arbeit wird <b>bewertet</b>.</p><p><a class="btn" href="druck/" target="_self">➡ Zu den Druck-Experimenten</a> <button class="btn sec" id="zuHeim">🏠 Heimexperimente</button></p>`)), $('#zuHeim', m).onclick = () => go('heim');
+  const sims = Object.assign({ arbeit: [['Goldene Regel – gleiche Arbeit, andere Kraft', simGolden]], leistung: [['Treppenlauf: Wie groß ist deine Leistung?', simTreppe]], erhalt: [['Energie-Bahn: Lageenergie ↔ Bewegungsenergie', simEnergieBahn]] }, DRUCK_SIMS)[id] || [];
   sims.forEach(([name, f]) => { const c = h('div', { class: 'card' }, `<h3>🔬 Simulation: ${name}</h3>`); c.appendChild(f(() => { if (!state.sim[id]) { state.sim[id] = 1; save(); } })); m.appendChild(c); });
   if (id === 'leistung') { m.appendChild(treppKarte()); if (isLK()) m.appendChild(treppVergleichKarte()); }
   if (id === 'erhalt') m.appendChild(h('div', { class: 'card wexp' }, `<h3>🧪 Gruppen-Experimente: Wirkungsgrad von Geräten ${EN('efficiency experiments')}</h3><p>Wie gut wandeln Wasserkocher, Herd, Induktionsherd, Glühlampe und Bohrmaschine Energie um? In Gruppen (3–4 Personen) messt ihr den Wirkungsgrad selbst. Diese Arbeit wird <b>bewertet</b>.</p><p><a class="btn" href="wirkungsgrad/" target="_self">➡ Zu den Wirkungsgrad-Experimenten</a></p>`));
@@ -1343,6 +1710,8 @@ function renderFormel(m) {
 const TESTS = [
   { id: 'TA', name: 'Arbeit und Leistung', sets: { arbeit: 6, leistung: 6 } },
   { id: 'TE', name: 'Energie und Energieerhaltung', sets: { energie: 6, erhalt: 6 } },
+  { id: 'TD', name: 'Druck', sets: { druck: 12 } },
+  { id: 'TS', name: 'Schweredruck und Auftrieb', sets: { schwere: 12 } },
   { id: 'TF', name: 'Formeltraining', sets: { umf: 5, fak: 5, mix: 4 } }
 ];
 const PASS = 0.8;
@@ -1435,8 +1804,9 @@ function cloudSummary() {
       tests: ['Alle Testversuche', TESTS.map(t => (state.tests[t.id] || []).length ? t.id + ': ' + state.tests[t.id].map(a => a.score + '/' + a.n + (a.pass ? '✓' : '')).join(', ') : '').filter(Boolean).join(' · ') || '–'],
       running: ['Test läuft', state.run ? `${TESTS.find(t => t.id === state.run.tid).name} · Aufgabe ${state.run.i + 1}/${state.run.items.length}` : '–'],
       away: ['🚪 Seite verlassen', state.away.n ? state.away.n + '× · ' + mmss(state.away.sec) : '–'],
-      trepp: ['🏃 Treppenlauf', treppSummary()]
-    } };
+      trepp: ['🏃 Treppenlauf', treppSummary()],
+      ...heimSummary()
+    }, fotos: Object.keys(state.f || {}).filter(k => state.f[k]) };
 }
 function paintHead() {
   const tot = Object.keys(SETS).reduce((a, k) => a + UE(k).n, 0);
@@ -1446,9 +1816,14 @@ function paintHead() {
 let reloadSoon = false;
 const hc = $('#hCalc'); if (hc) hc.onclick = rechner;
 $('#hOut').onclick = async () => { if (state.run) { toast('Gib zuerst den Test ab.'); return; } const ok = await Cloud.logout(window._outArm); if (!ok) { window._outArm = true; toast('⚠️ Noch nicht alles gespeichert. Tippe noch einmal auf „Abmelden“, dann geht Ungespeichertes verloren.', 7000); setTimeout(() => window._outArm = false, 8000); } };
-Cloud.init({ app: APP_ID, titel: TITEL, getState: () => JSON.parse(JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v)),
-  hasProgress: () => !!(state.trepp || Object.keys(state.ue).some(k => state.ue[k].n || state.ue[k].w) || Object.keys(state.tests).length || state.run),
-  setState: st => { const before = JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v); state = st ? Object.assign(fresh(), st) : fresh(); if (JSON.stringify(state, (k, v) => k === 'updated' ? undefined : v) === before) return; persistLocal(); if (!reloadSoon) { reloadSoon = true; setTimeout(() => location.reload(), 50); } },
+const serverState = () => JSON.parse(JSON.stringify(state, (k, v) => (k === 'updated' || k === 'src' || k === 'missing') ? undefined : v));
+Cloud.init({ app: APP_ID, titel: TITEL, getState: serverState,
+  photos: () => Object.keys(state.f || {}).filter(k => state.f[k]).map(k => ({ key: k, ph: state.f[k] })),
+  onPhotos: () => { persistLocal(); $$('.phbox').forEach(b => b._draw && b._draw()); },
+  hasProgress: () => !!(state.trepp || state.heim || Object.keys(state.f || {}).length || Object.keys(state.ue).some(k => state.ue[k].n || state.ue[k].w) || Object.keys(state.tests).length || state.run),
+  setState: st => { const before = JSON.stringify(serverState()), alt = state.f || {}; state = st ? Object.assign(fresh(), st) : fresh();
+    Object.keys(state.f || {}).forEach(k => { if (alt[k] && alt[k].src && state.f[k] && alt[k].fid === state.f[k].fid) state.f[k].src = alt[k].src; });
+    if (JSON.stringify(serverState()) === before) return; persistLocal(); if (!reloadSoon) { reloadSoon = true; setTimeout(() => location.reload(), 50); } },
   getSummary: cloudSummary,
   onLogin: info => { if (info.voll) state.name = info.voll; if (info.klasse) state.klasse = info.klasse; persistLocal(); paintHead(); setTimeout(() => Cloud.changed(), 0); } });
 paintHead();
