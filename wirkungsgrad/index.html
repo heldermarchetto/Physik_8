@@ -741,30 +741,30 @@ const PUNKTE = [['Foto vom Aufbau (alle Geräte und Messgeräte erkennbar)', 2],
 const PUNKTE_FD = [['mindestens drei Fehlerquellen genannt', 3], ['zu jeder Fehlerquelle: Wirkt sie η größer oder kleiner? Warum?', 4], ['Verbesserungsvorschläge für die Messung', 2], ['Fachsprache, verständlich und geordnet', 1]];
 const EXP = [
   { id: 'E1', icon: '🫖', name: 'Wasserkocher', typ: 'waerme', ort: 'zu Hause oder in der Schule',
-    mat: ['Wasserkocher', 'Energiemessgerät (Zwischenstecker, zeigt U, I bzw. P)', 'Messbecher', 'Thermometer', 'Stoppuhr'],
+    mat: ['Wasserkocher', 'Energiemessgerät (Zwischenstecker, von der Lehrkraft)', 'Messbecher', 'Thermometer', 'Stoppuhr'],
     sicher: ['Nur mit Erlaubnis eines Erwachsenen bzw. der Lehrkraft.', 'Heißes Wasser und Dampf: Verbrühungsgefahr! Nur am Griff anfassen.', 'Nicht über die MAX-Marke füllen.'],
-    schritte: ['Fülle genau abgemessenes kaltes Wasser ein (z. B. 1000 mL ≙ 1,0 kg). Miss die Anfangstemperatur T₁.', 'Stecke das Energiemessgerät zwischen Steckdose und Wasserkocher. Starte gleichzeitig den Kocher und die Stoppuhr.', 'Lies während des Heizens Spannung U und Stromstärke I ab (oder die Leistung P).', 'Schalte nach etwa 2 Minuten aus (bevor das Wasser kocht!). Stoppe die Zeit t.', 'Rühre kurz um und miss die Endtemperatur T₂.'],
+    schritte: ['Fülle genau abgemessenes kaltes Wasser ein (z. B. 1000 mL ≙ 1,0 kg). Miss die Anfangstemperatur T₁.', 'Stecke das Energiemessgerät zwischen Steckdose und Wasserkocher. Starte gleichzeitig den Kocher und die Stoppuhr.', 'Lies während des Heizens die Leistung P am Energiemessgerät ab – oder notiert die Energie E am Anfang und am Ende.', 'Schalte nach etwa 2 Minuten aus (bevor das Wasser kocht!). Stoppe die Zeit t.', 'Rühre kurz um und miss die Endtemperatur T₂.'],
     denk: 'Denk an: Energie, die den Kocher selbst und die Luft erwärmt; Wasser, das verdampft; die Messgenauigkeit von Thermometer und Energiemessgerät.' },
   { id: 'E2', icon: '🍳', name: 'Elektroherd', typ: 'waerme', ort: 'zu Hause oder in der Schulküche',
-    mat: ['Elektroherd (Kochplatte oder Ceranfeld)', 'Topf', 'Messbecher', 'Thermometer', 'Stoppuhr', 'Leistungsangabe des Herdes (Typenschild/Anleitung) oder Energiemessgerät bei Einzelkochplatten'],
+    mat: ['Elektroherd (Kochplatte oder Ceranfeld)', 'Topf', 'Messbecher', 'Thermometer', 'Stoppuhr', 'Energiemessgerät (bei Einzelkochplatten) oder Leistungsangabe des Herdes (Typenschild/Anleitung)'],
     sicher: ['Nur mit Erlaubnis und unter Aufsicht eines Erwachsenen.', 'Kochplatte und Topf werden sehr heiß – Topflappen benutzen.', 'Kein Messgerät in einen fest angeschlossenen Herd einbauen! Dann die Leistung vom Typenschild nehmen.'],
-    schritte: ['Starte mit einer <b>kalten</b> Kochplatte. Fülle abgemessenes Wasser in den Topf und miss T₁.', 'Stelle die Platte auf die höchste Stufe und starte die Stoppuhr.', 'Notiere U und I (Energiemessgerät) oder die Leistung P der Kochplatte.', 'Nach etwa 4 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
+    schritte: ['Starte mit einer <b>kalten</b> Kochplatte. Fülle abgemessenes Wasser in den Topf und miss T₁.', 'Stelle die Platte auf die höchste Stufe und starte die Stoppuhr.', 'Lies die Leistung P (oder die Energie E) am Energiemessgerät ab. Bei einem fest angeschlossenen Herd: Leistung P der Kochplatte vom Typenschild.', 'Nach etwa 4 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
     denk: 'Denk an: Die Kochplatte und der Topf müssen erst warm werden; Wärme geht an die Luft; die Leistung vom Typenschild ist nur ein Nennwert.' },
   { id: 'E3', icon: '🧲', name: 'Induktionsherd', typ: 'waerme', ort: 'zu Hause oder in der Schule (mobile Induktionsplatte)',
     mat: ['Induktionsplatte', 'geeigneter Topf (magnetischer Boden)', 'Energiemessgerät', 'Messbecher', 'Thermometer', 'Stoppuhr'],
     sicher: ['Nur mit Erlaubnis und unter Aufsicht eines Erwachsenen.', 'Der Topf wird sehr heiß – Topflappen benutzen.', 'Keine Metallgegenstände (Löffel, Schmuck) auf die eingeschaltete Platte legen.'],
-    schritte: ['Fülle abgemessenes Wasser in den Topf und miss T₁.', 'Schalte auf die höchste Stufe und starte die Stoppuhr.', 'Lies am Energiemessgerät U und I ab – zeigt es die Leistung P direkt an, nimm P (beim Induktionsherd ist P etwas kleiner als U · I).', 'Nach etwa 2–3 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
+    schritte: ['Fülle abgemessenes Wasser in den Topf und miss T₁.', 'Schalte auf die höchste Stufe und starte die Stoppuhr.', 'Lies am Energiemessgerät die Leistung P ab (sie schwankt etwas – schätzt einen Mittelwert) oder notiert die Energie E am Anfang und am Ende.', 'Nach etwa 2–3 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
     denk: 'Denk an: Beim Induktionsherd wird der Topfboden direkt warm. Wohin geht trotzdem Energie verloren? Vergleiche mit dem Elektroherd.' },
   { id: 'E4', icon: '💡', name: 'Glühlampe', typ: 'lampe', ort: 'in der Schule (Physikraum)',
-    mat: ['Kleinspannungs-Glühlampe (6 V oder 12 V) mit isolierten Anschlüssen', 'Netzgerät', 'Spannungsmesser und Strommesser', 'durchsichtiges Becherglas mit wenig abgemessenem Wasser', 'Thermometer', 'Stoppuhr'],
-    sicher: ['NUR Kleinspannung (höchstens 12 V) aus dem Netzgerät der Schule! Niemals eine Haushaltslampe (220 V) ins Wasser!', 'Anschlüsse vor dem Eintauchen gut isolieren (Lehrkraft fragen).', 'Die Lampe wird heiß.'],
-    schritte: ['Fülle so viel abgemessenes Wasser in das Becherglas, dass der Glaskolben der Lampe ganz bedeckt ist (z. B. 100 mL). Miss T₁.', 'Schalte das Netzgerät ein (Nennspannung der Lampe) und starte die Stoppuhr. Rühre vorsichtig um.', 'Lies U und I ab.', 'Nach etwa 5 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
+    mat: ['Laborglühlampe mit isolierten Anschlüssen (von der Lehrkraft)', 'Netzgerät der Schule', 'Spannungsmesser und Strommesser', 'durchsichtiges Becherglas mit wenig abgemessenem Wasser', 'Thermometer', 'Stoppuhr'],
+    sicher: ['Die <b>höchste Spannung</b> für die Lampe sagt euch eure Lehrkraft am Tag des Experiments. Stellt nie mehr ein!', 'Nur die Laborlampe der Lehrkraft und das Netzgerät der Schule benutzen. Niemals eine Haushaltslampe ins Wasser!', 'Die Anschlüsse dürfen nicht nass werden. Die Lampe wird heiß.'],
+    schritte: ['Fülle so viel abgemessenes Wasser in das Becherglas, dass der Glaskolben der Lampe ganz bedeckt ist (z. B. 100 mL). Miss T₁.', 'Stelle am Netzgerät die Spannung ein, die eure Lehrkraft angibt, und starte die Stoppuhr. Rühre vorsichtig um.', 'Lies U und I ab.', 'Nach etwa 5 Minuten ausschalten, Zeit t stoppen.', 'Umrühren, Endtemperatur T₂ messen.'],
     denk: 'Wir nehmen an: Die ganze Wärme der Lampe geht ins Wasser, das Licht geht durch Wasser und Glas hinaus. Stimmt das? Ein Teil des Lichts wird im Wasser absorbiert, ein Teil der Wärme geht an Glas und Luft.' },
   { id: 'E5', icon: '🔩', name: 'Bohrmaschine', typ: 'heben', ort: 'in der Schule',
-    mat: ['Bohrmaschine bzw. Akkuschrauber (am Netzgerät oder mit Energiemessgerät)', 'Stange (z. B. Holzstab), fest im Bohrfutter', 'Schnur, 1-kg-Massestück', 'Maßband', 'Stoppuhr', 'Spannungs- und Strommesser bzw. Energiemessgerät'],
+    mat: ['Bohrmaschine mit Energiemessgerät (Zwischenstecker)', 'Stange (z. B. Holzstab), fest im Bohrfutter', 'Schnur, 1-kg-Massestück', 'Maßband', 'Stoppuhr', 'Energiemessgerät'],
     sicher: ['Schutzbrille, lange Haare zusammenbinden, keine weiten Ärmel.', 'Bohrmaschine fest einspannen bzw. gut festhalten. Niedrige Drehzahl wählen.', 'Füße weg unter dem Massestück. Rechtzeitig stoppen, bevor die Schnur zu Ende ist.'],
-    schritte: ['Befestige die Schnur an der Stange und hänge das 1-kg-Massestück an. Markiere eine Höhe von 1,00 m.', 'Lies U und I schon im Leerlauf ab (zum Vergleich).', 'Starte die Bohrmaschine und die Stoppuhr gleichzeitig. Die Schnur wickelt sich auf der Stange auf und hebt das Massestück.', 'Lies U und I während des Hebens ab. Stoppe Zeit t, wenn das Massestück 1,00 m gehoben ist.', 'Wiederhole die Messung zweimal und nimm den Mittelwert.'],
-    denk: 'Denk an: Wie viel Energie braucht die Maschine schon im Leerlauf? Reibung der Schnur an der Stange, Messung von t und I (I schwankt!).' }
+    schritte: ['Befestige die Schnur an der Stange und hänge das 1-kg-Massestück an. Markiere eine Höhe von 1,00 m.', 'Lies die Leistung P schon im Leerlauf ab (zum Vergleich).', 'Starte die Bohrmaschine und die Stoppuhr gleichzeitig. Die Schnur wickelt sich auf der Stange auf und hebt das Massestück.', 'Lies die Leistung P während des Hebens ab. Stoppe Zeit t, wenn das Massestück 1,00 m gehoben ist.', 'Wiederhole die Messung zweimal und nimm den Mittelwert.'],
+    denk: 'Denk an: Wie viel Energie braucht die Maschine schon im Leerlauf? Reibung der Schnur an der Stange, Messung von t und P (P schwankt!).' }
 ];
 const EXPI = id => EXP.find(x => x.id === id);
 const ES = id => state.e[id] || (state.e[id] = {});
@@ -773,32 +773,33 @@ function tsec(v) { const s = String(v || '').trim(); const m = s.match(/^(\d+):(
 const close = (a, b, tol = 0.04) => isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-9;
 function werte(x) {
   const s = ES(x.id), U = pz(s.U), I = pz(s.I), P = pz(s.P), t = tsec(s.t);
-  const Pel = isFinite(U) && isFinite(I) ? U * I : P, Ezu = Pel * t;
+  const Ew = pz(s.E), Pel = x.typ === 'lampe' ? U * I : (isFinite(P) ? P : isFinite(Ew) && isFinite(t) ? Ew * 3.6e6 / t : NaN);
+  const Ezu = x.typ !== 'lampe' && isFinite(Ew) ? Ew * 3.6e6 : Pel * t;
   let En = NaN, eta = NaN, Q = NaN;
   if (x.typ === 'waerme' || x.typ === 'lampe') { const m = pz(s.V) / 1000, dT = pz(s.T2) - pz(s.T1); Q = C_W * m * dT; }
   if (x.typ === 'waerme') { En = Q; eta = En / Ezu; }
   if (x.typ === 'lampe') { En = Ezu - Q; eta = En / Ezu; }
   if (x.typ === 'heben') { En = pz(s.mL || 1) * G * pz(s.hL || 1); eta = En / Ezu; }
-  return { U, I, P, t, Pel, Ezu, Q, En, eta };
+  return { U, I, P, t, Ew, Pel, Ezu, Q, En, eta };
 }
 const WFORMELN = {
-  waerme: `${FB('<i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i> &nbsp;(oder <i>P</i> · <i>t</i>) &nbsp;&nbsp;·&nbsp;&nbsp; <i>E</i><sub>nutz</sub> = <i>c</i> · <i>m</i> · Δ<i>T</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub>')}
-    <p class="muted small"><i>c</i> = 4190 J/(kg · °C) (spezifische Wärmekapazität von Wasser: 4190 J erwärmen 1 kg Wasser um 1 °C) · <i>m</i> in kg (1 mL Wasser ≈ 1 g) · Δ<i>T</i> = <i>T</i>₂ − <i>T</i>₁ in °C · <i>t</i> in Sekunden!</p>`,
+  waerme: `${FB('<i>E</i><sub>zu</sub> = <i>P</i> · <i>t</i> &nbsp;(oder direkt <i>E</i> ablesen) &nbsp;&nbsp;·&nbsp;&nbsp; <i>E</i><sub>nutz</sub> = <i>c</i> · <i>m</i> · Δ<i>T</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub>')}
+    <p class="muted small"><i>c</i> = 4190 J/(kg · °C) (spezifische Wärmekapazität von Wasser: 4190 J erwärmen 1 kg Wasser um 1 °C) · <i>m</i> in kg (1 mL Wasser ≈ 1 g) · Δ<i>T</i> = <i>T</i>₂ − <i>T</i>₁ in °C · <i>t</i> in Sekunden! · 1 kWh = 3 600 000 J</p>`,
   lampe: `${FB('<i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>Q</i> = <i>c</i> · <i>m</i> · Δ<i>T</i> (Wärme) &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = ( <i>E</i><sub>zu</sub> − <i>Q</i> ) : <i>E</i><sub>zu</sub>')}
     <p class="muted small">Annahme: Die ganze Energie, die <b>nicht</b> zu Licht wird, erwärmt das Wasser. Nutzbar ist also E<sub>nutz</sub> = E<sub>zu</sub> − Q. · <i>c</i> = 4190 J/(kg · °C)</p>`,
-  heben: `${FB('<i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>E</i><sub>nutz</sub> = <i>m</i> · <i>g</i> · <i>h</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub>')}
-    <p class="muted small"><i>g</i> = 9,81 N/kg · <i>m</i> = 1 kg · <i>h</i> = 1 m · Erwarte einen kleinen Wirkungsgrad!</p>`
+  heben: `${FB('<i>E</i><sub>zu</sub> = <i>P</i> · <i>t</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>E</i><sub>nutz</sub> = <i>m</i> · <i>g</i> · <i>h</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub>')}
+    <p class="muted small"><i>g</i> = 9,81 N/kg · <i>m</i> = 1 kg · <i>h</i> = 1 m · 1 kWh = 3 600 000 J · Erwarte einen kleinen Wirkungsgrad!</p>`
 };
 const FELDER = {
-  waerme: [['V', 'Wassermenge V', 'mL'], ['T1', 'Anfangstemperatur T₁', '°C'], ['T2', 'Endtemperatur T₂', '°C'], ['U', 'Spannung U', 'V'], ['I', 'Stromstärke I', 'A'], ['P', 'oder: Leistung P', 'W'], ['t', 'Zeit t', 's (oder mm:ss)']],
+  waerme: [['V', 'Wassermenge V', 'mL'], ['T1', 'Anfangstemperatur T₁', '°C'], ['T2', 'Endtemperatur T₂', '°C'], ['P', 'Leistung P', 'W'], ['t', 'Zeit t', 's (oder mm:ss)'], ['E', 'oder: Energie E (Anzeige)', 'kWh']],
   lampe: [['V', 'Wassermenge V', 'mL'], ['T1', 'Anfangstemperatur T₁', '°C'], ['T2', 'Endtemperatur T₂', '°C'], ['U', 'Spannung U', 'V'], ['I', 'Stromstärke I', 'A'], ['t', 'Zeit t', 's (oder mm:ss)']],
-  heben: [['mL', 'Masse m', 'kg'], ['hL', 'Höhe h', 'm'], ['U0', 'Leerlauf: U', 'V'], ['I0', 'Leerlauf: I', 'A'], ['U', 'beim Heben: U', 'V'], ['I', 'beim Heben: I', 'A'], ['P', 'oder: Leistung P', 'W'], ['t', 'Zeit t (Mittelwert)', 's']]
+  heben: [['mL', 'Masse m', 'kg'], ['hL', 'Höhe h', 'm'], ['P0', 'Leerlauf: Leistung P₀', 'W'], ['P', 'beim Heben: Leistung P', 'W'], ['t', 'Zeit t (Mittelwert)', 's'], ['E', 'oder: Energie E (Anzeige)', 'kWh']]
 };
-const MESS = { waerme: ['V', 'T1', 'T2', 't'], lampe: ['V', 'T1', 'T2', 'U', 'I', 't'], heben: ['mL', 'hL', 't'] };
+const MESS = { waerme: ['V', 'T1', 'T2'], lampe: ['V', 'T1', 'T2', 'U', 'I', 't'], heben: ['mL', 'hL'] };
 
 /* ---------- Fortschritt eines Experiments ---------- */
 function teile(x) {
-  const s = ES(x.id), w = werte(x), messOk = MESS[x.typ].every(k => isFinite(pz(s[k])) || (k === 't' && isFinite(tsec(s.t)))) && isFinite(w.Pel);
+  const s = ES(x.id), w = werte(x), messOk = MESS[x.typ].every(k => isFinite(pz(s[k])) || (k === 't' && isFinite(tsec(s.t)))) && isFinite(w.Ezu) && w.Ezu > 0;
   const ein = s.ein && String(s.beg || '').trim().split(/\s+/).length >= 12;
   return [['Foto Aufbau', !!state.f[x.id + 'A']], ['Messwerte', messOk], ['Foto Rechnung', !!state.f[x.id + 'R']], ['Ergebnis geprüft', !!s.ok], ['Einschätzung', !!ein]];
 }
@@ -818,8 +819,8 @@ function renderStart(m) {
   m.appendChild(h('div', { class: 'card' }, `<h2>🧪 Wirkungsgrad-Experimente ${EN('efficiency experiments')}</h2>
     <p>Kein Gerät wandelt Energie vollständig in die gewünschte Form um. Ein Teil wird immer zu <b>Wärme</b> (oder Licht, Schall …), die wir nicht nutzen. Der <b>Wirkungsgrad</b> <i>η</i> sagt, welcher Anteil nützlich ist:</p>
     ${FB('<i>η</i> = <i>E</i><sub>nutz</sub> : <i>E</i><sub>zu</sub> &nbsp;&nbsp; (· 100 % für Prozent)')}
-    <p>Ihr messt den Wirkungsgrad von <b>fünf Geräten</b>. Die zugeführte elektrische Energie berechnet ihr mit <i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i>. Die nutzbare Energie hängt vom Gerät ab.</p>
-    <p class="muted small">⚡ In Hongkong hat die Steckdose 220 V. Ein <b>Energiemessgerät</b> (Zwischenstecker) zeigt U, I und oft auch die Leistung P. Gerät nie öffnen!</p>`));
+    <p>Ihr messt den Wirkungsgrad von <b>fünf Geräten</b>. Die zugeführte elektrische Energie messt ihr mit einem <b>Energiemessgerät</b> (Zwischenstecker, bekommt ihr von eurer Lehrkraft): Es zeigt die <b>Leistung P</b> oder direkt die <b>Energie E</b>. Dann gilt <i>E</i><sub>zu</sub> = <i>P</i> · <i>t</i>. Bei der Glühlampe messt ihr Spannung und Stromstärke: <i>E</i><sub>zu</sub> = <i>U</i> · <i>I</i> · <i>t</i>. Die nutzbare Energie hängt vom Gerät ab.</p>
+    <p class="muted small">⚡ Geräte nie öffnen und nichts an der Steckdose verändern – das Energiemessgerät wird nur zwischen Steckdose und Stecker gesteckt.</p>`));
   const g = h('div', { class: 'card' }, `<h3>👥 Eure Gruppe ${EN('your group')}</h3><p>Arbeitet in Gruppen mit <b>3 bis 4 Personen</b> auf <b>einem</b> iPad. Meldet euch an und fügt eure Partner hinzu. Alle Gruppenmitglieder bekommen dieselbe Bewertung.</p><div id="grpBox"></div><div id="grpWarn"></div>`);
   m.appendChild(g);
   if (Cloud.active()) { Cloud.renderGroup($('#grpBox', g)); grpWarn(); } else $('#grpBox', g).innerHTML = '<div class="lockbox">🔐 Meldet euch zuerst an.</div>';
@@ -856,8 +857,8 @@ function renderExp(m, x) {
   m.appendChild(mw);
   if (x.typ === 'heben') { if (s.mL == null) s.mL = '1'; if (s.hL == null) s.hL = '1'; }
   const info = () => { const w = werte(x);
-    $('#mwInfo', mw).innerHTML = isFinite(w.Pel) ? `Elektrische Leistung: <b>${fz(w.Pel)} W</b>${isFinite(w.U) && isFinite(w.I) ? ' (= U · I)' : ' (Leistungsangabe)'}${isFinite(w.t) ? ` · t = ${fz(w.t)} s` : ''}${x.typ !== 'heben' && isFinite(pz(s.T2) - pz(s.T1)) ? ` · ΔT = ${fz(pz(s.T2) - pz(s.T1))} °C` : ''}`
-      : 'Trage U und I (oder die Leistung P) ein.'; };
+    $('#mwInfo', mw).innerHTML = isFinite(w.Ezu) && w.Ezu > 0 ? (isFinite(w.Pel) ? `Elektrische Leistung: <b>${fz(w.Pel)} W</b>${x.typ === 'lampe' ? ' (= U · I)' : ''} · ` : '') + `zugeführte Energie ≈ <b>${fz(w.Ezu)} J</b>${x.typ !== 'lampe' && isFinite(w.Ew) ? ' (aus E in kWh · 3 600 000)' : ''}${isFinite(w.t) ? ` · t = ${fz(w.t)} s` : ''}${x.typ !== 'heben' && isFinite(pz(s.T2) - pz(s.T1)) ? ` · ΔT = ${fz(pz(s.T2) - pz(s.T1))} °C` : ''}`
+      : (x.typ === 'lampe' ? 'Trage U, I und t ein.' : 'Trage die Leistung P und die Zeit t ein – oder die Energie E vom Energiemessgerät.'); };
   $$('input', mw).forEach(inp => { inp.oninput = () => { s[inp.dataset.k] = inp.value; s.ok = false; persistLocal(); info(); }; inp.onchange = () => { save(); renderNav(); }; });
   info();
   // 3 Foto Rechnung
@@ -899,7 +900,7 @@ function erFb(x, er, ok) {
   const s = ES(x.id), w = werte(x), fb = $('#erFb', er);
   if (ok) { fb.className = 'fb ok'; fb.innerHTML = `✅ Eure Rechnung passt zu euren Messwerten: η ≈ <b>${fz(w.eta * 100)} %</b>` + (w.eta > 1 || w.eta < 0 ? '<br>⚠️ Ein Wirkungsgrad über 100 % oder unter 0 % ist physikalisch unmöglich – das zeigt einen großen Messfehler. Schreibt in der Fehlerdiskussion, woran es liegen kann.' : ''); return; }
   const tips = [];
-  if (!close(pz(s.rEzu), w.Ezu)) { const a = pz(s.rEzu); tips.push(isFinite(a) && close(a * 60, w.Ezu, 0.05) ? 'E<sub>zu</sub>: Die Zeit muss in <b>Sekunden</b> stehen, nicht in Minuten.' : isFinite(a) && close(a, w.Pel, 0.05) ? 'E<sub>zu</sub>: Das ist nur die Leistung U · I. Multipliziert noch mit t.' : 'E<sub>zu</sub> = U · I · t (t in Sekunden).'); }
+  if (!close(pz(s.rEzu), w.Ezu)) { const a = pz(s.rEzu); tips.push(isFinite(a) && close(a * 60, w.Ezu, 0.05) ? 'E<sub>zu</sub>: Die Zeit muss in <b>Sekunden</b> stehen, nicht in Minuten.' : isFinite(a) && close(a * 3.6e6, w.Ezu, 0.05) ? 'E<sub>zu</sub>: Das sind kWh. Rechnet in Joule um: 1 kWh = 3 600 000 J.' : isFinite(a) && close(a, w.Pel, 0.05) ? 'E<sub>zu</sub>: Das ist nur die Leistung. Multipliziert noch mit t.' : x.typ === 'lampe' ? 'E<sub>zu</sub> = U · I · t (t in Sekunden).' : 'E<sub>zu</sub> = P · t (t in Sekunden) bzw. E in kWh · 3 600 000.'); }
   if (x.typ === 'lampe' && !close(pz(s.rQ), w.Q, 0.05)) tips.push('Q = c · m · ΔT mit m in <b>kg</b> (100 mL = 0,1 kg) und c = 4190 J/(kg·°C).');
   if (!close(pz(s.rEn), w.En, 0.05)) tips.push(x.typ === 'heben' ? 'E<sub>nutz</sub> = m · g · h = 1 kg · 9,81 N/kg · 1 m.' : x.typ === 'lampe' ? 'E<sub>nutz</sub> = E<sub>zu</sub> − Q.' : 'E<sub>nutz</sub> = c · m · ΔT mit m in <b>kg</b> und c = 4190 J/(kg·°C).');
   if (!close(pz(s.rEta), w.eta * 100, 0.06)) tips.push('η = E<sub>nutz</sub> : E<sub>zu</sub>, dann · 100 %.');
@@ -936,7 +937,7 @@ const fdOk = () => fdWorte() >= 80;
 function renderFd(m) {
   m.appendChild(h('div', { class: 'card' }, `<h2>📝 Fehlerdiskussion ${EN('discussion of errors')} <span class="pkt">10 P</span></h2>
     <p>Schreibt einen kurzen Text (etwa 120–250 Wörter): Warum sind eure Wirkungsgrade <b>nicht genau</b>? Geht auf alle Experimente ein.</p>
-    <ul><li>Nennt <b>mindestens drei Fehlerquellen</b> (z. B. Wärme an Topf, Kocher oder Luft; verdampftes Wasser; Licht, das im Wasser absorbiert wird; Ablesen von Thermometer, Stoppuhr, Strommesser; schwankende Stromstärke; Leerlauf der Bohrmaschine; Leistung vom Typenschild statt gemessen).</li>
+    <ul><li>Nennt <b>mindestens drei Fehlerquellen</b> (z. B. Wärme an Topf, Kocher oder Luft; verdampftes Wasser; Licht, das im Wasser absorbiert wird; Ablesen von Thermometer, Stoppuhr, Strommesser; schwankende Leistung bzw. Stromstärke; Leerlauf der Bohrmaschine; Leistung vom Typenschild statt gemessen).</li>
     <li>Erklärt bei jeder Fehlerquelle: Wird η dadurch <b>größer oder kleiner</b>, als es in Wirklichkeit ist – und warum?</li>
     <li>Macht <b>Verbesserungsvorschläge</b>: Wie könnte man genauer messen?</li>
     <li>Vergleicht kurz: Welches Gerät hatte den größten, welches den kleinsten Wirkungsgrad? Passt das zu euren Erwartungen?</li></ul>
